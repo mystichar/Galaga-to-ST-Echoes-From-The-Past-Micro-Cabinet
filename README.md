@@ -13,6 +13,8 @@ The cabinet dumps run in MAME 0.289 as the RedKid machines `mygalag`, `mygalaga`
 
 If `emulator\mame\mame.exe` is missing, the launcher downloads the official MAME 0.289 Windows build, checks its SHA-256, and packages the local dumps.
 
+The default window uses the panel scans in `Pannel-Assets/`: the Galaga bezel around the game screen, the controls matte underneath, and the credit panel below that. The red joystick follows the arrow keys, the yellow FIRE button sinks while Left Ctrl is held, and the small white HOME / 1P / 2P buttons press with Home or H, `1`, and `2`. You can also click or drag those controls. Pass `-Bare` to `tools\run_galaga_emulator.ps1` for a plain MAME window.
+
 ### Controls
 
 | Cabinet control | Key | MAME name |
@@ -22,12 +24,13 @@ If `emulator\mame\mame.exe` is missing, the launcher downloads the official MAME
 | Add credit | Left Alt | Coin Button 2 |
 | 1 Player | 1 | 1 Player Start |
 | 2 Players | 2 | 2 Players Start |
+| HOME | Home or H | Visual only |
 | MAME menu | Tab | |
 | Quit | Esc | |
 
-This machine has no MAME coin slot, so the usual `5` key does nothing. Add credit with Left Alt, then start with `1` or `2`. A 2-player game needs two credits. The cabinet HOME button is not mapped in the current MAME driver.
+This machine has no MAME coin slot, so the usual `5` key does nothing. Add credit with Left Alt, then start with `1` or `2`. A 2-player game needs two credits. The cabinet HOME button is not mapped in the current MAME driver, so it lights up on the panel without changing the firmware.
 
-MAME marks this hardware as not working, so it shows a red warning at startup. Press any key to continue.
+MAME marks this hardware as not working, so it shows a red warning at startup. The cabinet view dismisses that warning automatically; in a bare MAME window, press any key to continue.
 
 ### What works
 

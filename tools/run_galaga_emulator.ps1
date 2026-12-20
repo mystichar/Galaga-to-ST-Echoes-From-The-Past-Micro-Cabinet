@@ -8,6 +8,7 @@ param(
     [ValidateSet('mygalag', 'mygalaga', 'mygalagb')]
     [string]$Machine = 'mygalag',
     [switch]$NoRotate,
+    [switch]$Bare,
     [switch]$SetupOnly
 )
 
@@ -17,6 +18,7 @@ $MameDir = Join-Path $Root 'emulator\mame'
 $MameExe = Join-Path $MameDir 'mame.exe'
 $RomsDir = Join-Path $MameDir 'roms'
 $Setup = Join-Path $PSScriptRoot 'setup_emulator.ps1'
+$Cabinet = Join-Path $PSScriptRoot 'cabinet_player.py'
 
 $romZip = Join-Path $RomsDir "$Machine.zip"
 if (-not (Test-Path $MameExe) -or -not (Test-Path $romZip)) {
@@ -34,6 +36,33 @@ if (-not (Test-Path $romZip)) {
 if ($SetupOnly) {
     Write-Host 'Setup complete.'
     return
+}
+
+function Get-PythonLaunch {
+    $py = Get-Command py -ErrorAction SilentlyContinue
+    if ($py) {
+        return @{ File = $py.Source; Prefix = @('-3') }
+    }
+    $python = Get-Command python -ErrorAction SilentlyContinue
+    if ($python) {
+        return @{ File = $python.Source; Prefix = @() }
+    }
+    return $null
+}
+
+if (-not $Bare) {
+    $python = Get-PythonLaunch
+    if (-not $python) {
+        throw 'Python 3 was not found. Install Python or relaunch with -Bare for a plain MAME window.'
+    }
+    $cabinetArgs = @($python.Prefix + @($Cabinet, '--machine', $Machine))
+    if ($NoRotate) {
+        $cabinetArgs += '--norotate'
+    }
+    Write-Host "Starting cabinet view for $Machine"
+    Write-Host 'Controls: arrows move, Left Ctrl fire, Left Alt credit, 1 = 1 Player, 2 = 2 Players, Home/H = HOME, Tab = menu, Esc = quit'
+    & $python.File @cabinetArgs
+    exit $LASTEXITCODE
 }
 
 $mameArgs = @(
