@@ -1,0 +1,92 @@
+000200  move.w #$2700, sr
+000204  move.w #$55, $0.w
+00020A  move.w #$aa, $0.w
+000210  move.w #$e, $0.w
+000216  move.w #$ff07, $b01008.l
+00021E  ori.w #$40, $b00010.l
+000226  move.w #$8134, $c00004.l
+00022E  lea.l $2a2(pc), a5
+000232  movem.w (a5)+, d5-d7
+000236  movem.l (a5)+, a0-a4
+00023A  move.l #$53454741, $2f00(a1)
+000242  move.w (a4), d0
+000244  moveq #$0, d0
+000246  movea.l d0, a6
+000248  move a6, usp
+00024A  moveq #$17, d1
+00024C  move.b (a5)+, d5
+00024E  move.w d5, (a4)
+000250  add.w d7, d5
+000252  dbra d1, $24c
+000256  move.l (a5)+, (a4)
+000258  move.w d0, (a3)
+00025A  move.w d7, (a1)
+00025C  move.w d7, (a2)
+00025E  btst.l d0, (a1)
+000260  bne.w $25e
+000264  moveq #$25, d2
+000266  move.b (a5)+, (a0)+
+000268  dbra d2, $266
+00026C  move.w d0, (a2)
+00026E  move.w d0, (a1)
+000270  move.w d7, (a2)
+000272  move.l d0, -(a6)
+000274  dbra d6, $272
+000278  move.l (a5)+, (a4)
+00027A  move.l (a5)+, (a4)
+00027C  moveq #$1f, d3
+00027E  move.l d0, (a3)
+000280  dbra d3, $27e
+000284  move.l (a5)+, (a4)
+000286  moveq #$13, d4
+000288  move.l d0, (a3)
+00028A  dbra d4, $288
+00028E  moveq #$3, d5
+000290  move.b (a5)+, $11(a3)
+000294  dbra d5, $290
+000298  move.w d0, (a2)
+00029A  movem.l (a6), d0-d7/a0-a6
+00029E  bra.w $30e
+
+00030E  tst.w $c00004.l
+000314  movea.l #$0, a7
+00031A  jsr $35c(pc)
+00031E  move.w #$100, $a11100.l
+000326  move.w #$100, $a11200.l
+00032E  lea.l $3c6(pc), a0
+000332  lea.l $a00000.l, a1
+000338  move.l #$4a8, d0
+00033E  move.l #$3c6, d1
+000344  sub.l d1, d0
+000346  move.b (a0)+, (a1)+
+000348  subq.w #$1, d0
+00034A  bne.w $346
+00034E  move.w #$0, $a11100.l
+000356  jmp $4a8.l
+00035C  movem.l d0/a0-a2, -(a7)
+000360  lea.l $ff0000.l, a0
+000366  move.l a7, d0
+000368  move.w #$0, (a0)+
+00036C  subq.w #$2, d0
+00036E  bne.w $368
+000372  movea.l #$12ff08, a0
+000378  movea.l #$ff0000, a1
+00037E  movea.l #$ff00f8, a2
+000384  cmpa.l a1, a2
+000386  beq.w $392
+00038A  move.b (a0)+, (a1)+
+00038C  cmpa.l a1, a2
+00038E  bne.w $38a
+000392  movem.l (a7)+, d0/a0-a2
+000396  rts
+000398  rte
+00039A  movem.l d0-d1/a0-a1, -(a7)
+00039E  jsr $6ca.l
+0003A4  movem.l (a7)+, d0-d1/a0-a1
+0003A8  addq.l #$1, $ff163c.l
+0003AE  rte
+0003B0  movem.l d0-d1/a0-a1, -(a7)
+0003B4  jsr $6c8.l
+0003BA  movem.l (a7)+, d0-d1/a0-a1
+0003BE  addq.l #$1, $ff1638.l
+0003C4  rte

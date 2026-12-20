@@ -1,0 +1,115 @@
+003ACA  movem.l d2-d7/a2-a3, -(a7)
+003ACE  lea.l $ff16be.l, a2
+003AD4  pea.l $10.w
+003AD8  clr.l -(a7)
+003ADA  move.l a2, -(a7)
+003ADC  jsr $7fa0.l
+003AE2  move.w $a1010a.l, d0
+003AE8  andi.w #$fbff, d0
+003AEC  move.w d0, $a1010a.l
+003AF2  move.w $a1000c.l, d0
+003AF8  ori.w #$400, d0
+003AFC  move.w d0, $a1000c.l
+003B02  move.w $a10006.l, d0
+003B08  andi.w #$fbff, d0
+003B0C  move.w d0, $a10006.l
+003B12  move.w $a10006.l, d0
+003B18  ori.w #$400, d0
+003B1C  move.w d0, $a10006.l
+003B22  move.w #$0, $a1000c.l
+003B2A  pea.l $800.w
+003B2E  jsr $3528.l
+003B34  movea.l d0, a3
+003B36  pea.l $800.w
+003B3A  pea.l $379a(pc)
+003B3E  move.l d0, -(a7)
+003B40  jsr $7f86.l
+003B46  jsr (a3)
+003B48  lea.l $1c(a7), a7
+003B4C  tst.b $ff1654.l
+003B52  beq.w $3c36
+003B56  tst.b $ff1304.l
+003B5C  bne.w $3c36
+003B60  move.b $1116f.l, d0
+003B66  cmpi.b #$5, d0
+003B6A  bhi.b $3bdc
+003B6C  tst.b d0
+003B6E  beq.b $3bdc
+003B70  lsl.l #$4, d0
+003B72  andi.l #$ff0, d0
+003B78  movea.l d0, a0
+003B7A  adda.l #$12f9f0, a0
+003B80  clr.b d5
+003B82  clr.w d4
+003B84  moveq #$0, d2
+003B86  moveq #$0, d1
+003B88  move.w d4, d2
+003B8A  move.w d4, d1
+003B8C  move.b (a0, d2.l), d0
+003B90  move.b (a2, d1.l), d3
+003B94  eor.b d3, d0
+003B96  or.b d0, d5
+003B98  addq.w #$1, d4
+003B9A  cmpi.w #$f, d4
+003B9E  bls.b $3b88
+003BA0  tst.b d5
+003BA2  beq.b $3bca
+003BA4  lea.l $12fa40.l, a0
+003BAA  clr.b d5
+003BAC  clr.w d4
+003BAE  moveq #$0, d2
+003BB0  moveq #$0, d1
+003BB2  move.w d4, d2
+003BB4  move.w d4, d1
+003BB6  move.b (a0, d2.l), d0
+003BBA  move.b (a2, d1.l), d7
+003BBE  eor.b d7, d0
+003BC0  or.b d0, d5
+003BC2  addq.w #$1, d4
+003BC4  cmpi.w #$f, d4
+003BC8  bls.b $3bb2
+003BCA  tst.b d5
+003BCC  beq.b $3c2e
+003BCE  clr.b $ff1654.l
+003BD4  clr.b $ff1650.l
+003BDA  bra.b $3c36
+003BDC  clr.w d4
+003BDE  moveq #$0, d6
+003BE0  move.w d4, d6
+003BE2  move.l d6, d0
+003BE4  lsl.l #$4, d0
+003BE6  movea.l d0, a0
+003BE8  adda.l #$12fa00, a0
+003BEE  clr.b d5
+003BF0  moveq #$0, d3
+003BF2  moveq #$0, d2
+003BF4  moveq #$f, d1
+003BF6  move.w d4, d3
+003BF8  move.w d4, d2
+003BFA  move.b (a0, d3.l), d0
+003BFE  move.b (a2, d2.l), d7
+003C02  eor.b d7, d0
+003C04  or.b d0, d5
+003C06  subq.w #$1, d1
+003C08  bpl.b $3bf6
+003C0A  tst.b d5
+003C0C  beq.b $3bca
+003C0E  addq.w #$1, d4
+003C10  cmpi.w #$4, d4
+003C14  bhi.b $3bca
+003C16  move.w d4, d6
+003C18  move.l d6, d0
+003C1A  lsl.l #$4, d0
+003C1C  movea.l d0, a0
+003C1E  adda.l #$12fa00, a0
+003C24  clr.b d5
+003C26  moveq #$0, d3
+003C28  moveq #$0, d2
+003C2A  moveq #$f, d1
+003C2C  bra.b $3bf6
+003C2E  move.b #$1, $ff1654.l
+003C36  move.l a3, -(a7)
+003C38  jsr $35ba.l
+003C3E  addq.l #$4, a7
+003C40  movem.l (a7)+, d2-d7/a2-a3
+003C44  rts

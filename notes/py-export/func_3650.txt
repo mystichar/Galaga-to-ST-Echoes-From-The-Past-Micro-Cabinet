@@ -1,0 +1,21 @@
+003650  move.l d3, -(a7)
+003652  move.l d2, -(a7)
+003654  moveq #$1, d3
+003656  move.w $a1010e.l, d2
+00365C  move.w #$c0, $a1010e.l
+003664  move.w $a1010a.l, d0
+00366A  andi.w #$fdff, d0
+00366E  move.w d0, $a1010a.l
+003674  pea.l $5.w
+003678  jsr $5216.l
+00367E  move.w $a10006.l, d0
+003684  addq.l #$4, a7
+003686  btst.b #$9, d0
+00368A  beq.b $368e
+00368C  moveq #$2, d3
+00368E  move.w d2, $a1010e.l
+003694  moveq #$3, d0
+003696  and.l d3, d0
+003698  move.l (a7)+, d2
+00369A  move.l (a7)+, d3
+00369C  rts

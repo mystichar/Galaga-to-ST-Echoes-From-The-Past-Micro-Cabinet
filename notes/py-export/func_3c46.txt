@@ -1,0 +1,22 @@
+003C46  movem.l d2-d3/a2-a4, -(a7)
+003C4A  movea.l #$b0001a, a4
+003C50  move.w (a4), d3
+003C52  movea.l #$b00012, a3
+003C58  move.w (a3), d2
+003C5A  pea.l $800.w
+003C5E  jsr $3528.l
+003C64  movea.l d0, a2
+003C66  pea.l $800.w
+003C6A  pea.l $526c.l
+003C70  move.l d0, -(a7)
+003C72  jsr $7f86.l
+003C78  move.w #$3, (a4)
+003C7C  move.w #$7, (a3)
+003C80  jsr (a2)
+003C82  move.l a2, -(a7)
+003C84  jsr $35ba.l
+003C8A  move.w d3, (a4)
+003C8C  move.w d2, (a3)
+003C8E  lea.l $14(a7), a7
+003C92  movem.l (a7)+, d2-d3/a2-a4
+003C96  rts

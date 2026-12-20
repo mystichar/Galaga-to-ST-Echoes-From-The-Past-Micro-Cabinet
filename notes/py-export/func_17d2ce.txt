@@ -1,0 +1,23 @@
+17D2CE  movem.l d0-d1/a0, -(a7)
+17D2D2  lea.l -$4000(a6), a0
+17D2D6  move.l a0, d1
+17D2D8  move.b -$3f60(a6), d1
+17D2DC  movea.l d1, a0
+17D2DE  btst.b #$7, (a0)
+17D2E2  beq.b $17d2fc
+17D2E4  ror.w #$8, d0
+17D2E6  move.b d0, (a0)+
+17D2E8  rol.w #$8, d0
+17D2EA  move.b d0, (a0)+
+17D2EC  move.w a0, d0
+17D2EE  cmp.b #$c0, d0
+17D2F2  bcc.b $17d2f8
+17D2F4  move.b #$c0, d0
+17D2F8  move.b d0, -$3f60(a6)
+17D2FC  movem.l (a7)+, d0-d1/a0
+17D300  rts
+17D302  lea.l -$3df8(a6), a0
+17D306  btst.b #$0, (a0)
+17D30A  beq.b $17d34a
+17D30C  addq.w #$1, a0
+17D30E  move.b (a0), d0

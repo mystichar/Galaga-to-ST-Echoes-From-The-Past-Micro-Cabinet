@@ -1,0 +1,1260 @@
+
+== 00000000 ==
+  00000204  WRITE  move.w #0x55,(0x00000000).w
+  0000020a  WRITE  move.w #0xaa,(0x00000000).w
+  00000210  WRITE  move.w #0xe,(0x00000000).w
+  000004b2  WRITE  move.w #0xf,(0x00000000).w
+  00005888  WRITE  move.w #0x7,(0x00000000).w
+  00005be2  WRITE  move.w #0xf,(0x00000000).w
+  00005c48  WRITE  move.w #0x7,(0x00000000).w
+  00004e2c  WRITE  move.w #0x55,(0x00000000).w
+  00004e32  WRITE  move.w #0xaa,(0x00000000).w
+  00004e38  WRITE  move.w #0x4,(0x00000000).w
+  000050b8  WRITE  move.w #0x55,(0x00000000).w
+  000050be  WRITE  move.w #0xaa,(0x00000000).w
+  000050c4  WRITE  move.w #0x4,(0x00000000).w
+  000051a4  READ  movea.l (0x00000000).w,SP
+  000039be  READ  move.w (0x00000000).w,(0x00ff16d2).l
+
+== 00a00000 ==
+  00004230  WRITE  clr.b (A0)+
+  00000266  WRITE  move.b (A5)+,(A0)+
+  00000332  DATA  lea (0xa00000).l,A1
+  00000346  WRITE  move.b (A0)+,(A1)+
+  000052a4  WRITE  move.b (A0)+,(A1)+
+  000047c8  WRITE  clr.b (A0)+
+  000058c8  WRITE  move.b (0x0,A1,D0*0x1),(A0)+
+  000002a8  DATA  
+  00164ac4  DATA  
+
+== 00a00001 ==
+  00004230  WRITE  clr.b (A0)+
+  00000266  WRITE  move.b (A5)+,(A0)+
+  00000346  WRITE  move.b (A0)+,(A1)+
+  000052a4  WRITE  move.b (A0)+,(A1)+
+  000047c8  WRITE  clr.b (A0)+
+  000058c8  WRITE  move.b (0x0,A1,D0*0x1),(A0)+
+
+== 00a00040 ==
+  000059fe  WRITE  move.b D4b,(0x00a00040).l
+  00005a46  WRITE  move.b D4b,(0x00a00040).l
+
+== 00a00041 ==
+  00005a06  WRITE  move.b D4b,(0x00a00041).l
+  00005a4e  WRITE  move.b D4b,(0x00a00041).l
+
+== 00a00042 ==
+  00005a0e  WRITE  move.b D4b,(0x00a00042).l
+  00005a56  WRITE  move.b D4b,(0x00a00042).l
+
+== 00a00043 ==
+  000058d6  WRITE  move.b #0x0,(0x00a00043).l
+  00005a24  WRITE  move.b #0x1,(0x00a00043).l
+  00005a6c  WRITE  move.b #0x1,(0x00a00043).l
+
+== 00a00046 ==
+  00005a1c  WRITE  move.b #0x1,(0x00a00046).l
+  00005a64  WRITE  move.b #0x1,(0x00a00046).l
+
+== 00a00047 ==
+  000059e6  WRITE  move.b #0x0,(0x00a00047).l
+
+== 00a00048 ==
+  000059c0  WRITE  move.b #0x1,(0x00a00048).l
+  00005a86  WRITE  move.b #0x0,(0x00a00048).l
+
+== 00a00049 ==
+  000059f6  WRITE  move.b #0x1,(0x00a00049).l
+  00005a3e  WRITE  move.b #0x0,(0x00a00049).l
+
+== 00a0004a ==
+  00005a14  WRITE  move.b (0x10,A3),(0x00a0004a).l
+  00005a5c  WRITE  move.b (0x10,A3),(0x00a0004a).l
+
+== 00a0004e ==
+  0000598e  WRITE  move.b D0b,(0x00a0004e).l
+
+== 00a0004f ==
+  00005996  WRITE  move.b D1b,(0x00a0004f).l
+
+== 00a00050 ==
+  00005978  WRITE  move.b D0b,(0x00a00050).l
+
+== 00a00100 ==
+  000031b8  READ  move.b (0x00a00100).l,D0b
+  000031c2  WRITE  move.b D0b,(0x00a00100).l
+  00003374  READ  move.b (0x00a00100).l,D0b
+  0000337e  WRITE  move.b D0b,(0x00a00100).l
+
+== 00a00102 ==
+  000030e4  READ  move.b (0x00a00102).l,D2b
+  000030f8  READ  move.b (0x00a00102).l,D2b
+  0000318e  READ  move.b (0x00a00102).l,D0b
+  000033f0  DATA  lea (-0x12,A0),A0
+  000033f4  READ  move.b (A0),D0b
+  000033fa  WRITE  move.b D0b,(A0)
+
+== 00a00103 ==
+  000033fc  READ  move.b (0x00a00103).l,D0b
+  00003406  WRITE  move.b D0b,(0x00a00103).l
+  000031d0  READ  move.b (0x00a00103).l,D0b
+  000031dc  READ  move.b (0x00a00103).l,D0b
+  000031e6  WRITE  move.b D0b,(0x00a00103).l
+  0000338e  READ  move.b (0x00a00103).l,D0b
+  0000339a  READ  move.b (0x00a00103).l,D0b
+  000033a4  WRITE  move.b D0b,(0x00a00103).l
+
+== 00a00104 ==
+  00003196  WRITE  move.b D2b,(0x00a00104).l
+  00003342  WRITE  move.b D2b,(0x00a00104).l
+
+== 00a00105 ==
+  0000319e  WRITE  move.b D2b,(0x00a00105).l
+  0000334a  WRITE  move.b D2b,(0x00a00105).l
+
+== 00a00106 ==
+  000031a8  WRITE  move.b D0b,(0x00a00106).l
+  00003354  WRITE  move.b D0b,(0x00a00106).l
+
+== 00a00107 ==
+  000031b2  WRITE  move.b D3b,(0x00a00107).l
+  0000335e  WRITE  move.b D3b,(0x00a00107).l
+
+== 00a00108 ==
+  00003364  WRITE  move.b (0x23,SP),(0x00a00108).l
+
+== 00a0010a ==
+  0000336c  WRITE  move.b (0x27,SP),(0x00a0010a).l
+
+== 00a00114 ==
+  000033d6  WRITE  move.b D0b,(A0)
+
+== 00a00115 ==
+  000033da  WRITE  move.b D0b,(0x00a00115).l
+
+== 00a00116 ==
+  000033e0  WRITE  move.b #0x1,(0x00a00116).l
+
+== 00a00117 ==
+  000033e8  WRITE  move.b #0x0,(0x00a00117).l
+
+== 00a00124 ==
+  000032e2  WRITE  move.b D0b,(0x00a00124).l
+
+== 00a00125 ==
+  000032ea  WRITE  move.b D0b,(0x00a00125).l
+
+== 00a00126 ==
+  000032f0  WRITE  move.b #0x1,(0x00a00126).l
+
+== 00a00127 ==
+  000032f8  WRITE  move.b #0x0,(0x00a00127).l
+
+== 00a00500 ==
+  000059a4  DATA  move.l #0xa00500,-(SP)
+
+== 00a01000 ==
+  0000531a  DATA  lea (0xa01000).l,A0
+  00005324  READ  move.b (A0)+,D0b
+
+== 00a01001 ==
+  00005324  READ  move.b (A0)+,D0b
+
+== 00a01100 ==
+  000059de  DATA  move.l #0xa01100,-(SP)
+
+== 00a04000 ==
+  000044d0  WRITE  move.b #0x1e,(0x00a04000).l
+  000044e0  WRITE  move.b #0x20,(0x00a04000).l
+
+== 00a04001 ==
+  000044d8  WRITE  move.b #0x40,(0x00a04001).l
+  000044e8  WRITE  move.b #0x2e,(0x00a04001).l
+
+== 00a04002 ==
+  000044f0  WRITE  move.b #0x13,(0x00a04002).l
+  00005c06  WRITE  move.b #0x20,(0x00a04002).l
+  00005c14  WRITE  move.b #0x20,(0x00a04002).l
+  00005c22  WRITE  move.b #0x20,(0x00a04002).l
+  00005c30  WRITE  move.b #0x20,(0x00a04002).l
+  00005c38  WRITE  move.b #0x13,(0x00a04002).l
+
+== 00a04003 ==
+  000044f8  WRITE  move.b #0x1,(0x00a04003).l
+  00005c00  WRITE  move.b D2b,(0x00a04003).l
+  00005c0e  WRITE  move.b D2b,(0x00a04003).l
+  00005c1c  WRITE  move.b D2b,(0x00a04003).l
+  00005c2a  WRITE  move.b D2b,(0x00a04003).l
+  00005c40  WRITE  move.b #0x3,(0x00a04003).l
+
+== 00a10003 ==
+  00009022  WRITE  move.b (0x00ff16d6).l,(0x00a10003).l
+  00004094  WRITE  move.b #0x40,(A0)
+  0000409c  READ  move.b (A0),D0b
+  000040a2  WRITE  move.b #0x0,(A0)
+  000040aa  READ  move.b (A0),D1b
+  000040dc  WRITE  move.b #0x40,(A0)
+  000040e4  READ  move.b (A0),D0b
+  000040f2  WRITE  move.b #0x0,(A0)
+  000040fc  READ  move.b (A0),D0b
+  0000410c  WRITE  move.b #0x40,(A0)
+  00004114  READ  move.b (A0),D0b
+  00004118  WRITE  move.b #0x0,(A0)
+  00004122  READ  move.b (A0),D1b
+  0000412a  WRITE  move.b #0x40,(A0)
+  00004132  READ  move.b (A0),D0b
+  00004136  WRITE  move.b #0x0,(A0)
+  00004140  READ  move.b (A0),D0b
+  00004148  WRITE  move.b #0x40,(A0)
+  00004150  READ  move.b (A0),D0b
+  00004154  WRITE  move.b #0x0,(A0)
+  0000415e  READ  move.b (A0),D0b
+  00004166  WRITE  move.b #0x40,(A0)
+  00008fc4  READ  move.b (0x00a10003).l,(0x00ff16d6).l
+  00003dd2  WRITE  move.b #0x40,(A0)
+  00003dda  READ  move.b (A0),D0b
+  00003dde  WRITE  move.b #0x0,(A0)
+  00003de8  READ  move.b (A0),D0b
+  00003df0  WRITE  move.b #0x40,(A0)
+  00003df8  READ  move.b (A0),D0b
+  00003dfc  WRITE  move.b #0x0,(A0)
+  00003e06  READ  move.b (A0),D1b
+  00003e0e  WRITE  move.b #0x40,(A0)
+  00003e16  READ  move.b (A0),D0b
+  00003e1a  WRITE  move.b #0x0,(A0)
+  00003e24  READ  move.b (A0),D0b
+  00003e2c  WRITE  move.b #0x40,(A0)
+  00003e34  READ  move.b (A0),D0b
+  00003e38  WRITE  move.b #0x0,(A0)
+  00003e42  READ  move.b (A0),D0b
+  00003e4a  WRITE  move.b #0x40,(A0)
+
+== 00a10005 ==
+  0000370c  READ  move.b (0x00a10005).l,D0b
+  0000902c  WRITE  move.b (0x00ff16d7).l,(0x00a10005).l
+  00004094  WRITE  move.b #0x40,(A0)
+  0000409c  READ  move.b (A0),D0b
+  000040a2  WRITE  move.b #0x0,(A0)
+  000040aa  READ  move.b (A0),D1b
+  000040dc  WRITE  move.b #0x40,(A0)
+  000040e4  READ  move.b (A0),D0b
+  000040f2  WRITE  move.b #0x0,(A0)
+  00008fce  READ  move.b (0x00a10005).l,(0x00ff16d7).l
+  00003dd2  WRITE  move.b #0x40,(A0)
+  00003dda  READ  move.b (A0),D0b
+  00003dde  WRITE  move.b #0x0,(A0)
+  00003de8  READ  move.b (A0),D0b
+
+== 00a10006 ==
+  00000546  READ  move.w (0x00a10006).l,D0w
+  00000550  WRITE  move.w D0w,(0x00a10006).l
+  00000592  READ  move.w (0x00a10006).l,D0w
+  0000059c  WRITE  move.w D0w,(0x00a10006).l
+  00000624  READ  move.w (0x00a10006).l,D0w
+  0000062e  WRITE  move.w D0w,(0x00a10006).l
+  0000367e  READ  move.w (0x00a10006).l,D0w
+  00003b02  READ  move.w (0x00a10006).l,D0w
+  00003b0c  WRITE  move.w D0w,(0x00a10006).l
+  00003b12  READ  move.w (0x00a10006).l,D0w
+  00003b1c  WRITE  move.w D0w,(0x00a10006).l
+  00003742  READ  move.w (0x00a10006).l,D1w
+  00004a22  READ  move.w (0x00a10006).l,D0w
+  00004a2c  WRITE  move.w D0w,(0x00a10006).l
+  00004ab0  READ  move.w (0x00a10006).l,D0w
+  00004aba  WRITE  move.w D0w,(0x00a10006).l
+  000089a8  READ  move.w (0x00a10006).l,D0w
+  000089de  WRITE  move.w D0w,(0x00a10006).l
+  00008a02  WRITE  move.w D0w,(0x00a10006).l
+  00008a20  WRITE  move.w D0w,(0x00a10006).l
+  00009036  WRITE  move.w (0x00ff16d4).l,(0x00a10006).l
+  000088de  WRITE  move.w D0w,(0x00a10006).l
+  00009114  WRITE  move.w D1w,(A0)
+  0000913e  WRITE  move.w D1w,(A0)
+  0000892a  WRITE  move.w D0w,(A3)
+  00008976  WRITE  move.w D0w,(A3)
+  00008fd8  READ  move.w (0x00a10006).l,(0x00ff16d4).l
+  00003982  READ  move.w (0x00a10006).l,D0w
+
+== 00a10009 ==
+  00003eb6  WRITE  move.b #0x40,(0x00a10009).l
+  000048be  WRITE  move.b #0x0,(0x00a10009).l
+  00006920  WRITE  move.b #0x40,(0x00a10009).l
+  00007370  WRITE  move.b #0x40,(0x00a10009).l
+  00008f64  READ  move.b (0x00a10009).l,D0b
+  00008f6e  WRITE  move.b D0b,(0x00a10009).l
+
+== 00a1000b ==
+  000036ee  READ  move.b (0x00a1000b).l,D0b
+  000036f8  WRITE  move.b D0b,(0x00a1000b).l
+  00003ebe  WRITE  move.b #0x40,(0x00a1000b).l
+  000048c6  WRITE  move.b #0x0,(0x00a1000b).l
+  00006928  WRITE  move.b #0x40,(0x00a1000b).l
+  00007378  WRITE  move.b #0x40,(0x00a1000b).l
+  00008f74  READ  move.b (0x00a1000b).l,D0b
+  00008f7e  WRITE  move.b D0b,(0x00a1000b).l
+
+== 00a1000c ==
+  00003af2  READ  move.w (0x00a1000c).l,D0w
+  00003afc  WRITE  move.w D0w,(0x00a1000c).l
+  00003b22  WRITE  move.w #0x0,(0x00a1000c).l
+  00003732  READ  move.w (0x00a1000c).l,D0w
+  0000373c  WRITE  move.w D0w,(0x00a1000c).l
+  000048ce  READ  move.w (0x00a1000c).l,D0w
+  000048d8  WRITE  move.w D0w,(0x00a1000c).l
+  00004a42  READ  move.w (0x00a1000c).l,D0w
+  00004a4c  WRITE  move.w D0w,(0x00a1000c).l
+  00004ad0  READ  move.w (0x00a1000c).l,D0w
+  00004ada  WRITE  move.w D0w,(0x00a1000c).l
+  00008f94  READ  move.w (0x00a1000c).l,D0w
+  00008f9e  WRITE  move.w D0w,(0x00a1000c).l
+  0000395c  READ  movea.w (0x00a1000c).l,A0
+  00003972  READ  move.w (0x00a1000c).l,D0w
+  0000397c  WRITE  move.w D0w,(0x00a1000c).l
+  0000399c  WRITE  move.w A0w,(0x00a1000c).l
+
+== 00a1000d ==
+  00006930  WRITE  move.b #0x40,(0x00a1000d).l
+  00007380  WRITE  move.b #0x40,(0x00a1000d).l
+
+== 00a10104 ==
+  00000676  READ  move.w (0x00a10104).l,D0w
+  00000680  WRITE  move.w D0w,(0x00a10104).l
+  000006a4  READ  move.w (0x00a10104).l,D0w
+  000006ae  WRITE  move.w D0w,(0x00a10104).l
+  00000c9c  READ  move.w (0x00a10104).l,D0w
+  00000ca6  WRITE  move.w D0w,(0x00a10104).l
+  00000cbe  READ  move.w (0x00a10104).l,D0w
+  00000cc8  WRITE  move.w D0w,(0x00a10104).l
+  000036fe  READ  move.w (0x00a10104).l,D0w
+  000045e6  READ  move.w (0x00a10104).l,D0w
+  000045f0  WRITE  move.w D0w,(0x00a10104).l
+  000089b8  READ  move.w (0x00a10104).l,D0w
+  00009040  WRITE  move.w (0x00ff16da).l,(0x00a10104).l
+  00004f70  READ  move.w (0x00a10104).l,D0w
+  00004f7a  WRITE  move.w D0w,(0x00a10104).l
+  00004f90  READ  move.w (0x00a10104).l,D0w
+  00004f9a  WRITE  move.w D0w,(0x00a10104).l
+  00005050  READ  move.w (0x00a10104).l,D0w
+  0000505a  WRITE  move.w D0w,(0x00a10104).l
+  000052be  READ_WRITE  ori.w #0x80,(0x00a10104).l
+  000052c6  READ_WRITE  andi.w #-0x801,(0x00a10104).l
+  0000536a  READ_WRITE  ori.w #0x800,(0x00a10104).l
+  00005372  READ_WRITE  andi.w #-0x81,(0x00a10104).l
+  000088cc  WRITE  move.w D0w,(A2)
+  000088f8  WRITE  move.w D0w,(A2)
+  00008904  WRITE  move.w D0w,(A2)
+  00009126  WRITE  move.w D0w,(A2)
+  00009132  WRITE  move.w D0w,(A2)
+  00009150  WRITE  move.w D0w,(A2)
+  0000915c  WRITE  move.w D0w,(A2)
+  00008942  WRITE  move.w D0w,(A2)
+  00008958  WRITE  move.w D0w,(A2)
+  00008964  WRITE  move.w D0w,(A2)
+  00008fe2  READ  move.w (0x00a10104).l,(0x00ff16da).l
+  000037b0  READ  move.w (0x00a10104).l,D0w
+  000037ba  WRITE  move.w D0w,(0x00a10104).l
+  000037d0  READ  move.w (0x00a10104).l,D0w
+  000037da  WRITE  move.w D0w,(0x00a10104).l
+  00003a92  READ  move.w (0x00a10104).l,D0w
+  00003a9c  WRITE  move.w D0w,(0x00a10104).l
+  00003ab2  READ  move.w (0x00a10104).l,D0w
+  00003abc  WRITE  move.w D0w,(0x00a10104).l
+
+== 00a10106 ==
+  00000c8c  READ  move.w (0x00a10106).l,D0w
+  00000c96  WRITE  move.w D0w,(0x00a10106).l
+  000036be  READ  move.w (0x00a10106).l,D0w
+  000036c8  WRITE  move.w D0w,(0x00a10106).l
+  000045d6  READ  move.w (0x00a10106).l,D0w
+  000045e0  WRITE  move.w D0w,(0x00a10106).l
+  00005040  READ  move.w (0x00a10106).l,D0w
+  0000504a  WRITE  move.w D0w,(0x00a10106).l
+  00008fb4  READ  move.w (0x00a10106).l,D0w
+  00008fbe  WRITE  move.w D0w,(0x00a10106).l
+
+== 00a10108 ==
+  000036ce  READ  move.w (0x00a10108).l,D0w
+  000036d8  WRITE  move.w D0w,(0x00a10108).l
+  000036de  READ  move.w (0x00a10108).l,D0w
+  000036e8  WRITE  move.w D0w,(0x00a10108).l
+  00004248  WRITE  move.w #0x0,(0x00a10108).l
+  00008f54  READ  move.w (0x00a10108).l,D0w
+  00008f5e  WRITE  move.w D0w,(0x00a10108).l
+  00008fee  READ  move.w (0x00a10108).l,D0w
+  00008ff8  WRITE  move.w D0w,(0x00a10108).l
+
+== 00a1010a ==
+  00000582  READ  move.w (0x00a1010a).l,D0w
+  0000058c  WRITE  move.w D0w,(0x00a1010a).l
+  00000614  READ  move.w (0x00a1010a).l,D0w
+  0000061e  WRITE  move.w D0w,(0x00a1010a).l
+  00000784  READ  move.w (0x00a1010a).l,D0w
+  0000078e  WRITE  move.w D0w,(0x00a1010a).l
+  00003664  READ  move.w (0x00a1010a).l,D0w
+  0000366e  WRITE  move.w D0w,(0x00a1010a).l
+  00003ae2  READ  move.w (0x00a1010a).l,D0w
+  00003aec  WRITE  move.w D0w,(0x00a1010a).l
+  000045f6  READ  move.w (0x00a1010a).l,D0w
+  00004600  WRITE  move.w D0w,(0x00a1010a).l
+  00003722  READ  move.w (0x00a1010a).l,D0w
+  0000372c  WRITE  move.w D0w,(0x00a1010a).l
+  00004250  WRITE  move.w #-0x5,(0x00a1010a).l
+  000048de  READ  move.w (0x00a1010a).l,D0w
+  000048e8  WRITE  move.w D0w,(0x00a1010a).l
+  00004924  READ  move.w (0x00a1010a).l,D0w
+  0000492e  WRITE  move.w D0w,(0x00a1010a).l
+  00004a32  READ  move.w (0x00a1010a).l,D0w
+  00004a3c  WRITE  move.w D0w,(0x00a1010a).l
+  00004ac0  READ  move.w (0x00a1010a).l,D0w
+  00004aca  WRITE  move.w D0w,(0x00a1010a).l
+  00004fb0  READ  move.w (0x00a1010a).l,D0w
+  00004fba  WRITE  move.w D0w,(0x00a1010a).l
+  00008f84  READ  move.w (0x00a1010a).l,D0w
+  00008f8e  WRITE  move.w D0w,(0x00a1010a).l
+  00008ffe  READ  move.w (0x00a1010a).l,D0w
+  00009008  WRITE  move.w D0w,(0x00a1010a).l
+  000037e0  READ  move.w (0x00a1010a).l,D0w
+  000037ea  WRITE  move.w D0w,(0x00a1010a).l
+  00003956  READ  move.w (0x00a1010a).l,D1w
+  00003962  READ  move.w (0x00a1010a).l,D0w
+  0000396c  WRITE  move.w D0w,(0x00a1010a).l
+  00003996  WRITE  move.w D1w,(0x00a1010a).l
+
+== 00a1010c ==
+  00000c7c  READ  move.w (0x00a1010c).l,D0w
+  00000c86  WRITE  move.w D0w,(0x00a1010c).l
+  000036ae  READ  move.w (0x00a1010c).l,D0w
+  000036b8  WRITE  move.w D0w,(0x00a1010c).l
+  00003cf6  READ  move.w (0x00a1010c).l,D0w
+  00003d00  WRITE  move.w D0w,(0x00a1010c).l
+  000045c6  READ  move.w (0x00a1010c).l,D0w
+  000045d0  WRITE  move.w D0w,(0x00a1010c).l
+  00004258  WRITE  move.w #0xc0,(0x00a1010c).l
+  00003f36  READ  move.w (0x00a1010c).l,D0w
+  00003f40  WRITE  move.w D0w,(0x00a1010c).l
+  00004f60  READ  move.w (0x00a1010c).l,D0w
+  00004f6a  WRITE  move.w D0w,(0x00a1010c).l
+  00004f80  READ  move.w (0x00a1010c).l,D0w
+  00004f8a  WRITE  move.w D0w,(0x00a1010c).l
+  00004fa0  READ  move.w (0x00a1010c).l,D0w
+  00004faa  WRITE  move.w D0w,(0x00a1010c).l
+  00005030  READ  move.w (0x00a1010c).l,D0w
+  0000503a  WRITE  move.w D0w,(0x00a1010c).l
+  000052ae  READ_WRITE  ori.w #0x800,(0x00a1010c).l
+  000052b6  READ_WRITE  andi.w #-0x81,(0x00a1010c).l
+  0000535a  READ_WRITE  ori.w #0x80,(0x00a1010c).l
+  00005362  READ_WRITE  andi.w #-0x801,(0x00a1010c).l
+  00008fa4  READ  move.w (0x00a1010c).l,D0w
+  00008fae  WRITE  move.w D0w,(0x00a1010c).l
+  0000900e  READ  move.w (0x00a1010c).l,D0w
+  00009018  WRITE  move.w D0w,(0x00a1010c).l
+  000037a0  READ  move.w (0x00a1010c).l,D0w
+  000037aa  WRITE  move.w D0w,(0x00a1010c).l
+  000037c0  READ  move.w (0x00a1010c).l,D0w
+  000037ca  WRITE  move.w D0w,(0x00a1010c).l
+  00003800  READ  move.w (0x00a1010c).l,D0w
+  0000380a  WRITE  move.w D0w,(0x00a1010c).l
+  00003a82  READ  move.w (0x00a1010c).l,D0w
+  00003a8c  WRITE  move.w D0w,(0x00a1010c).l
+  00003aa2  READ  move.w (0x00a1010c).l,D0w
+  00003aac  WRITE  move.w D0w,(0x00a1010c).l
+
+== 00a1010e ==
+  00002d72  READ  move.w (0x00a1010e).l,D0w
+  00002d7c  WRITE  move.w D0w,(0x00a1010e).l
+  00003002  READ  move.w (0x00a1010e).l,D0w
+  0000300c  WRITE  move.w D0w,(0x00a1010e).l
+  00003656  READ  move.w (0x00a1010e).l,D2w
+  0000365c  WRITE  move.w #0xc0,(0x00a1010e).l
+  0000368e  WRITE  move.w D2w,(0x00a1010e).l
+  000036a0  READ  movea.w (0x00a1010e).l,A0
+  000036a6  WRITE  move.w #0xc0,(0x00a1010e).l
+  00003716  WRITE  move.w A0w,(0x00a1010e).l
+  00003ed0  WRITE  move.w #0xc0,(0x00a1010e).l
+  00003efa  READ  move.w (0x00a1010e).l,D0w
+  00003f04  WRITE  move.w D0w,(0x00a1010e).l
+  00003f0c  WRITE  move.w #0xde,(0x00a1010e).l
+  00003d06  READ  move.w (0x00a1010e).l,D0w
+  00003d10  WRITE  move.w D0w,(0x00a1010e).l
+  00008994  WRITE  move.w #0xc0,(0x00a1010e).l
+  00008e8e  WRITE  move.w #0xde,(0x00a1010e).l
+  00003f46  READ  move.w (0x00a1010e).l,D0w
+  00003f50  WRITE  move.w D0w,(0x00a1010e).l
+  0000404a  READ  move.w (0x00a1010e).l,D0w
+  00004054  WRITE  move.w D0w,(0x00a1010e).l
+
+== 00a10110 ==
+  00008da2  READ_WRITE  ori.b #0xc,(0x00a10110).l
+
+== 00a11100 ==
+  0000031e  WRITE  move.w #0x100,(0x00a11100).l
+  0000034e  WRITE  move.w #0x0,(0x00a11100).l
+  00003058  WRITE  move.w #0x100,(0x00a11100).l
+  00003070  READ  move.w (0x00a11100).l,D0w
+  000030bc  WRITE  move.w #0x0,(0x00a11100).l
+  000044a4  WRITE  move.w #0x100,(0x00a11100).l
+  000044b6  READ  move.w (0x00a11100).l,D0w
+  00004500  WRITE  move.w #0x0,(0x00a11100).l
+  00004590  WRITE  move.w #0x100,(0x00a11100).l
+  0000420c  WRITE  move.w #0x100,(0x00a11100).l
+  00004216  READ  move.w (0x00a11100).l,D0w
+  00004236  WRITE  move.w #0x0,(0x00a11100).l
+  0000479e  WRITE  move.w #0x100,(0x00a11100).l
+  000047b0  READ  move.w (0x00a11100).l,D0w
+  000048a8  WRITE  move.w #0x100,(0x00a11100).l
+  000058a4  WRITE  move.w #0x100,(0x00a11100).l
+  000058ac  READ  move.w (0x00a11100).l,D0w
+  000058e6  WRITE  move.w #0x0,(0x00a11100).l
+  00005bea  WRITE  move.w #0x100,(0x00a11100).l
+  00005bf2  READ  move.w (0x00a11100).l,D0w
+  00005c4e  WRITE  move.w #0x0,(0x00a11100).l
+  00007dea  WRITE  move.w #0x100,(0x00a11100).l
+  00007f0c  WRITE  move.w #0x0,(0x00a11100).l
+  00003044  READ  move.w (0x00a11100).l,D0w
+  00005278  WRITE  move.b #0x1,(0x00a11100).l
+  00005288  READ  move.w (0x00a11100).l,D0w
+  000052d6  WRITE  move.b #0x0,(0x00a11100).l
+  000052f8  WRITE  move.b #0x1,(0x00a11100).l
+  00005308  READ  move.w (0x00a11100).l,D0w
+  00005342  WRITE  move.b #0x0,(0x00a11100).l
+  0000591e  WRITE  move.w #0x100,(0x00a11100).l
+  00005926  READ  move.w (0x00a11100).l,D0w
+  00005a2c  WRITE  move.w #0x0,(0x00a11100).l
+  00005a74  WRITE  move.w #0x0,(0x00a11100).l
+  0000707a  WRITE  move.w #0x100,(0x00a11100).l
+  00007198  WRITE  move.w #0x0,(0x00a11100).l
+  00006f40  WRITE  move.w #0x100,(0x00a11100).l
+  00007050  WRITE  move.w #0x0,(0x00a11100).l
+  0000025a  WRITE  move.w D7w,(A1)
+  0000025e  READ  btst.b D0,(A1)
+  0000026e  WRITE  move.w D0w,(A1)
+  000002ac  DATA  
+  00164ac8  DATA  
+
+== 00a11200 ==
+  00000326  WRITE  move.w #0x100,(0x00a11200).l
+  00003060  WRITE  move.w #0x100,(0x00a11200).l
+  000030c6  WRITE  move.w #0x0,(0x00a11200).l
+  000030d0  WRITE  move.w #0x100,(0x00a11200).l
+  000044ac  WRITE  move.w #0x100,(0x00a11200).l
+  00004508  WRITE  move.w #0x0,(0x00a11200).l
+  00004598  WRITE  move.w #0x100,(0x00a11200).l
+  00004204  WRITE  move.w #0x100,(0x00a11200).l
+  000047a6  WRITE  move.w #0x100,(0x00a11200).l
+  000048b0  WRITE  move.w #0x100,(0x00a11200).l
+  0000589a  WRITE  move.w #0x100,(0x00a11200).l
+  000058de  WRITE  move.w #0x0,(0x00a11200).l
+  000058ee  WRITE  move.w #0x100,(0x00a11200).l
+  00005280  WRITE  move.b #0x1,(0x00a11200).l
+  000052de  WRITE  move.b #0x0,(0x00a11200).l
+  000052e6  WRITE  move.b #0x1,(0x00a11200).l
+  00005300  WRITE  move.b #0x1,(0x00a11200).l
+  0000534a  WRITE  move.b #0x0,(0x00a11200).l
+  00005352  WRITE  move.b #0x1,(0x00a11200).l
+  0000025c  WRITE  move.w D7w,(A2)
+  0000026c  WRITE  move.w D0w,(A2)
+  00000270  WRITE  move.w D7w,(A2)
+  00000298  WRITE  move.w D0w,(A2)
+  000002b0  DATA  
+  00164acc  DATA  
+
+== 00a13000 ==
+  00004fe4  WRITE  move.w #0x0,(0x00a13000).l
+  00003820  WRITE  move.w #0x0,(0x00a13000).l
+
+== 00a14000 ==
+  0000023a  WRITE  move.l #0x53454741,(0x2f00,A1)
+
+== 00b00000 ==
+  0000448c  WRITE  move.w #0x0,(0x00b00000).l
+  00004578  WRITE  move.w #0x0,(0x00b00000).l
+
+== 00b00010 ==
+  0000021e  READ_WRITE  ori.w #0x40,(0x00b00010).l
+  000004d0  READ  movea.w (0x00b00010).l,A1
+  000004e6  READ  move.w (0x00b00010).l,D0w
+  000004f0  WRITE  move.w D0w,(0x00b00010).l
+  0000052a  WRITE  move.w A1w,(0x00b00010).l
+  00000536  READ  move.w (0x00b00010).l,D0w
+  00000540  WRITE  move.w D0w,(0x00b00010).l
+  00000c30  READ  move.w (0x00b00010).l,D0w
+  00000c3a  WRITE  move.w D0w,(0x00b00010).l
+  0000447c  READ  move.w (0x00b00010).l,D0w
+  00004486  WRITE  move.w D0w,(0x00b00010).l
+  00004570  WRITE  move.w #0x2f7,(0x00b00010).l
+  00003cb6  READ  move.w (A0),D4w
+  00003cc0  READ  move.w (A0),D0w
+  00003cc6  WRITE  move.w D0w,(A0)
+  00003ce4  WRITE  move.w D4w,(A0)
+
+== 00b00012 ==
+  00000730  WRITE  move.w #0x7,(0x00b00012).l
+  00000798  WRITE  move.w #0x607,(0x00b00012).l
+  000009c8  WRITE  move.w #0x8,(0x00b00012).l
+  00003d5a  WRITE  move.w #0x8,(0x00b00012).l
+  00004530  WRITE  move.w #0x8,(0x00b00012).l
+  000046e6  WRITE  move.w #0x7,(0x00b00012).l
+  000047f0  WRITE  move.w #0x7,(0x00b00012).l
+  00003faa  WRITE  move.w #0x8,(0x00b00012).l
+  00003c58  READ  move.w (A3),D2w
+  00003c7c  WRITE  move.w #0x7,(A3)
+  00003c8c  WRITE  move.w D2w,(A3)
+
+== 00b00014 ==
+  00004e3e  WRITE  move.w #0x4,(0x00b00014).l
+  000050ca  WRITE  move.w #0x4,(0x00b00014).l
+
+== 00b00018 ==
+  000007a8  WRITE  move.w #0x77,(0x00b00018).l
+
+== 00b0001a ==
+  000004c4  READ  move.w (0x00b0001a).l,D1w
+  000004d6  WRITE  move.w #0x3,(0x00b0001a).l
+  0000051e  WRITE  move.w D1w,(0x00b0001a).l
+  00000700  READ  move.w (0x00b0001a).l,D0w
+  0000070e  READ  move.w (0x00b0001a).l,D0w
+  0000071a  READ  move.w (0x00b0001a).l,D0w
+  00000728  WRITE  move.w #0x3,(0x00b0001a).l
+  000007a0  WRITE  move.w #0x3,(0x00b0001a).l
+  000007b8  READ  move.w (0x00b0001a).l,D0w
+  000007c6  READ  move.w (0x00b0001a).l,D0w
+  000007d4  READ  move.w (0x00b0001a).l,D0w
+  000007e2  READ  move.w (0x00b0001a).l,D0w
+  000009c0  WRITE  move.w #0x4,(0x00b0001a).l
+  000009d0  READ  move.w (0x00b0001a).l,D0w
+  00000b26  WRITE  move.w #0x2,(0x00b0001a).l
+  00003d2e  READ  move.w (0x00b0001a).l,D0w
+  00003d3a  READ  move.w (0x00b0001a).l,D0w
+  00003d46  READ  move.w (0x00b0001a).l,D0w
+  00003d52  WRITE  move.w #0x4,(0x00b0001a).l
+  00004528  WRITE  move.w #0x4,(0x00b0001a).l
+  000046de  WRITE  move.w #0x3,(0x00b0001a).l
+  000047e8  WRITE  move.w #0x3,(0x00b0001a).l
+  00003f7e  READ  move.w (0x00b0001a).l,D0w
+  00003f8a  READ  move.w (0x00b0001a).l,D0w
+  00003f96  READ  move.w (0x00b0001a).l,D0w
+  00003fa2  WRITE  move.w #0x4,(0x00b0001a).l
+  000050f6  WRITE  move.w #0x502,(0x00b0001a).l
+  00003c50  READ  move.w (A4),D3w
+  00003c78  WRITE  move.w #0x3,(A4)
+  00003c8a  WRITE  move.w D3w,(A4)
+  00003ca6  READ  move.w (A3),D6w
+  00003cb8  WRITE  move.w #0x3,(A3)
+  00003ce0  WRITE  move.w D6w,(A3)
+
+== 00b0001c ==
+  000004ca  READ  movea.w (0x00b0001c).l,A0
+  000004de  WRITE  move.w #0x3,(0x00b0001c).l
+  00000524  WRITE  move.w A0w,(0x00b0001c).l
+  00003cae  READ  move.w (A2),D5w
+  00003cbc  WRITE  move.w #0x3,(A2)
+  00003ce2  WRITE  move.w D5w,(A2)
+
+== 00b00030 ==
+  000004f6  READ  move.w (0x00b00030).l,D0w
+  00000504  READ  move.w (0x00b00030).l,D0w
+  00000512  WRITE  move.w D0w,(0x00b00030).l
+  00003cd6  READ  move.w (A1),D0w
+  00003cde  WRITE  move.w D0w,(A1)
+
+== 00b00042 ==
+  00004a7e  WRITE  move.w #0x19b,(0x00b00042).l
+  00004b0c  WRITE  move.w #0x1fdf,(0x00b00042).l
+  00004b50  WRITE  move.w #0x19b,(0x00b00042).l
+  00004b84  WRITE  move.w #0x1fdf,(0x00b00042).l
+  00004c1c  WRITE  move.w #0x19b,(0x00b00042).l
+  00004c74  WRITE  move.w #0x190,(0x00b00042).l
+
+== 00b00044 ==
+  00004a12  WRITE  move.w #0xa2,(0x00b00044).l
+  00004aa0  WRITE  move.w #0xa0,(0x00b00044).l
+  00004be0  WRITE  move.w #0xa0,(0x00b00044).l
+  00004c38  WRITE  move.w #0xa2,(0x00b00044).l
+
+== 00b00048 ==
+  00004a86  WRITE  move.w #0x40,(0x00b00048).l
+  00004b14  WRITE  move.w #0x40,(0x00b00048).l
+  00004b8c  WRITE  move.w #0x40,(0x00b00048).l
+  00004c24  WRITE  move.w #0x8,(0x00b00048).l
+  00004c7c  WRITE  move.w #0x40,(0x00b00048).l
+
+== 00b0004a ==
+  00004a8e  WRITE  move.w #0x40,(0x00b0004a).l
+  00004b1c  WRITE  move.w #0x40,(0x00b0004a).l
+  00004b94  WRITE  move.w #0x40,(0x00b0004a).l
+  00004c2c  WRITE  move.w #0x40,(0x00b0004a).l
+
+== 00b01000 ==
+  00004510  WRITE  move.w #0x400,(0x00b01000).l
+  000042bc  READ  move.w (0x00b01000).l,D0w
+  000042c6  WRITE  move.w D0w,(0x00b01000).l
+  000042d4  READ  move.w (0x00b01000).l,D0w
+  000042de  WRITE  move.w D0w,(0x00b01000).l
+  000042e4  READ  move.w (0x00b01000).l,D0w
+  000042ee  WRITE  move.w D0w,(0x00b01000).l
+  00004306  WRITE  move.w #0x402,(0x00b01000).l
+  00004336  READ  move.w (0x00b01000).l,D0w
+  00004340  WRITE  move.w D0w,(0x00b01000).l
+  00004362  WRITE  move.w #0x407,(0x00b01000).l
+  00004392  READ  move.w (0x00b01000).l,D0w
+  0000439c  WRITE  move.w D0w,(0x00b01000).l
+  000043a2  READ  move.w (0x00b01000).l,D0w
+  000043b0  WRITE  move.w #0x425,(0x00b01000).l
+  000043e8  READ  move.w (0x00b01000).l,D0w
+  000043f6  WRITE  move.w #0x406,(0x00b01000).l
+  00004426  READ  move.w (0x00b01000).l,D0w
+  00004430  WRITE  move.w D0w,(0x00b01000).l
+  0000444e  READ  move.w (0x00b01000).l,D0w
+  00004458  WRITE  move.w D0w,(0x00b01000).l
+  0000445e  READ  move.w (0x00b01000).l,D0w
+  00004468  WRITE  move.w D0w,(0x00b01000).l
+  00008d6a  WRITE  move.w #0x3a0,(0x00b01000).l
+  00004dcc  WRITE  move.w #0x406,(0x00b01000).l
+  00004dfc  READ  move.w (0x00b01000).l,D0w
+  00004e06  WRITE  move.w D0w,(0x00b01000).l
+  00005090  READ  move.w (0x00b01000).l,D0w
+  0000509a  WRITE  move.w D0w,(0x00b01000).l
+  000050a0  READ  move.w (0x00b01000).l,D0w
+  000050aa  WRITE  move.w D0w,(0x00b01000).l
+
+== 00b01002 ==
+  00004518  WRITE  move.w #0x2,(0x00b01002).l
+  00008d72  WRITE  move.w #0x0,(0x00b01002).l
+
+== 00b01004 ==
+  000042cc  WRITE  move.w #0x3,(0x00b01004).l
+  00004356  WRITE  move.w #0x3,(0x00b01004).l
+  00004446  WRITE  move.w #0x3,(0x00b01004).l
+  00008d7a  WRITE  move.w #0x80,(0x00b01004).l
+  00004e1c  WRITE  move.w #0x3,(0x00b01004).l
+
+== 00b01006 ==
+  000042b4  WRITE  move.w #0x0,(0x00b01006).l
+  0000430e  WRITE  move.w #0x0,(0x00b01006).l
+  00004346  READ  move.w (0x00b01006).l,D0w
+  00004350  WRITE  move.w D0w,(0x00b01006).l
+  0000436a  WRITE  move.w #0x0,(0x00b01006).l
+  000043b8  WRITE  move.w #0x0,(0x00b01006).l
+  000043fe  WRITE  move.w #0x0,(0x00b01006).l
+  00004436  READ  move.w (0x00b01006).l,D0w
+  00004440  WRITE  move.w D0w,(0x00b01006).l
+  00008d82  WRITE  move.w #0x0,(0x00b01006).l
+  00004dd4  WRITE  move.w #0x0,(0x00b01006).l
+  00004e0c  READ  move.w (0x00b01006).l,D0w
+  00004e16  WRITE  move.w D0w,(0x00b01006).l
+
+== 00b01008 ==
+  00000216  WRITE  move.w #-0xf9,(0x00b01008).l
+  0000428c  WRITE  move.w #-0xf9,(0x00b01008).l
+  00004316  WRITE  move.w #-0xf3,(0x00b01008).l
+  00004372  WRITE  move.w #-0xf3,(0x00b01008).l
+  000043c0  WRITE  move.w #-0xf9,(0x00b01008).l
+  00004406  WRITE  move.w #-0xf3,(0x00b01008).l
+  00008d3c  WRITE  move.w #-0xf9,(0x00b01008).l
+  00004ddc  WRITE  move.w #-0xf3,(0x00b01008).l
+
+== 00b0100a ==
+  00001138  READ  move.w (0x00b0100a).l,D0w
+  00001142  WRITE  move.w D0w,(0x00b0100a).l
+  00001178  READ  move.w (0x00b0100a).l,D0w
+  00001182  WRITE  move.w D0w,(0x00b0100a).l
+  000011ca  READ  move.w (0x00b0100a).l,D0w
+  000011d4  WRITE  move.w D0w,(0x00b0100a).l
+  00001210  READ  move.w (0x00b0100a).l,D0w
+  0000121a  WRITE  move.w D0w,(0x00b0100a).l
+  000012a4  READ  move.w (0x00b0100a).l,D0w
+  000012ae  WRITE  move.w D0w,(0x00b0100a).l
+  000012e4  READ  move.w (0x00b0100a).l,D0w
+  000012ee  WRITE  move.w D0w,(0x00b0100a).l
+  00001336  READ  move.w (0x00b0100a).l,D0w
+  00001340  WRITE  move.w D0w,(0x00b0100a).l
+  0000137c  READ  move.w (0x00b0100a).l,D0w
+  00001386  WRITE  move.w D0w,(0x00b0100a).l
+  00004d08  READ  move.w (0x00b0100a).l,D0w
+  00004d12  WRITE  move.w D0w,(0x00b0100a).l
+  00004e24  WRITE  move.w #0x6,(0x00b0100a).l
+  00004ee6  READ  move.w (0x00b0100a).l,D0w
+  00004ef0  WRITE  move.w D0w,(0x00b0100a).l
+  000050b0  WRITE  move.w #0x6,(0x00b0100a).l
+  00005136  READ  move.w (0x00b0100a).l,D0w
+  00005140  WRITE  move.w D0w,(0x00b0100a).l
+
+== 00b0100c ==
+  00003752  READ  move.w (0x00b0100c).l,D0w
+  0000375c  WRITE  move.w D0w,(0x00b0100c).l
+  0000378c  READ  move.w (0x00b0100c).l,D0w
+  00004bcc  READ  move.w (0x00b0100c).l,D0w
+  00004bd6  WRITE  move.w D0w,(0x00b0100c).l
+  00004d8e  READ  move.w (0x00b0100c).l,D0w
+  00004d98  WRITE  move.w D0w,(0x00b0100c).l
+  00004e8a  READ  move.w (0x00b0100c).l,D0w
+  00004e94  WRITE  move.w D0w,(0x00b0100c).l
+  00004fc0  READ  move.w (0x00b0100c).l,D0w
+  00004fca  WRITE  move.w D0w,(0x00b0100c).l
+  000037f0  READ  move.w (0x00b0100c).l,D0w
+  000037fa  WRITE  move.w D0w,(0x00b0100c).l
+
+== 00b01014 ==
+  0000429c  WRITE  move.w #0x33,(0x00b01014).l
+  00004326  WRITE  move.w #0x33,(0x00b01014).l
+  00004382  WRITE  move.w #0x33,(0x00b01014).l
+  000043d0  WRITE  move.w #0x33,(0x00b01014).l
+  00004416  WRITE  move.w #0x33,(0x00b01014).l
+  00008d52  READ  move.w (0x00b01014).l,D0w
+  00008d5c  WRITE  move.w D0w,(0x00b01014).l
+  00008e68  READ  move.w (0x00b01014).l,D0w
+  00004dec  WRITE  move.w #0x33,(0x00b01014).l
+
+== 00b01018 ==
+  00004294  WRITE  move.w #0x1c,(0x00b01018).l
+  0000431e  WRITE  move.w #0x35,(0x00b01018).l
+  0000437a  WRITE  move.w #0x35,(0x00b01018).l
+  000043c8  WRITE  move.w #0x1c,(0x00b01018).l
+  0000440e  WRITE  move.w #0x35,(0x00b01018).l
+  00008d44  WRITE  move.w #0x5,(0x00b01018).l
+  00004de4  WRITE  move.w #0x35,(0x00b01018).l
+
+== 00b0101a ==
+  000042a4  WRITE  move.w #0x122,(0x00b0101a).l
+  0000432e  WRITE  move.w #0x12c,(0x00b0101a).l
+  0000438a  WRITE  move.w #0x12c,(0x00b0101a).l
+  000043d8  WRITE  move.w #0x122,(0x00b0101a).l
+  0000441e  WRITE  move.w #0x12c,(0x00b0101a).l
+  00008d62  WRITE  move.w #0xeb,(0x00b0101a).l
+  00004df4  WRITE  move.w #0x12c,(0x00b0101a).l
+
+== 00b0101e ==
+  00004494  READ  move.w (0x00b0101e).l,D0w
+  0000449e  WRITE  move.w D0w,(0x00b0101e).l
+  00004580  READ  move.w (0x00b0101e).l,D0w
+  0000458a  WRITE  move.w D0w,(0x00b0101e).l
+  00003768  READ  move.w (0x00b0101e).l,D0w
+  00003772  WRITE  move.w D0w,(0x00b0101e).l
+  0000377a  READ  move.w (0x00b0101e).l,D0w
+  00003784  WRITE  move.w D0w,(0x00b0101e).l
+  000046ce  READ  move.w (0x00b0101e).l,D0w
+  000046d8  WRITE  move.w D0w,(0x00b0101e).l
+  000047d8  READ  move.w (0x00b0101e).l,D0w
+  000047e2  WRITE  move.w D0w,(0x00b0101e).l
+  00006910  READ  move.w (0x00b0101e).l,D0w
+  0000691a  WRITE  move.w D0w,(0x00b0101e).l
+  00007360  READ  move.w (0x00b0101e).l,D0w
+  0000736a  WRITE  move.w D0w,(0x00b0101e).l
+  00004d78  READ  move.w (0x00b0101e).l,D0w
+  00004d82  WRITE  move.w D0w,(0x00b0101e).l
+  00004e74  READ  move.w (0x00b0101e).l,D0w
+  00004e7e  WRITE  move.w D0w,(0x00b0101e).l
+  0000510c  READ  move.w (0x00b0101e).l,D0w
+
+== 00b01020 ==
+  00000d1e  READ  move.w (0x00b01020).l,D0w
+  00000d28  WRITE  move.w D0w,(0x00b01020).l
+  00004538  READ  move.w (0x00b01020).l,D0w
+  00004542  WRITE  move.w D0w,(0x00b01020).l
+  00004548  READ  move.w (0x00b01020).l,D0w
+  00004552  WRITE  move.w D0w,(0x00b01020).l
+
+== 00b01022 ==
+  000045b6  WRITE  move.w #0x0,(0x00b01022).l
+  000042ac  WRITE  move.w #0x0,(0x00b01022).l
+  000043e0  WRITE  move.w #0x0,(0x00b01022).l
+
+== 00b01028 ==
+  00001128  WRITE  move.w #0x0,(0x00b01028).l
+  00001168  WRITE  move.w #0x0,(0x00b01028).l
+  000011ba  WRITE  move.w #0x0,(0x00b01028).l
+  00001200  WRITE  move.w #0x0,(0x00b01028).l
+  00001294  WRITE  move.w #0x0,(0x00b01028).l
+  000012d4  WRITE  move.w #0x0,(0x00b01028).l
+  00001326  WRITE  move.w #0x0,(0x00b01028).l
+  0000136c  WRITE  move.w #0x0,(0x00b01028).l
+  00004cf4  WRITE  move.w (0x00ff174c).l,(0x00b01028).l
+  00004ed2  WRITE  move.w (0x00ff174c).l,(0x00b01028).l
+  00004fec  WRITE  move.w #0x0,(0x00b01028).l
+  00005122  WRITE  move.w (0x00ff174c).l,(0x00b01028).l
+
+== 00b0102a ==
+  00001130  WRITE  move.w #0x0,(0x00b0102a).l
+  00001170  WRITE  move.w #0x40,(0x00b0102a).l
+  000011c2  WRITE  move.w #0x40,(0x00b0102a).l
+  00001208  WRITE  move.w #0x0,(0x00b0102a).l
+  0000129c  WRITE  move.w #0x0,(0x00b0102a).l
+  000012dc  WRITE  move.w #0x40,(0x00b0102a).l
+  0000132e  WRITE  move.w #0x40,(0x00b0102a).l
+  00001374  WRITE  move.w #0x0,(0x00b0102a).l
+  00004cfe  WRITE  move.w (0x00ff174e).l,(0x00b0102a).l
+  00004edc  WRITE  move.w (0x00ff174e).l,(0x00b0102a).l
+  00004ff4  WRITE  move.w #0x0,(0x00b0102a).l
+  0000512c  WRITE  move.w (0x00ff174e).l,(0x00b0102a).l
+
+== 00b01030 ==
+  00004914  WRITE  move.w #0x2002,(0x00b01030).l
+  00004a56  READ  move.w (0x00b01030).l,D0w
+  00004a60  WRITE  move.w D0w,(0x00b01030).l
+  00004a66  READ  move.w (0x00b01030).l,D0w
+  00004a70  WRITE  move.w D0w,(0x00b01030).l
+  00004ae4  READ  move.w (0x00b01030).l,D0w
+  00004aee  WRITE  move.w D0w,(0x00b01030).l
+  00004af4  READ  move.w (0x00b01030).l,D0w
+  00004afe  WRITE  move.w D0w,(0x00b01030).l
+  00004b38  READ  move.w (0x00b01030).l,D0w
+  00004b42  WRITE  move.w D0w,(0x00b01030).l
+  00004b5c  READ  move.w (0x00b01030).l,D0w
+  00004b66  WRITE  move.w D0w,(0x00b01030).l
+  00004b6c  READ  move.w (0x00b01030).l,D0w
+  00004b76  WRITE  move.w D0w,(0x00b01030).l
+  00004bf4  READ  move.w (0x00b01030).l,D0w
+  00004bfe  WRITE  move.w D0w,(0x00b01030).l
+  00004c04  READ  move.w (0x00b01030).l,D0w
+  00004c0e  WRITE  move.w D0w,(0x00b01030).l
+  00004c4c  READ  move.w (0x00b01030).l,D0w
+  00004c56  WRITE  move.w D0w,(0x00b01030).l
+  00004c5c  READ  move.w (0x00b01030).l,D0w
+  00004c66  WRITE  move.w D0w,(0x00b01030).l
+  00003810  WRITE  move.w #-0x5ed0,(0x00b01030).l
+
+== 00b01032 ==
+  0000491c  WRITE  move.w #0x3f00,(0x00b01032).l
+  00003818  WRITE  move.w #0x3ffc,(0x00b01032).l
+
+== 00b01034 ==
+  00004a1a  WRITE  move.w #0x2000,(0x00b01034).l
+  00004a76  WRITE  move.w #0x0,(0x00b01034).l
+  00004aa8  WRITE  move.w #0x0,(0x00b01034).l
+  00004b04  WRITE  move.w #0x0,(0x00b01034).l
+  00004b48  WRITE  move.w #0x2000,(0x00b01034).l
+  00004b7c  WRITE  move.w #0x2000,(0x00b01034).l
+  00004be8  WRITE  move.w #0x2000,(0x00b01034).l
+  00004c14  WRITE  move.w #0x0,(0x00b01034).l
+  00004c40  WRITE  move.w #0x0,(0x00b01034).l
+  00004c6c  WRITE  move.w #0x0,(0x00b01034).l
+
+== 00b01036 ==
+  00004520  WRITE  move.w #0x1,(0x00b01036).l
+  0000588e  WRITE  move.w #0x1,(0x00b01036).l
+
+== 00b01037 ==
+  000052ce  WRITE  move.b #0x1,(0x00b01037).l
+
+== 00b01038 ==
+  00004b24  READ  move.w (0x00b01038).l,D0w
+  00004b2e  WRITE  move.w D0w,(0x00b01038).l
+  00004b9c  READ  move.w (0x00b01038).l,D0w
+  00004ba6  WRITE  move.w D0w,(0x00b01038).l
+  00008d92  READ  move.w (0x00b01038).l,D0w
+  00008d9c  WRITE  move.w D0w,(0x00b01038).l
+  00008db8  READ  move.w (0x00b01038).l,D0w
+  00008dc2  WRITE  move.w D0w,(0x00b01038).l
+  00008e76  READ  move.w (0x00b01038).l,D0w
+  00008e80  WRITE  move.w D0w,(0x00b01038).l
+
+== 00b01052 ==
+  00004bc6  WRITE  move.w D0w,(0x00b01052).l
+
+== 00b01054 ==
+  000007b0  WRITE  move.w #0x2620,(0x00b01054).l
+  000044c8  WRITE  move.w #0x3020,(0x00b01054).l
+
+== 00b0105e ==
+  0000077c  WRITE  move.w #0x0,(0x00b0105e).l
+  000045be  WRITE  move.w #0x0,(0x00b0105e).l
+  000050fe  WRITE  clr.w (0x00b0105e).l
+
+== 00b01068 ==
+  00000738  WRITE  move.w #0xed,(0x00b01068).l
+  000009de  WRITE  move.w #0x11c,(0x00b01068).l
+  000009fc  WRITE  move.w #0x164,(0x00b01068).l
+  00000ae6  WRITE  move.w #0x11c,(0x00b01068).l
+  00000b10  WRITE  move.w #0xb2,(0x00b01068).l
+  00000b32  WRITE  move.w #0xb2,(0x00b01068).l
+  00000bd6  WRITE  move.w #0xed,(0x00b01068).l
+  00003d62  WRITE  move.w #0xb2,(0x00b01068).l
+  00003d92  WRITE  move.w #0x11c,(0x00b01068).l
+  00003d9e  WRITE  move.w #0xed,(0x00b01068).l
+  00003f56  WRITE  move.w #0xed,(0x00b01068).l
+  00003fb2  WRITE  move.w #0xb2,(0x00b01068).l
+  00003fe2  WRITE  move.w #0x11c,(0x00b01068).l
+  00003fee  WRITE  move.w #0xed,(0x00b01068).l
+
+== 00b0106a ==
+  00003d16  WRITE  move.w #0x70a,(0x00b0106a).l
+  00003f5e  WRITE  move.w #0x151d,(0x00b0106a).l
+
+== 00b0106c ==
+  00003d1e  WRITE  move.w #0xa03,(0x00b0106c).l
+  00003f66  WRITE  move.w #0x1d0b,(0x00b0106c).l
+
+== 00b0106e ==
+  00003d26  WRITE  move.w #0x120b,(0x00b0106e).l
+  00003f6e  WRITE  move.w #0x360b,(0x00b0106e).l
+
+== 00b0107a ==
+  00003f76  WRITE  move.w #0x39f0,(0x00b0107a).l
+
+== 00c00000 ==
+  00001b2c  WRITE  move.w #-0x1,(0x00c00000).l
+  00001b48  WRITE  move.w #0xe00,(0x00c00000).l
+  00001c42  WRITE  move.w #0xe,(0x00c00000).l
+  00001c7e  WRITE  move.w #0xe,(0x00c00000).l
+  00001ca6  WRITE  move.w #0xe00,(0x00c00000).l
+  00005f4e  WRITE  move.w D1w,(0x00c00000).l
+  00006460  WRITE  move.w D0w,(0x00c00000).l
+  000064f4  WRITE  move.w D0w,(0x00c00000).l
+  00006582  WRITE  move.w D0w,(0x00c00000).l
+  00006656  WRITE  move.w D0w,(0x00c00000).l
+  0000667e  WRITE  move.w D0w,(0x00c00000).l
+  00006696  WRITE  move.w (A0),(0x00c00000).l
+  000066b4  WRITE  move.w D0w,(0x00c00000).l
+  000067cc  WRITE  move.l D4,(0x00c00000).l
+  0000681c  WRITE  move.l D1,(0x00c00000).l
+  00006834  WRITE  move.w #0x0,(0x00c00000).l
+  00006852  WRITE  move.w D1w,(0x00c00000).l
+  00007262  WRITE  move.l D1,(0x00c00000).l
+  00007280  WRITE  move.w #0x0,(0x00c00000).l
+  000072a0  WRITE  move.w D1w,(0x00c00000).l
+  000074e8  WRITE  move.l D0,(0x00c00000).l
+  00007c36  WRITE  move.l D0,(0x00c00000).l
+  00007c3e  WRITE  move.l D0,(0x00c00000).l
+  00007c46  WRITE  move.l D0,(0x00c00000).l
+  00007c4e  WRITE  move.l D0,(0x00c00000).l
+  00007c56  WRITE  move.l D0,(0x00c00000).l
+  00007c5e  WRITE  move.l D0,(0x00c00000).l
+  00007c66  WRITE  move.l D0,(0x00c00000).l
+  00007c6e  WRITE  move.l D0,(0x00c00000).l
+  00007c76  WRITE  move.l D0,(0x00c00000).l
+  00007c7e  WRITE  move.l D0,(0x00c00000).l
+  00007c86  WRITE  move.l D0,(0x00c00000).l
+  00007c8e  WRITE  move.l D0,(0x00c00000).l
+  00005f18  WRITE  move.w D4w,(0x00c00000).l
+  00005fb8  WRITE  move.w D0w,(0x00c00000).l
+  000060ae  WRITE  move.l D1,(0x00c00000).l
+  00006112  WRITE  move.w A0w,(0x00c00000).l
+  00006156  READ  move.w (0x00c00000).l,D0w
+  0000672c  WRITE  move.l D0,(0x00c00000).l
+  000069a8  WRITE  move.w D2w,(0x00c00000).l
+  000069dc  WRITE  move.l D2,(0x00c00000).l
+  00006a24  READ  move.w (0x00c00000).l,D0w
+  00006a74  READ  move.w (0x00c00000).l,(A0)+
+  00006ab6  WRITE  move.w (0x12,SP),(0x00c00000).l
+  00006b02  WRITE  move.w D0w,(0x00c00000).l
+  00006c86  WRITE  move.w (A0),(0x00c00000).l
+  00006ce6  READ  move.w (0x00c00000).l,(A0)
+  00006e08  WRITE  move.w (A0),(0x00c00000).l
+  00006ec6  WRITE  move.l D0,(0x00c00000).l
+  00006ece  WRITE  move.l D0,(0x00c00000).l
+  00006ed6  WRITE  move.l D0,(0x00c00000).l
+  00006ede  WRITE  move.l D0,(0x00c00000).l
+  00006ee6  WRITE  move.l D0,(0x00c00000).l
+  00006eee  WRITE  move.l D0,(0x00c00000).l
+  00006ef6  WRITE  move.l D0,(0x00c00000).l
+  00006efe  WRITE  move.l D0,(0x00c00000).l
+  00006f92  WRITE  move.w D4w,(0x00c00000).l
+  00006fde  WRITE  move.w D4w,(0x00c00000).l
+  000073e4  WRITE  move.l D3,(0x00c00000).l
+  00007424  READ  move.l (0x00c00000).l,D0
+  00007468  READ  move.l (0x00c00000).l,(A0)+
+  000074a2  WRITE  move.l (0x10,SP),(0x00c00000).l
+  00007688  WRITE  move.l A0,(0x00c00000).l
+  000078dc  WRITE  move.l (A0),(0x00c00000).l
+  00007932  WRITE  move.l (A0),(0x00c00000).l
+  00007a20  READ  move.l (0x00c00000).l,(A0)
+  00007af8  WRITE  move.l (A0),(0x00c00000).l
+  00007b52  WRITE  move.l (A0),(0x00c00000).l
+  00007d12  WRITE  move.w D4w,(0x00c00000).l
+  00007d5e  WRITE  move.w D4w,(0x00c00000).l
+  00000258  WRITE  move.w D0w,(A3)
+  0000027e  WRITE  move.l D0,(A3)
+  00000288  WRITE  move.l D0,(A3)
+  000002b4  DATA  
+  00164ad0  DATA  
+
+== 00c00004 ==
+  00000226  WRITE  move.w #-0x7ecc,(0x00c00004).l
+  0000030e  READ  tst.w (0x00c00004).l
+  00000b56  WRITE  move.w D0w,(0x00c00004).l
+  00000b98  WRITE  move.w D0w,(0x00c00004).l
+  00000bcc  WRITE  move.w D0w,(0x00c00004).l
+  00001b22  WRITE  move.l #-0x3fe20000,(0x00c00004).l
+  00001b3e  WRITE  move.l #-0x3fc20000,(0x00c00004).l
+  00001c38  WRITE  move.l #-0x3fa20000,(0x00c00004).l
+  00001c74  WRITE  move.l #-0x3f440000,(0x00c00004).l
+  00001c9c  WRITE  move.l #-0x3f840000,(0x00c00004).l
+  00001d50  WRITE  move.l #-0x3fc40000,(0x00c00004).l
+  000027ae  WRITE  move.w D0w,(0x00c00004).l
+  00002f1a  WRITE  move.w D0w,(0x00c00004).l
+  00001f64  WRITE  move.w D0w,(0x00c00004).l
+  00003d6e  READ  move.w (0x00c00004).l,D0w
+  00003d7e  READ  move.w (0x00c00004).l,D0w
+  00004262  READ  move.w (0x00c00004).l,D0w
+  000046b0  WRITE  move.w D0w,(0x00c00004).l
+  000046ee  WRITE  move.w #-0x8000,(0x00c00004).l
+  000046f6  WRITE  move.w #-0x7ea0,(0x00c00004).l
+  000046fe  WRITE  move.w #-0x7dd0,(0x00c00004).l
+  00004706  WRITE  move.w #-0x7cd4,(0x00c00004).l
+  0000470e  WRITE  move.w #-0x7bf9,(0x00c00004).l
+  00004716  WRITE  move.w #-0x7aac,(0x00c00004).l
+  0000471e  WRITE  move.w #-0x7900,(0x00c00004).l
+  00004726  WRITE  move.w #-0x7501,(0x00c00004).l
+  0000472e  WRITE  move.w #-0x7500,(0x00c00004).l
+  00004736  WRITE  move.w #-0x737f,(0x00c00004).l
+  0000473e  WRITE  move.w #-0x72d5,(0x00c00004).l
+  00004746  WRITE  move.w #-0x7100,(0x00c00004).l
+  0000474e  WRITE  move.w #-0x7000,(0x00c00004).l
+  00004756  WRITE  move.w #-0x6f00,(0x00c00004).l
+  0000475e  WRITE  move.w #-0x6e00,(0x00c00004).l
+  00004766  WRITE  move.w #-0x6d00,(0x00c00004).l
+  0000476e  WRITE  move.w #-0x6c00,(0x00c00004).l
+  00004776  WRITE  move.w #-0x6b00,(0x00c00004).l
+  0000477e  WRITE  move.w #-0x6a00,(0x00c00004).l
+  00004786  WRITE  move.w #-0x6900,(0x00c00004).l
+  0000478e  WRITE  move.w #-0x6800,(0x00c00004).l
+  00004796  WRITE  move.w #-0x6700,(0x00c00004).l
+  000047f8  WRITE  move.w #-0x8000,(0x00c00004).l
+  00004800  WRITE  move.w #-0x7ea0,(0x00c00004).l
+  00004808  WRITE  move.w #-0x7dd0,(0x00c00004).l
+  00004810  WRITE  move.w #-0x7cd4,(0x00c00004).l
+  00004818  WRITE  move.w #-0x7bf9,(0x00c00004).l
+  00004820  WRITE  move.w #-0x7aac,(0x00c00004).l
+  00004828  WRITE  move.w #-0x7900,(0x00c00004).l
+  00004830  WRITE  move.w #-0x7501,(0x00c00004).l
+  00004838  WRITE  move.w #-0x7500,(0x00c00004).l
+  00004840  WRITE  move.w #-0x737f,(0x00c00004).l
+  00004848  WRITE  move.w #-0x72d5,(0x00c00004).l
+  00004850  WRITE  move.w #-0x7100,(0x00c00004).l
+  00004858  WRITE  move.w #-0x7000,(0x00c00004).l
+  00004860  WRITE  move.w #-0x6f00,(0x00c00004).l
+  00004868  WRITE  move.w #-0x6e00,(0x00c00004).l
+  00004870  WRITE  move.w #-0x6d00,(0x00c00004).l
+  00004878  WRITE  move.w #-0x6c00,(0x00c00004).l
+  00004880  WRITE  move.w #-0x6b00,(0x00c00004).l
+  00004888  WRITE  move.w #-0x6a00,(0x00c00004).l
+  00004890  WRITE  move.w #-0x6900,(0x00c00004).l
+  00004898  WRITE  move.w #-0x6800,(0x00c00004).l
+  000048a0  WRITE  move.w #-0x6700,(0x00c00004).l
+  00005ca2  WRITE  move.w D0w,(0x00c00004).l
+  00005e78  READ  move.w (0x00c00004).l,D0w
+  00005e8e  READ  move.w (0x00c00004).l,D0w
+  00005f48  WRITE  move.l D0,(0x00c00004).l
+  00006422  WRITE  move.l D0,(0x00c00004).l
+  0000642a  READ  move.w (0x00c00004).l,D0w
+  00006446  READ  move.w (0x00c00004).l,D0w
+  000064a0  WRITE  move.l D0,(0x00c00004).l
+  000064a8  READ  move.w (0x00c00004).l,D0w
+  000064d8  READ  move.w (0x00c00004).l,D0w
+  00006530  WRITE  move.l D0,(0x00c00004).l
+  00006538  READ  move.w (0x00c00004).l,D0w
+  00006568  READ  move.w (0x00c00004).l,D0w
+  0000661a  WRITE  move.l D0,(0x00c00004).l
+  00006766  WRITE  move.l #0x41000000,(0x00c00004).l
+  00006772  READ  move.w (0x00c00004).l,D0w
+  000067be  READ  move.w (0x00c00004).l,D0w
+  000067da  WRITE  move.l #0x40800000,(0x00c00004).l
+  0000680c  WRITE  move.l #0x40000000,(0x00c00004).l
+  00006828  WRITE  move.l #0x40000010,(0x00c00004).l
+  00006846  WRITE  move.l #-0x40000000,(0x00c00004).l
+  00006874  WRITE  move.w #-0x6800,(0x00c00004).l
+  000068b0  WRITE  move.w D0w,(0x00c00004).l
+  00006950  WRITE  move.w D0w,(0x00c00004).l
+  00007250  WRITE  move.l #0x40000000,(0x00c00004).l
+  00007274  WRITE  move.l #0x40000010,(0x00c00004).l
+  00007292  WRITE  move.l #-0x40000000,(0x00c00004).l
+  000072c4  WRITE  move.w #-0x677e,(0x00c00004).l
+  00007300  WRITE  move.w D0w,(0x00c00004).l
+  000073a0  WRITE  move.w D0w,(0x00c00004).l
+  000074da  WRITE  move.l D2,(0x00c00004).l
+  00005de2  WRITE  move.w D0w,(0x00c00004).l
+  00007c20  WRITE  move.l D0,(0x00c00004).l
+  00007dfe  WRITE  move.w D0w,(0x00c00004).l
+  00007e0e  WRITE  move.w D1w,(0x00c00004).l
+  00007e20  WRITE  move.w D0w,(0x00c00004).l
+  00007e32  WRITE  move.w D0w,(0x00c00004).l
+  00007e42  WRITE  move.w D2w,(0x00c00004).l
+  00007e64  READ  move.w (0x00c00004).l,D0w
+  00007ea0  WRITE  move.l D0,(0x00c00004).l
+  00007ee0  WRITE  move.l D0,(0x00c00004).l
+  00008e26  READ  move.w (0x00c00004).l,D0w
+  00003fbe  READ  move.w (0x00c00004).l,D0w
+  00003fce  READ  move.w (0x00c00004).l,D0w
+  00004e48  READ  move.w (0x00c00004).l,D0w
+  00004e58  READ  move.w (0x00c00004).l,D0w
+  00005f12  WRITE  move.l D0,(0x00c00004).l
+  00005f94  WRITE  move.l D0,(0x00c00004).l
+  0000608e  WRITE  move.l D0,(0x00c00004).l
+  0000609c  READ  move.w (0x00c00004).l,D0w
+  000060f8  WRITE  move.l D0,(0x00c00004).l
+  00006100  READ  move.w (0x00c00004).l,D0w
+  00006150  WRITE  move.l D0,(0x00c00004).l
+  000066fa  WRITE  move.l #0x41000000,(0x00c00004).l
+  00006706  READ  move.w (0x00c00004).l,D0w
+  0000671c  READ  move.w (0x00c00004).l,D0w
+  00006738  WRITE  move.l #0x40800000,(0x00c00004).l
+  000069a0  WRITE  move.l D0,(0x00c00004).l
+  000069d4  WRITE  move.l D0,(0x00c00004).l
+  00006a1e  WRITE  move.l D0,(0x00c00004).l
+  00006a6a  WRITE  move.l D2,(0x00c00004).l
+  00006ab0  WRITE  move.l D1,(0x00c00004).l
+  00006af4  WRITE  move.l D2,(0x00c00004).l
+  00006b4a  READ  move.w (0x00c00004).l,D0w
+  00006b7c  WRITE  move.l D0,(0x00c00004).l
+  00006c6a  READ  move.w (0x00c00004).l,D0w
+  00006cc2  READ  move.w (0x00c00004).l,D0w
+  00006cd2  WRITE  move.l D0,(0x00c00004).l
+  00006d0a  READ  move.w (0x00c00004).l,D0w
+  00006d3a  WRITE  move.l D0,(0x00c00004).l
+  00006de4  READ  move.w (0x00c00004).l,D0w
+  00006eb0  WRITE  move.l D0,(0x00c00004).l
+  0000708e  WRITE  move.w D0w,(0x00c00004).l
+  0000709a  WRITE  move.w D1w,(0x00c00004).l
+  000070ac  WRITE  move.w D0w,(0x00c00004).l
+  000070be  WRITE  move.w D0w,(0x00c00004).l
+  000070ce  WRITE  move.w D2w,(0x00c00004).l
+  000070f0  READ  move.w (0x00c00004).l,D0w
+  0000712c  WRITE  move.l D0,(0x00c00004).l
+  0000716c  WRITE  move.l D0,(0x00c00004).l
+  00006f48  WRITE  move.w #-0x70ff,(0x00c00004).l
+  00006f5a  WRITE  move.w D0w,(0x00c00004).l
+  00006f6a  WRITE  move.w D1w,(0x00c00004).l
+  00006f70  WRITE  move.w #-0x6880,(0x00c00004).l
+  00006f9a  READ  move.w (0x00c00004).l,D0w
+  00006fd6  WRITE  move.l D0,(0x00c00004).l
+  0000701c  WRITE  move.l D0,(0x00c00004).l
+  00007048  WRITE  move.w #-0x70fe,(0x00c00004).l
+  000073da  WRITE  move.l D2,(0x00c00004).l
+  0000741e  WRITE  move.l D0,(0x00c00004).l
+  0000745e  WRITE  move.l D2,(0x00c00004).l
+  0000749c  WRITE  move.l D1,(0x00c00004).l
+  00007648  WRITE  move.l D0,(0x00c00004).l
+  0000766a  READ  move.w (0x00c00004).l,D0w
+  0000767a  READ  move.w (0x00c00004).l,D0w
+  000077dc  WRITE  move.l D0,(0x00c00004).l
+  00007a04  WRITE  move.l D0,(0x00c00004).l
+  00007a34  WRITE  move.l #-0x40000000,(0x00c00004).l
+  00007b0c  WRITE  move.l #-0x40000000,(0x00c00004).l
+  00007cda  WRITE  move.w D0w,(0x00c00004).l
+  00007cea  WRITE  move.w D1w,(0x00c00004).l
+  00007cf0  WRITE  move.w #-0x6880,(0x00c00004).l
+  00007d1a  READ  move.w (0x00c00004).l,D0w
+  00007d56  WRITE  move.l D0,(0x00c00004).l
+  00007d9c  WRITE  move.l D0,(0x00c00004).l
+  00000242  READ  move.w (A4),D0w
+  0000024e  WRITE  move.w D5w,(A4)
+  00000256  WRITE  move.l (A5)+,(A4)
+  00000278  WRITE  move.l (A5)+,(A4)
+  0000027a  WRITE  move.l (A5)+,(A4)
+  00000284  WRITE  move.l (A5)+,(A4)
+  000002b8  DATA  
+  00164ad4  DATA  
+
+== 00c00011 ==
+  00005560  WRITE  move.b D0b,(0x00c00011).l
+  00005568  WRITE  move.b D1b,(0x00c00011).l
+  0000557a  WRITE  move.b D0b,(0x00c00011).l
+  00005582  WRITE  move.b D1b,(0x00c00011).l
+  00005594  WRITE  move.b D0b,(0x00c00011).l
+  0000559c  WRITE  move.b D1b,(0x00c00011).l
+  00005486  WRITE  move.b D0b,(0x00c00011).l
+  00005492  WRITE  move.b D0b,(0x00c00011).l
+  0000549e  WRITE  move.b D0b,(0x00c00011).l
+  000054aa  WRITE  move.b D0b,(0x00c00011).l
+  0000552a  WRITE  move.b D0b,(0x00c00011).l
+  00000290  WRITE  move.b (A5)+,(0x11,A3)

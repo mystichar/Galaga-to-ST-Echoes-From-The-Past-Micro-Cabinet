@@ -1,0 +1,34 @@
+00000226  IMM 8134  move.w #-0x7ecc,(0x00c00004).l
+000004ec  ori.w #0x80,D0w
+0000078a  ori.w #0x800,D0w
+000037b6  ori.w #0x80,D0w
+000037c6  ori.w #0x800,D0w
+00003a88  ori.w #0x80,D0w
+00003ab8  ori.w #0x800,D0w
+00003cc2  ori.w #0x80,D0w
+00004454  ori.w #0x80,D0w
+000046ee  move.w #-0x8000,(0x00c00004).l
+0000472e  IMM 8B00  move.w #-0x7500,(0x00c00004).l
+00004736  IMM 8C81  move.w #-0x737f,(0x00c00004).l
+000047f8  move.w #-0x8000,(0x00c00004).l
+00004838  IMM 8B00  move.w #-0x7500,(0x00c00004).l
+00004840  IMM 8C81  move.w #-0x737f,(0x00c00004).l
+00004f76  ori.w #0x80,D0w
+00004f86  ori.w #0x800,D0w
+0000501a  cmpi.l #0x8cdf6,(0xc,SP)
+0000515a  cmpi.l #0x8cdf6,(0xc,SP)
+000052ae  ori.w #0x800,(0x00a1010c).l
+000052be  ori.w #0x80,(0x00a10104).l
+000052ee  move.l #0x8000,D0
+0000535a  ori.w #0x80,(0x00a1010c).l
+0000536a  ori.w #0x800,(0x00a10104).l
+000055f2  cmpi.l #0x800,D0
+000060aa  move.w #0x800,D0w
+00006652  addi.w #0x80,D0w
+000066b0  addi.w #0x80,D0w
+00007570  cmpi.l #0x80000,D1
+000075d4  cmpi.l #0x8000000,D1
+00007732  cmpi.l #0x8000000,D1
+00007a5a  cmpi.l #0x80000,D0
+00007aa4  cmpi.l #0x8000000,D0
+00008d7a  move.w #0x80,(0x00b01004).l

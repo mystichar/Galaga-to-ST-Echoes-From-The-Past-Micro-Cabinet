@@ -1,0 +1,7 @@
+005C60  tst.b $ff172a.l
+005C66  sge.b d0
+005C68  ext.w d0
+005C6A  movea.w d0, a0
+005C6C  move.l a0, d0
+005C6E  addq.l #$1, d0
+005C70  rts 

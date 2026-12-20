@@ -1,0 +1,32 @@
+003722  move.w $a1010a.l, d0
+003728  andi.w #$ffcf, d0
+00372C  move.w d0, $a1010a.l
+003732  move.w $a1000c.l, d0
+003738  andi.w #$ffcf, d0
+00373C  move.w d0, $a1000c.l
+003742  move.w $a10006.l, d1
+003748  andi.w #$30, d1
+00374C  btst.b #$4, d1
+003750  beq.b $378c
+003752  move.w $b0100c.l, d0
+003758  andi.w #$fffb, d0
+00375C  move.w d0, $b0100c.l
+003762  btst.b #$5, d1
+003766  beq.b $377a
+003768  move.w $b0101e.l, d0
+00376E  andi.w #$fffb, d0
+003772  move.w d0, $b0101e.l
+003778  rts 
+00377A  move.w $b0101e.l, d0
+003780  ori.w #$4, d0
+003784  move.w d0, $b0101e.l
+00378A  rts 
+00378C  move.w $b0100c.l, d0
+003792  ori.w #$4, d0
+003796  bra.b $375c
+003798  nop 
+00379A  lea.l -$10(a7), a7
+00379E  move.l d2, -(a7)
+0037A0  move.w $a1010c.l, d0
+0037A6  andi.w #$ff7f, d0
+0037AA  move.w d0, $a1010c.l

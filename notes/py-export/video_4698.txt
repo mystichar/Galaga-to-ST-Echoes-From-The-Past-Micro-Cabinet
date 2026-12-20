@@ -1,0 +1,92 @@
+004698  move.b $ff1713.l, d0
+00469E  andi.b #$bf, d0
+0046A2  move.b d0, $ff1713.l
+0046A8  andi.w #$81bf, d0
+0046AC  ori.w #$8100, d0
+0046B0  move.w d0, $c00004.l
+0046B6  move.w #$2700, sr
+0046BA  jsr $5c60.l
+0046C0  cmpi.w #$1, d0
+0046C4  beq.w $47d2
+0046C8  jsr $685e.l
+0046CE  move.w $b0101e.l, d0
+0046D4  andi.w #$fffe, d0
+0046D8  move.w d0, $b0101e.l
+0046DE  move.w #$3, $b0001a.l
+0046E6  move.w #$7, $b00012.l
+0046EE  move.w #$8000, $c00004.l
+0046F6  move.w #$8160, $c00004.l
+0046FE  move.w #$8230, $c00004.l
+004706  move.w #$832c, $c00004.l
+00470E  move.w #$8407, $c00004.l
+004716  move.w #$8554, $c00004.l
+00471E  move.w #$8700, $c00004.l
+004726  move.w #$8aff, $c00004.l
+00472E  move.w #$8b00, $c00004.l
+004736  move.w #$8c81, $c00004.l
+00473E  move.w #$8d2b, $c00004.l
+004746  move.w #$8f00, $c00004.l
+00474E  move.w #$9000, $c00004.l
+004756  move.w #$9100, $c00004.l
+00475E  move.w #$9200, $c00004.l
+004766  move.w #$9300, $c00004.l
+00476E  move.w #$9400, $c00004.l
+004776  move.w #$9500, $c00004.l
+00477E  move.w #$9600, $c00004.l
+004786  move.w #$9700, $c00004.l
+00478E  move.w #$9800, $c00004.l
+004796  move.w #$9900, $c00004.l
+00479E  move.w #$100, $a11100.l
+0047A6  move.w #$100, $a11200.l
+0047AE  moveq #$0, d1
+0047B0  move.w $a11100.l, d0
+0047B6  move.w d0, d1
+0047B8  btst.b #$8, d1
+0047BC  bne.b $47b0
+0047BE  movea.l #$a00000, a0
+0047C4  move.w #$1fff, d0
+0047C8  clr.b (a0)+
+0047CA  subq.w #$1, d0
+0047CC  bpl.b $47c8
+0047CE  bra.w $48be
+0047D2  jsr $72ac.l
+0047D8  move.w $b0101e.l, d0
+0047DE  andi.w #$fffe, d0
+0047E2  move.w d0, $b0101e.l
+0047E8  move.w #$3, $b0001a.l
+0047F0  move.w #$7, $b00012.l
+0047F8  move.w #$8000, $c00004.l
+004800  move.w #$8160, $c00004.l
+004808  move.w #$8230, $c00004.l
+004810  move.w #$832c, $c00004.l
+004818  move.w #$8407, $c00004.l
+004820  move.w #$8554, $c00004.l
+004828  move.w #$8700, $c00004.l
+004830  move.w #$8aff, $c00004.l
+004838  move.w #$8b00, $c00004.l
+004840  move.w #$8c81, $c00004.l
+004848  move.w #$8d2b, $c00004.l
+004850  move.w #$8f00, $c00004.l
+004858  move.w #$9000, $c00004.l
+004860  move.w #$9100, $c00004.l
+004868  move.w #$9200, $c00004.l
+004870  move.w #$9300, $c00004.l
+004878  move.w #$9400, $c00004.l
+004880  move.w #$9500, $c00004.l
+004888  move.w #$9600, $c00004.l
+004890  move.w #$9700, $c00004.l
+004898  move.w #$9800, $c00004.l
+0048A0  move.w #$9900, $c00004.l
+0048A8  move.w #$100, $a11100.l
+0048B0  move.w #$100, $a11200.l
+0048B8  moveq #$0, d1
+0048BA  bra.w $47b0
+0048BE  move.b #$0, $a10009.l
+0048C6  move.b #$0, $a1000b.l
+0048CE  move.w $a1000c.l, d0
+0048D4  andi.w #$ff00, d0
+0048D8  move.w d0, $a1000c.l
+0048DE  move.w $a1010a.l, d0
+0048E4  ori.w #$10, d0
+0048E8  move.w d0, $a1010a.l
+0048EE  rts

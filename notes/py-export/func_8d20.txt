@@ -1,0 +1,103 @@
+008D20  move.l #$11, (a7)
+008D26  jsr (a3)
+008D28  move.l #$29, (a7)
+008D2E  jsr (a3)
+008D30  move.l #$2c, (a7)
+008D36  jsr (a3)
+008D38  addq.l #$4, a7
+008D3A  move.b d2, d3
+008D3C  move.w #$ff07, $b01008.l
+008D44  move.w #$5, $b01018.l
+008D4C  tst.b d2
+008D4E  beq.w $8e68
+008D52  move.w $b01014.l, d0
+008D58  ori.w #$e00, d0
+008D5C  move.w d0, $b01014.l
+008D62  move.w #$eb, $b0101a.l
+008D6A  move.w #$3a0, $b01000.l
+008D72  move.w #$0, $b01002.l
+008D7A  move.w #$80, $b01004.l
+008D82  move.w #$0, $b01006.l
+008D8A  pea.l $2c.w
+008D8E  jsr (a3)
+008D90  addq.l #$4, a7
+008D92  move.w $b01038.l, d0
+008D98  ori.w #$1000, d0
+008D9C  move.w d0, $b01038.l
+008DA2  ori.b #$c, $a10110.l
+008DAA  pea.l $1.w
+008DAE  jsr (a5)
+008DB0  move.l #$14, (a7)
+008DB6  jsr (a4)
+008DB8  move.w $b01038.l, d0
+008DBE  andi.w #$efff, d0
+008DC2  move.w d0, $b01038.l
+008DC8  clr.l (a7)
+008DCA  jsr (a5)
+008DCC  move.l #$2a, (a7)
+008DD2  jsr (a3)
+008DD4  clr.l (a7)
+008DD6  lea.l $88b0(pc), a4
+008DDA  jsr (a2)
+008DDC  clr.l (a7)
+008DDE  jsr (a2)
+008DE0  move.l #$1, (a7)
+008DE6  jsr (a2)
+008DE8  move.l #$3e, (a7)
+008DEE  jsr (a2)
+008DF0  move.l #$2b, (a7)
+008DF6  jsr (a3)
+008DF8  addq.l #$4, a7
+008DFA  tst.b d3
+008DFC  beq.b $8e3a
+008DFE  clr.l -(a7)
+008E00  jsr (a2)
+008E02  clr.l (a7)
+008E04  jsr (a2)
+008E06  clr.l (a7)
+008E08  jsr (a2)
+008E0A  move.l #$ef, (a7)
+008E10  jsr (a2)
+008E12  clr.l (a7)
+008E14  jsr $904c.l
+008E1A  move.l #$2c, (a7)
+008E20  jsr (a3)
+008E22  addq.l #$4, a7
+008E24  moveq #$0, d1
+008E26  move.w $c00004.l, d0
+008E2C  move.w d0, d1
+008E2E  moveq #$c, d0
+008E30  and.l d1, d0
+008E32  moveq #$c, d2
+008E34  cmp.l d0, d2
+008E36  bne.b $8e26
+008E38  bra.b $8e76
+008E3A  clr.l -(a7)
+008E3C  jsr (a4)
+008E3E  move.l #$8, (a7)
+008E44  jsr (a4)
+008E46  clr.l (a7)
+008E48  jsr (a4)
+008E4A  move.l #$e7, (a7)
+008E50  jsr (a4)
+008E52  clr.l (a7)
+008E54  jsr $904c.l
+008E5A  move.l #$2c, (a7)
+008E60  jsr (a3)
+008E62  addq.l #$4, a7
+008E64  moveq #$0, d1
+008E66  bra.b $8e26
+008E68  move.w $b01014.l, d0
+008E6E  andi.w #$ff, d0
+008E72  bra.w $8d5c
+008E76  move.w $b01038.l, d0
+008E7C  ori.w #$1000, d0
+008E80  move.w d0, $b01038.l
+008E86  pea.l $1.w
+008E8A  jsr (a5)
+008E8C  addq.l #$4, a7
+008E8E  move.w #$de, $a1010e.l
+008E96  movem.l (a7)+, d2-d3/a2-a5
+008E9A  rts 
+008E9C  move.l d2, -(a7)
+008E9E  move.l -$5556(a7), d1

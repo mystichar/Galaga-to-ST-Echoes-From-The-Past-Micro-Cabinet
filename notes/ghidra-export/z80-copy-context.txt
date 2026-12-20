@@ -1,0 +1,3 @@
+00000b5c  move.l #0xe2b0,(0x00ff176e).l
+
+Z80 stub F3 ED 56 found at 0002F8

@@ -1,0 +1,47 @@
+# Copyrighted ROMs, firmware dumps, and extracted binaries
+ROM/
+Source Flash/
+My Dump/
+firmware/
+*.bin
+*.BIN
+*.md.bak
+*.gen
+*.smd
+*.32x
+RedKid-Probe.zip
+
+# Local tools and emulators
+tools/jdk*/
+emulator/
+*.exe
+*.dll
+
+# Ghidra project databases; keep analysis scripts
+ghidra/*.gpr
+ghidra/*.rep/
+ghidra/**/*.lock
+ghidra/**/*.lock~
+
+# Logs and generated analysis scratch
+*.log
+notes/ghidra-headless.log
+notes/ghidra-export/*.bin
+notes/py-export/header.txt
+notes/py-export/star-trek-header.txt
+notes/py-export/z80-boot-hex.txt
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS / editor
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/

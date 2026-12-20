@@ -1,0 +1,9 @@
+000BF0  clr.b $ff164c.l
+000BF6  clr.b $ff164e.l
+000BFC  clr.b $ff1656.l
+000C02  clr.b $ff1653.l
+000C08  clr.b $ff1645.l
+000C0E  clr.b $ff164f.l
+000C14  move.b #$1, $ff1651.l
+000C1C  move.b #$1, $ff1652.l
+000C24  rts

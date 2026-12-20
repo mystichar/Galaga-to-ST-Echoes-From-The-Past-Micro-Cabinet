@@ -1,0 +1,124 @@
+004084  move.l d2, -(a7)
+004086  movea.l #$a10005, a0
+00408C  tst.b $b(a7)
+004090  bne.b $4094
+004092  subq.l #$2, a0
+004094  move.b #$40, (a0)
+004098  nop
+00409A  nop
+00409C  move.b (a0), d0
+00409E  andi.w #$3f, d0
+0040A2  move.b #$0, (a0)
+0040A6  nop
+0040A8  nop
+0040AA  move.b (a0), d1
+0040AC  moveq #$30, d2
+0040AE  and.l d2, d1
+0040B0  lsl.l #$2, d1
+0040B2  or.w d1, d0
+0040B4  not.w d0
+0040B6  andi.l #$ff, d0
+0040BC  move.l (a7)+, d2
+0040BE  rts
+0040C0  movem.l d2-d7, -(a7)
+0040C4  movea.l #$a10005, a0
+0040CA  tst.b $1f(a7)
+0040CE  bne.b $40d2
+0040D0  subq.l #$2, a0
+0040D2  clr.b d7
+0040D4  clr.w d2
+0040D6  clr.w d3
+0040D8  clr.w d5
+0040DA  clr.w d4
+0040DC  move.b #$40, (a0)
+0040E0  nop
+0040E2  nop
+0040E4  move.b (a0), d0
+0040E6  move.b d0, d2
+0040E8  moveq #$0, d6
+0040EA  cmpi.b #$70, d2
+0040EE  beq.w $41ba
+0040F2  move.b #$0, (a0)
+0040F6  nop
+0040F8  nop
+0040FA  lsl.w #$8, d2
+0040FC  move.b (a0), d0
+0040FE  andi.w #$ff, d0
+004102  or.w d0, d2
+004104  cmpi.b #$37, d2
+004108  beq.w $41ba
+00410C  move.b #$40, (a0)
+004110  nop
+004112  nop
+004114  move.b (a0), d0
+004116  move.b d0, d3
+004118  move.b #$0, (a0)
+00411C  nop
+00411E  nop
+004120  lsl.w #$8, d3
+004122  move.b (a0), d1
+004124  andi.w #$ff, d1
+004128  or.w d3, d1
+00412A  move.b #$40, (a0)
+00412E  nop
+004130  nop
+004132  move.b (a0), d0
+004134  move.b d0, d5
+004136  move.b #$0, (a0)
+00413A  nop
+00413C  nop
+00413E  lsl.w #$8, d5
+004140  move.b (a0), d0
+004142  andi.w #$ff, d0
+004146  or.w d0, d5
+004148  move.b #$40, (a0)
+00414C  nop
+00414E  nop
+004150  move.b (a0), d0
+004152  move.b d0, d4
+004154  move.b #$0, (a0)
+004158  nop
+00415A  nop
+00415C  lsl.w #$8, d4
+00415E  move.b (a0), d0
+004160  andi.w #$ff, d0
+004164  or.w d0, d4
+004166  move.b #$40, (a0)
+00416A  cmp.w d2, d1
+00416C  bne.b $41ba
+00416E  cmp.w d2, d5
+004170  beq.b $41b6
+004172  move.w d2, d3
+004174  lsr.w #$8, d3
+004176  andi.w #$3f, d3
+00417A  lsl.w #$2, d2
+00417C  andi.w #$c0, d2
+004180  or.w d3, d2
+004182  tst.b d7
+004184  beq.b $418e
+004186  not.w d2
+004188  clr.l d6
+00418A  move.b d2, d6
+00418C  bra.b $41ba
+00418E  moveq #$f, d0
+004190  and.l d5, d0
+004192  moveq #$0, d6
+004194  tst.l d0
+004196  bne.b $41ba
+004198  move.w d4, d5
+00419A  lsl.w #$4, d5
+00419C  andi.w #$f000, d5
+0041A0  lsl.w #$8, d4
+0041A2  andi.w #$f00, d4
+0041A6  or.w d5, d4
+0041A8  or.w d2, d4
+0041AA  not.w d4
+0041AC  ori.w #$f00, d4
+0041B0  clr.l d6
+0041B2  move.w d4, d6
+0041B4  bra.b $41ba
+0041B6  moveq #$1, d7
+0041B8  bra.b $4172
+0041BA  move.l d6, d0
+0041BC  movem.l (a7)+, d2-d7
+0041C0  rts

@@ -1,0 +1,111 @@
+0004A8  move.l a2, -(a7)
+0004AA  move.w #$f, $ff16d8.l
+0004B2  move.w #$f, $0.w
+0004B8  jsr $bf0.l
+0004BE  jsr $351c.l
+0004C4  move.w $b0001a.l, d1
+0004CA  movea.w $b0001c.l, a0
+0004D0  movea.w $b00010.l, a1
+0004D6  move.w #$3, $b0001a.l
+0004DE  move.w #$3, $b0001c.l
+0004E6  move.w $b00010.l, d0
+0004EC  ori.w #$80, d0
+0004F0  move.w d0, $b00010.l
+0004F6  move.w $b00030.l, d0
+0004FC  lsr.w #$8, d0
+0004FE  tst.b d0
+000500  blt.w $662
+000504  move.w $b00030.l, d0
+00050A  andi.w #$ff, d0
+00050E  ori.w #$8000, d0
+000512  move.w d0, $b00030.l
+000518  clr.b $ff130c.l
+00051E  move.w d1, $b0001a.l
+000524  move.w a0, $b0001c.l
+00052A  move.w a1, $b00010.l
+000530  clr.b $ff1644.l
+000536  move.w $b00010.l, d0
+00053C  ori.w #$40, d0
+000540  move.w d0, $b00010.l
+000546  move.w $a10006.l, d0
+00054C  andi.w #$f7ff, d0
+000550  move.w d0, $a10006.l
+000556  jsr $3aca.l
+00055C  jsr $3c46.l
+000562  clr.b $ff1655.l
+000568  jsr $3650.l
+00056E  cmpi.b #$2, d0
+000572  bne.b $5ec
+000574  move.b #$1, $ff1655.l
+00057C  jsr $4472.l
+000582  move.w $a1010a.l, d0
+000588  andi.w #$f7ff, d0
+00058C  move.w d0, $a1010a.l
+000592  move.w $a10006.l, d0
+000598  andi.w #$f7ff, d0
+00059C  move.w d0, $a10006.l
+0005A2  pea.l $1.w
+0005A6  lea.l $5cac.l, a2
+0005AC  jsr (a2)
+0005AE  jsr $c7c.l
+0005B4  jsr $3eb6.l
+0005BA  jsr $686a.l
+0005C0  addq.l #$4, a7
+0005C2  cmpi.b #$1, $ff1655.l
+0005CA  beq.w $66c
+0005CE  move.w #$2300, sr
+0005D2  clr.l -(a7)
+0005D4  jsr $4084.l
+0005DA  andi.w #$84, d0
+0005DE  addq.l #$4, a7
+0005E0  cmpi.w #$84, d0
+0005E4  bne.w $6bc
+0005E8  bra.w $6a0
+0005EC  move.b #$2, $ff1655.l
+0005F4  move.b $11170.l, $ff1646.l
+0005FE  bne.w $57c
+000602  jsr $369e.l
+000608  move.b d0, $ff1646.l
+00060E  jsr $4472.l
+000614  move.w $a1010a.l, d0
+00061A  andi.w #$f7ff, d0
+00061E  move.w d0, $a1010a.l
+000624  move.w $a10006.l, d0
+00062A  andi.w #$f7ff, d0
+00062E  move.w d0, $a10006.l
+000634  pea.l $1.w
+000638  lea.l $5cac.l, a2
+00063E  jsr (a2)
+000640  jsr $c7c.l
+000646  jsr $3eb6.l
+00064C  jsr $686a.l
+000652  addq.l #$4, a7
+000654  cmpi.b #$1, $ff1655.l
+00065C  bne.w $5ce
+000660  bra.b $66c
+000662  move.b d0, $ff130c.l
+000668  bra.w $51e
+00066C  pea.l $5.w
+000670  jsr $5216.l
+000676  move.w $a10104.l, d0
+00067C  andi.w #$bfff, d0
+000680  move.w d0, $a10104.l
+000686  addq.l #$4, a7
+000688  move.w #$2300, sr
+00068C  clr.l -(a7)
+00068E  jsr $4084.l
+000694  andi.w #$84, d0
+000698  addq.l #$4, a7
+00069A  cmpi.w #$84, d0
+00069E  bne.b $6bc
+0006A0  clr.l -(a7)
+0006A2  jsr (a2)
+0006A4  move.w $a10104.l, d0
+0006AA  andi.w #$bfff, d0
+0006AE  move.w d0, $a10104.l
+0006B4  jsr $1ad2.l
+0006BA  addq.l #$4, a7
+0006BC  jsr $6cc.l
+0006C2  moveq #$0, d0
+0006C4  movea.l (a7)+, a2
+0006C6  rts

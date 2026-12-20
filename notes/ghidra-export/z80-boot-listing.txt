@@ -1,0 +1,151 @@
+ram:0000  JP 0x0046
+ram:0003  db 00
+ram:0004  db 00
+ram:0005  db 00
+ram:0006  db 00
+ram:0007  db 00
+ram:0008  NOP
+ram:0009  NOP
+ram:000a  NOP
+ram:000b  NOP
+ram:000c  NOP
+ram:000d  NOP
+ram:000e  NOP
+ram:000f  NOP
+ram:0010  NOP
+ram:0011  NOP
+ram:0012  NOP
+ram:0013  NOP
+ram:0014  NOP
+ram:0015  NOP
+ram:0016  NOP
+ram:0017  NOP
+ram:0018  NOP
+ram:0019  db 00
+ram:001a  db 00
+ram:001b  db 00
+ram:001c  db 00
+ram:001d  db 00
+ram:001e  db 00
+ram:001f  db 00
+ram:0020  NOP
+ram:0021  NOP
+ram:0022  NOP
+ram:0023  NOP
+ram:0024  NOP
+ram:0025  NOP
+ram:0026  NOP
+ram:0027  NOP
+ram:0028  NOP
+ram:0029  NOP
+ram:002a  NOP
+ram:002b  NOP
+ram:002c  NOP
+ram:002d  NOP
+ram:002e  NOP
+ram:002f  NOP
+ram:0030  NOP
+ram:0031  db 00
+ram:0032  db 00
+ram:0033  db 00
+ram:0034  db 00
+ram:0035  db 00
+ram:0036  db 00
+ram:0037  db 00
+ram:0038  NOP
+ram:0039  NOP
+ram:003a  NOP
+ram:003b  NOP
+ram:003c  NOP
+ram:003d  NOP
+ram:003e  NOP
+ram:003f  NOP
+ram:0040  NOP
+ram:0041  NOP
+ram:0042  NOP
+ram:0043  NOP
+ram:0044  NOP
+ram:0045  NOP
+ram:0046  DI
+ram:0047  IM 1
+ram:0049  LD SP,0x2000
+ram:004c  LD A,(0x0039)
+ram:004f  OR A
+ram:0050  JP Z,0x004c
+ram:0053  LD HL,0x3a
+ram:0056  LD DE,0x40
+ram:0059  LD BC,0x6
+ram:005c  LDIR
+ram:005e  LD A,0x0
+ram:0060  LD (0x0039),A
+ram:0063  LD A,0xb4
+ram:0065  LD (0x4002),A
+ram:0068  LD A,0xc0
+ram:006a  LD (0x4003),A
+ram:006d  LD A,0x2b
+ram:006f  LD (0x4000),A
+ram:0072  LD A,0x80
+ram:0074  LD (0x4001),A
+ram:0077  LD A,(0x0043)
+ram:007a  LD C,A
+ram:007b  LD A,(0x0044)
+ram:007e  LD B,A
+ram:007f  LD A,0x6
+ram:0081  DEC A
+ram:0082  JP NZ,0x0081
+ram:0085  LD HL,0x6000
+ram:0088  LD A,(0x0041)
+ram:008b  RLCA
+ram:008c  LD (HL),A
+ram:008d  LD A,(0x0042)
+ram:0090  LD (HL),A
+ram:0091  RRCA
+ram:0092  LD (HL),A
+ram:0093  RRCA
+ram:0094  LD (HL),A
+ram:0095  RRCA
+ram:0096  LD (HL),A
+ram:0097  RRCA
+ram:0098  LD (HL),A
+ram:0099  RRCA
+ram:009a  LD (HL),A
+ram:009b  RRCA
+ram:009c  LD (HL),A
+ram:009d  RRCA
+ram:009e  LD (HL),A
+ram:009f  LD A,(0x0040)
+ram:00a2  LD L,A
+ram:00a3  LD A,(0x0041)
+ram:00a6  OR 0x80
+ram:00a8  LD H,A
+ram:00a9  LD A,0x2a
+ram:00ab  LD (0x4000),A
+ram:00ae  LD A,(HL)
+ram:00af  LD (0x4001),A
+ram:00b2  LD HL,0x40
+ram:00b5  LD A,(HL)
+ram:00b6  ADD A,0x1
+ram:00b8  LD (HL),A
+ram:00b9  INC HL
+ram:00ba  LD A,(HL)
+ram:00bb  ADC A,0x0
+ram:00bd  LD (HL),A
+ram:00be  INC HL
+ram:00bf  LD A,(HL)
+ram:00c0  ADC A,0x0
+ram:00c2  LD (HL),A
+ram:00c3  LD A,(0x0039)
+ram:00c6  OR A
+ram:00c7  JP NZ,0x004c
+ram:00ca  DEC BC
+ram:00cb  LD A,B
+ram:00cc  OR C
+ram:00cd  JP NZ,0x007f
+ram:00d0  LD A,(0x0045)
+ram:00d3  OR A
+ram:00d4  JP Z,0x004c
+ram:00d7  DEC A
+ram:00d8  LD A,(0x0045)
+ram:00db  LD B,0xff
+ram:00dd  LD C,0xff
+ram:00df  JP 0x007f

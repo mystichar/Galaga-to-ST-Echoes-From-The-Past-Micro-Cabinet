@@ -1,0 +1,91 @@
+004472  tst.b $ff164c.l
+004478  beq.w $4570
+00447C  move.w $b00010.l, d0
+004482  ori.w #$2f7, d0
+004486  move.w d0, $b00010.l
+00448C  move.w #$0, $b00000.l
+004494  move.w $b0101e.l, d0
+00449A  andi.w #$fffe, d0
+00449E  move.w d0, $b0101e.l
+0044A4  move.w #$100, $a11100.l
+0044AC  move.w #$100, $a11200.l
+0044B4  moveq #$0, d1
+0044B6  move.w $a11100.l, d0
+0044BC  move.w d0, d1
+0044BE  btst.b #$8, d1
+0044C2  bne.b $44b6
+0044C4  bsr.w $4204
+0044C8  move.w #$3020, $b01054.l
+0044D0  move.b #$1e, $a04000.l
+0044D8  move.b #$40, $a04001.l
+0044E0  move.b #$20, $a04000.l
+0044E8  move.b #$2e, $a04001.l
+0044F0  move.b #$13, $a04002.l
+0044F8  move.b #$1, $a04003.l
+004500  move.w #$0, $a11100.l
+004508  move.w #$0, $a11200.l
+004510  move.w #$400, $b01000.l
+004518  move.w #$2, $b01002.l
+004520  move.w #$1, $b01036.l
+004528  move.w #$4, $b0001a.l
+004530  move.w #$8, $b00012.l
+004538  move.w $b01020.l, d0
+00453E  ori.w #$40, d0
+004542  move.w d0, $b01020.l
+004548  move.w $b01020.l, d0
+00454E  andi.w #$ffbf, d0
+004552  move.w d0, $b01020.l
+004558  tst.l $ff1308.l
+00455E  beq.b $45a6
+004560  cmpi.b #$1, $ff1655.l
+004568  beq.b $45b6
+00456A  bsr.w $4240
+00456E  bra.b $45be
+004570  move.w #$2f7, $b00010.l
+004578  move.w #$0, $b00000.l
+004580  move.w $b0101e.l, d0
+004586  andi.w #$fffe, d0
+00458A  move.w d0, $b0101e.l
+004590  move.w #$100, $a11100.l
+004598  move.w #$100, $a11200.l
+0045A0  moveq #$0, d1
+0045A2  bra.w $44b6
+0045A6  jsr $3722.l
+0045AC  cmpi.b #$1, $ff1655.l
+0045B4  bne.b $456a
+0045B6  move.w #$0, $b01022.l
+0045BE  move.w #$0, $b0105e.l
+0045C6  move.w $a1010c.l, d0
+0045CC  andi.w #$ffdf, d0
+0045D0  move.w d0, $a1010c.l
+0045D6  move.w $a10106.l, d0
+0045DC  ori.w #$20, d0
+0045E0  move.w d0, $a10106.l
+0045E6  move.w $a10104.l, d0
+0045EC  ori.w #$20, d0
+0045F0  move.w d0, $a10104.l
+0045F6  move.w $a1010a.l, d0
+0045FC  andi.w #$fffe, d0
+004600  move.w d0, $a1010a.l
+004606  rts
+004608  move.w $6(a7), d0
+00460C  lsl.l #$2, d0
+00460E  andi.l #$3fffc, d0
+004614  movea.l d0, a0
+004616  cmpa.w #$0, a0
+00461A  ble.b $4646
+00461C  moveq #$0, d1
+00461E  move.w $c00004.l, d0
+004624  move.w d0, d1
+004626  btst.b #$3, d1
+00462A  beq.b $461e
+00462C  moveq #$0, d1
+00462E  move.w $c00004.l, d0
+004634  move.w d0, d1
+004636  btst.b #$3, d1
+00463A  bne.b $462e
+00463C  lea.l -$43(a0), a0
+004640  cmpa.w #$0, a0
+004644  bgt.b $461c
+004646  rts
+004648  nop

@@ -1,0 +1,164 @@
+0010AA  movem.l d2/a2-a3, -(a7)
+0010AE  move.w #$2700, sr
+0010B2  clr.w $ff1640.l
+0010B8  move.b $11174.l, d1
+0010BE  move.l #$1fff00, d0
+0010C4  cmpi.b #$4, d1
+0010C8  bhi.b $10de
+0010CA  move.l d1, d0
+0010CC  lsl.w #$3, d0
+0010CE  swap d0
+0010D0  clr.w d0
+0010D2  andi.l #$7f80000, d0
+0010D8  addi.l #$ffffff00, d0
+0010DE  move.l d0, -(a7)
+0010E0  pea.l $200.w
+0010E4  lea.l $ff0060.l, a2
+0010EA  jsr (a2)
+0010EC  move.w d0, $ff1640.l
+0010F2  move.b $11174.l, d2
+0010F8  addq.l #$8, a7
+0010FA  cmpi.b #$4, d2
+0010FE  bhi.w $11b2
+001102  cmpi.b #$8, d2
+001106  bls.w $11f8
+00110A  lsr.b #$3, d2
+00110C  subq.b #$1, d2
+00110E  lea.l $ff002c.l, a3
+001114  beq.w $11aa
+001118  clr.l -(a7)
+00111A  move.b d2, $3(a7)
+00111E  jsr (a3)
+001120  move.w #$8001, $a11310.l
+001128  move.w #$0, $b01028.l
+001130  move.w #$0, $b0102a.l
+001138  move.w $b0100a.l, d0
+00113E  ori.w #$2, d0
+001142  move.w d0, $b0100a.l
+001148  move.w #$8000, $a11310.l
+001150  move.l #$200000, -(a7)
+001156  clr.l -(a7)
+001158  jsr (a2)
+00115A  add.w d0, $ff1640.l
+001160  move.w #$8001, $a11310.l
+001168  move.w #$0, $b01028.l
+001170  move.w #$40, $b0102a.l
+001178  move.w $b0100a.l, d0
+00117E  ori.w #$2, d0
+001182  move.w d0, $b0100a.l
+001188  move.w #$8000, $a11310.l
+001190  move.l #$200000, -(a7)
+001196  clr.l -(a7)
+001198  jsr (a2)
+00119A  add.w d0, $ff1640.l
+0011A0  lea.l $14(a7), a7
+0011A4  subq.b #$1, d2
+0011A6  bne.w $1118
+0011AA  clr.l -(a7)
+0011AC  jsr (a3)
+0011AE  addq.l #$4, a7
+0011B0  bra.b $11f8
+0011B2  move.w #$8001, $a11310.l
+0011BA  move.w #$0, $b01028.l
+0011C2  move.w #$40, $b0102a.l
+0011CA  move.w $b0100a.l, d0
+0011D0  ori.w #$2, d0
+0011D4  move.w d0, $b0100a.l
+0011DA  move.w #$8000, $a11310.l
+0011E2  move.l #$200000, -(a7)
+0011E8  clr.l -(a7)
+0011EA  jsr (a2)
+0011EC  add.w d0, $ff1640.l
+0011F2  addq.l #$8, a7
+0011F4  bra.w $1102
+0011F8  move.w #$8001, $a11310.l
+001200  move.w #$0, $b01028.l
+001208  move.w #$0, $b0102a.l
+001210  move.w $b0100a.l, d0
+001216  ori.w #$2, d0
+00121A  move.w d0, $b0100a.l
+001220  move.w #$8000, $a11310.l
+001228  move.w #$2300, sr
+00122C  movem.l (a7)+, d2/a2-a3
+001230  rts
+001232  movem.l d2/a2-a3, -(a7)
+001236  move.w #$2700, sr
+00123A  move.b $11174.l, d2
+001240  moveq #$0, d0
+001242  move.b d2, d0
+001244  moveq #$4, d1
+001246  cmp.l d0, d1
+001248  bcc.b $124c
+00124A  moveq #$4, d0
+00124C  lsl.w #$3, d0
+00124E  swap d0
+001250  clr.w d0
+001252  move.l d0, -(a7)
+001254  clr.l -(a7)
+001256  lea.l $ff008a.l, a2
+00125C  jsr (a2)
+00125E  move.w d0, $ff1640.l
+001264  addq.l #$8, a7
+001266  cmpi.b #$4, d2
+00126A  bhi.w $131e
+00126E  cmpi.b #$8, d2
+001272  bls.w $1364
+001276  lsr.b #$3, d2
+001278  subq.b #$1, d2
+00127A  lea.l $ff002c.l, a3
+001280  beq.w $1316
+001284  clr.l -(a7)
+001286  move.b d2, $3(a7)
+00128A  jsr (a3)
+00128C  move.w #$8001, $a11310.l
+001294  move.w #$0, $b01028.l
+00129C  move.w #$0, $b0102a.l
+0012A4  move.w $b0100a.l, d0
+0012AA  ori.w #$2, d0
+0012AE  move.w d0, $b0100a.l
+0012B4  move.w #$8000, $a11310.l
+0012BC  move.l #$200000, -(a7)
+0012C2  clr.l -(a7)
+0012C4  jsr (a2)
+0012C6  add.w d0, $ff1640.l
+0012CC  move.w #$8001, $a11310.l
+0012D4  move.w #$0, $b01028.l
+0012DC  move.w #$40, $b0102a.l
+0012E4  move.w $b0100a.l, d0
+0012EA  ori.w #$2, d0
+0012EE  move.w d0, $b0100a.l
+0012F4  move.w #$8000, $a11310.l
+0012FC  move.l #$200000, -(a7)
+001302  clr.l -(a7)
+001304  jsr (a2)
+001306  add.w d0, $ff1640.l
+00130C  lea.l $14(a7), a7
+001310  subq.b #$1, d2
+001312  bne.w $1284
+001316  clr.l -(a7)
+001318  jsr (a3)
+00131A  addq.l #$4, a7
+00131C  bra.b $1364
+00131E  move.w #$8001, $a11310.l
+001326  move.w #$0, $b01028.l
+00132E  move.w #$40, $b0102a.l
+001336  move.w $b0100a.l, d0
+00133C  ori.w #$2, d0
+001340  move.w d0, $b0100a.l
+001346  move.w #$8000, $a11310.l
+00134E  move.l #$200000, -(a7)
+001354  clr.l -(a7)
+001356  jsr (a2)
+001358  add.w d0, $ff1640.l
+00135E  addq.l #$8, a7
+001360  bra.w $126e
+001364  move.w #$8001, $a11310.l
+00136C  move.w #$0, $b01028.l
+001374  move.w #$0, $b0102a.l
+00137C  move.w $b0100a.l, d0
+001382  ori.w #$2, d0
+001386  move.w d0, $b0100a.l
+00138C  move.w #$8000, $a11310.l
+001394  move.w #$2300, sr
+001398  movem.l (a7)+, d2/a2-a3
+00139C  rts

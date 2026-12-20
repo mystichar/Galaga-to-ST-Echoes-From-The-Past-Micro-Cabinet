@@ -1,0 +1,6 @@
+12FF08  ori.b #$6c, (a1)
+12FF0C  ori.b #$6c, (a1)
+12FF10  ori.b #$6c, (a1)
+12FF14  subq.w #$1, (a5)
+12FF16  clr.b $5445(a5)
+12FF1A  addq.w #$1, (a2)
