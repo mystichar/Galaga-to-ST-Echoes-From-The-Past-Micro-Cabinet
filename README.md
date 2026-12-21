@@ -37,3 +37,19 @@ MAME marks this hardware as not working, so it shows a red warning at startup. T
 The original firmware boots, shows the My Arcade splash, banks the embedded Galaga ROM, and reaches gameplay. MAME still flags these machines `MACHINE_NOT_WORKING` because the RedKid LCD path, some extended registers, and audio clocks are incomplete. Expect occasional garbled frames, a 270° presentation rotation, and unverified sound.
 
 Firmware reverse-engineering notes are in [notes/galaga-micro-player-pro-re.md](notes/galaga-micro-player-pro-re.md).
+
+## Play the Star Trek port
+
+Double-click `Play-Star-Trek-Micro-Player.bat`. It uses the same Galaga panel scans and button UI as `Play-Galaga-Micro-Player.bat`, and it boots `port/star_trek_mpp.68k.bin` in MAME's Genesis driver. The landscape game is letterboxed in the vertical cabinet screen.
+
+| Cabinet control | Key | Star Trek |
+|---|---|---|
+| Joystick | Arrow keys | D-pad |
+| Fire | Left Ctrl | A |
+| 1 Player | 1 | B |
+| 2 Players | 2 | C |
+| Credit | Left Alt | Start |
+| HOME | Home or H | Unused |
+| Quit | Esc | |
+
+The first screen is the pad diagnostic. Press Credit or Fire to continue into the game. Pass `-Bare` to `tools\run_star_trek_emulator.ps1` for a plain MAME window. Port notes are in [notes/star-trek-port.md](notes/star-trek-port.md).

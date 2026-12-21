@@ -364,9 +364,22 @@ class CabinetArt:
 
 
 class CabinetApp:
-    def __init__(self, machine: str, norotate: bool) -> None:
+    def __init__(
+        self,
+        machine: str,
+        norotate: bool,
+        cart: Path | None = None,
+        script: Path | None = None,
+        title: str = "Galaga Micro Player",
+        letterbox: bool = False,
+        dismiss_warning: bool = True,
+    ) -> None:
         self.machine = machine
         self.norotate = norotate
+        self.cart = cart
+        self.script = script
+        self.letterbox = letterbox
+        self.dismiss_warning = dismiss_warning
         self.art = CabinetArt()
         self.stick = [0.0, 0.0]
         self.mouse_stick = [0.0, 0.0]
@@ -393,7 +406,7 @@ class CabinetApp:
         self.view_h = max(480, int(round(self.art.height * self.scale)))
 
         self.root = tk.Tk()
-        self.root.title("Galaga Micro Player")
+        self.root.title(title)
         self.root.configure(bg="black")
         self.root.resizable(False, False)
         self.label = tk.Label(self.root, bd=0, highlightthickness=0, bg="black")
@@ -422,14 +435,22 @@ class CabinetApp:
         args = [
             str(MAME_EXE),
             self.machine,
-            "-rompath",
-            str(ROMS_DIR),
-            "-window",
-            "-skip_gameinfo",
-            "-nomaximize",
-            "-nomouse",
-            "-nokeepaspect",
         ]
+        if self.cart is not None:
+            args.extend(["-cart", str(self.cart)])
+        args.extend(
+            [
+                "-rompath",
+                str(ROMS_DIR),
+                "-window",
+                "-skip_gameinfo",
+                "-nomaximize",
+                "-nomouse",
+                "-keepaspect" if self.letterbox else "-nokeepaspect",
+            ]
+        )
+        if self.script is not None:
+            args.extend(["-autoboot_script", str(self.script), "-autoboot_delay", "0"])
         if self.norotate:
             args.append("-norotate")
         self.mame = subprocess.Popen(args, cwd=str(MAME_DIR))
@@ -590,10 +611,20 @@ class CabinetApp:
     def place_mame(self) -> None:
         if not self.mame_hwnd:
             return
-        x = int(round(SCREEN_HOLE[0] * self.scale))
-        y = int(round(SCREEN_HOLE[1] * self.scale))
-        w = int(round(SCREEN_HOLE[2] * self.scale))
-        h = int(round(SCREEN_HOLE[3] * self.scale))
+        hole_x, hole_y, hole_w, hole_h = SCREEN_HOLE
+        if self.letterbox:
+            # Landscape Genesis frame inside the vertical cabinet screen hole.
+            src_w, src_h = 320.0, 224.0
+            fit = min(hole_w / src_w, hole_h / src_h)
+            view_w = src_w * fit
+            view_h = src_h * fit
+            hole_x = hole_x + (hole_w - view_w) / 2
+            hole_y = hole_y + (hole_h - view_h) / 2
+            hole_w, hole_h = view_w, view_h
+        x = int(round(hole_x * self.scale))
+        y = int(round(hole_y * self.scale))
+        w = int(round(hole_w * self.scale))
+        h = int(round(hole_h * self.scale))
         user32.MoveWindow(self.mame_hwnd, x, y, w, h, True)
 
     def focus_mame(self) -> None:
@@ -602,7 +633,7 @@ class CabinetApp:
             user32.SetFocus(self.mame_hwnd)
 
     def clear_warning(self) -> None:
-        if self.warning_cleared or not self.mame_hwnd:
+        if not self.dismiss_warning or self.warning_cleared or not self.mame_hwnd:
             return
         if time.time() - self.embed_time < 1.2:
             return
@@ -650,9 +681,18 @@ def write_preview(path: Path) -> None:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Play Galaga firmware in a cabinet bezel.")
-    parser.add_argument("--machine", default="mygalag", choices=("mygalag", "mygalaga", "mygalagb"))
+    parser.add_argument(
+        "--machine",
+        default="mygalag",
+        choices=("mygalag", "mygalaga", "mygalagb", "genesis"),
+    )
     parser.add_argument("--norotate", action="store_true")
     parser.add_argument("--preview", type=Path, help="Write a still preview and exit")
+    parser.add_argument("--cart", type=Path, help="Genesis cartridge image")
+    parser.add_argument("--script", type=Path, help="MAME Lua autoboot script")
+    parser.add_argument("--title", default="Galaga Micro Player")
+    parser.add_argument("--letterbox", action="store_true", help="Fit a landscape frame in the screen hole")
+    parser.add_argument("--keep-warning", action="store_true", help="Do not auto-dismiss the MAME warning")
     return parser.parse_args()
 
 
@@ -662,7 +702,21 @@ def main() -> int:
     if args.preview:
         write_preview(args.preview)
         return 0
-    app = CabinetApp(args.machine, args.norotate)
+    cart = args.cart.resolve() if args.cart else None
+    script = args.script.resolve() if args.script else None
+    if cart is not None and not cart.exists():
+        raise FileNotFoundError(f"Cartridge was not found at {cart}")
+    if script is not None and not script.exists():
+        raise FileNotFoundError(f"MAME script was not found at {script}")
+    app = CabinetApp(
+        args.machine,
+        args.norotate,
+        cart=cart,
+        script=script,
+        title=args.title,
+        letterbox=args.letterbox,
+        dismiss_warning=not args.keep_warning,
+    )
     app.run()
     return 0
 
