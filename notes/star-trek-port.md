@@ -7,8 +7,8 @@ First flashable image for the original S29AL016. The cabinet still needs a hardw
 | File | Role | SHA-1 |
 |---|---|---|
 | `firmware/star_trek_echoes.md` | Unpatched Star Trek v1.1 working copy, 68000 byte order | `fe72aff307182dc6970048e88eaa5f03348781f5` |
-| `port/star_trek_mpp.68k.bin` | Patched 2 MB image, 68000 byte order | `d99508907731bcf91c60e3abf1fc4a221cff6974` |
-| `port/star_trek_mpp.bin` | Same image, word-swapped like the S29AL016 dump | `fa5e86bcd145c464ffa2cbd6d205bb2053ff6c28` |
+| `port/star_trek_mpp.68k.bin` | Patched 2 MB image, 68000 byte order | `f33cabd1a83fd7cb99198909775f1373f37bba33` |
+| `port/star_trek_mpp.bin` | Same image, word-swapped like the S29AL016 dump | `c88670c55f73be3d54b2c6183faca657749ac30b` |
 
 Rebuild with:
 
@@ -26,7 +26,7 @@ The next large zero runs were checked the same way. `0x0F4946-0x0F4BBE` and `0x0
 
 | Hole | Use | Size used |
 |---|---|---|
-| `0x0F4946-0x0F4BBE` | RedKid boot, LCD/audio bring-up, pad diagnostic | 576 / 632 |
+| `0x0F4946-0x0F4BBE` | RedKid boot, LCD/audio bring-up, pad diagnostic | 582 / 632 |
 | `0x0F56D4-0x0F5946` | Raw pad capture, replacement pad reader, hex font | 454 / 626 |
 
 ## Patch list
@@ -40,7 +40,7 @@ The shim:
 3. Writes `$B01008 = $FF07` and sets `$B00010` bit 6.
 4. Writes TMSS `SEGA` when the version register asks for it.
 5. Programs FM/PSG clocks `$B01054 = $2620` and `$B00018 = $77`.
-6. Applies the Galaga game-launch LCD values from `0x004472` / `0x004240`, including `$B01000`, `$B01036 = 1`, and later the diagnostic VDP uses H40 `$8C81`.
+6. Applies the Galaga game-launch LCD values from `0x004472` / `0x004240`, including `$B01000`, `$B01036 = 1`, and later the diagnostic VDP uses H40 `$8C81`. The diagnostic enables mode 5 before writing VDP autoincrement 2. Registers above 10 are ignored until mode 5 is on, and reset leaves autoincrement at 0, so the hex font upload would otherwise overwrite one address. Hex digits are written to plane A at `$C000`.
 7. Leaves bank registers `$B01028` / `$B0102A` at the default 2 MB window.
 8. Shows the pad diagnostic, then jumps to the original Star Trek reset `0x002B66`.
 
@@ -84,7 +84,7 @@ The flash image remaps those cabinet bits to the Star Trek pad:
 | Credit | Start | Pad 1 C |
 | HOME | Unused | Not mapped |
 
-The emulator runs this same flash image on `mygalag`, with the cabinet keys only. Genesis keyboard defaults are not present on that machine. If the real cabinet diagnostic bytes differ from the table above, edit the Fire / 1 Player / 2 Players / Credit tests in `port/shim.s` and rebuild before burning.
+The emulator runs this same flash image on `mygalag`, with the cabinet keys only. Play uses the Firecore MAME build in `emulator\mame\mame.exe`, the same binary as the Galaga launcher. Genesis keyboard defaults are not present on that machine. If the real cabinet diagnostic bytes differ from the table above, edit the Fire / 1 Player / 2 Players / Credit tests in `port/shim.s` and rebuild before burning.
 
 ## First hardware-test checklist
 

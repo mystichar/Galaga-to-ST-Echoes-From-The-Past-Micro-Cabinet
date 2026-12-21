@@ -40,7 +40,7 @@ Firmware reverse-engineering notes are in [notes/galaga-micro-player-pro-re.md](
 
 ## Play the Star Trek port
 
-Double-click `Play-Star-Trek-Micro-Player.bat`. It uses the Echoes panel art in `Pannel-Assets/Emulator-Echoes-Panels/`, and it boots the same flash image that goes on the cabinet: `port/star_trek_mpp.bin` on MAME's `mygalag` machine. The landscape game is letterboxed in the vertical cabinet screen.
+Double-click `Play-Star-Trek-Micro-Player.bat`. It uses the Echoes panel art in `Pannel-Assets/Emulator-Echoes-Panels/`, and it boots the same flash image that goes on the cabinet: `port/star_trek_mpp.bin` on the Firecore `mygalag` build in `emulator\mame\mame.exe`. That is the same emulator Galaga uses. The landscape game is letterboxed in the vertical cabinet screen.
 
 | Cabinet control | Key | Star Trek |
 |---|---|---|

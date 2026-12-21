@@ -92,7 +92,7 @@ if (-not $Bare) {
         $cabinetArgs += @('--norotate', '--letterbox')
     }
     Write-Host 'Starting Star Trek on the Galaga Micro Player machine'
-    Write-Host 'This uses the same flash image and cabinet buttons that will be burned.'
+    Write-Host 'This uses the same Firecore MAME build as Galaga, plus the flash image that will be burned.'
     Write-Host 'Controls: arrows move, Left Ctrl fire/A, 1 = B, 2 = C, Left Alt credit/Start, Esc = quit'
     Write-Host 'The first screen is the pad diagnostic. Press Fire, 1, 2, or Credit to continue.'
     & $python.File @cabinetArgs
@@ -111,7 +111,7 @@ if (-not $Rotate) {
     $mameArgs += '-norotate'
 }
 
-Write-Host 'Starting MAME mygalag with the Star Trek flash image'
+Write-Host 'Starting Firecore MAME mygalag with the Star Trek flash image'
 Write-Host 'Controls: arrows move, Left Ctrl fire/A, 1 = B, 2 = C, Left Alt credit/Start, Tab = menu, Esc = quit'
 Push-Location $MameDir
 try {

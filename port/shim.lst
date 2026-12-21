@@ -1,5 +1,5 @@
 Sections:
-00: "org0001:f4946" (F4946-F4B86)
+00: "org0001:f4946" (F4946-F4B8C)
 01: "org0002:f56d4" (F56D4-F589A)
 
 
@@ -75,7 +75,7 @@ Source: "C:\Users\harpe\Documents\GitHub\Galaga-to-ST-Echoes-From-The-Past-Micro
                             	    68: 
                             	    69: .loop:
 00:000F4A5A 61000C78        	    70: 	jsr	read_raw_ports
-00:000F4A5E 610000C6        	    71: 	bsr	draw_raw_bytes
+00:000F4A5E 610000CA        	    71: 	bsr	draw_raw_bytes
                             	    72: 
                             	    73: 	; Continue on Fire/B or Credit/C. TH=1 bits 4 and 5 are active low.
 00:000F4A62 103900FF9C30    	    74: 	move.b	$FF9C30.l,d0
@@ -101,243 +101,244 @@ Source: "C:\Users\harpe\Documents\GitHub\Galaga-to-ST-Echoes-From-The-Past-Micro
                             	    94: vdp_diag_init:
 00:000F4A9A 41F900C00004    	    95: 	lea	$C00004.l,a0
 00:000F4AA0 30BC8004        	    96: 	move.w	#$8004,(a0)
-00:000F4AA4 30BC8174        	    97: 	move.w	#$8174,(a0)
-00:000F4AA8 30BC8230        	    98: 	move.w	#$8230,(a0)
-00:000F4AAC 30BC8407        	    99: 	move.w	#$8407,(a0)
-00:000F4AB0 30BC8700        	   100: 	move.w	#$8700,(a0)
-00:000F4AB4 30BC8C81        	   101: 	move.w	#$8C81,(a0)
-00:000F4AB8 30BC9001        	   102: 	move.w	#$9001,(a0)
-00:000F4ABC 30BC9100        	   103: 	move.w	#$9100,(a0)
-00:000F4AC0 30BC9200        	   104: 	move.w	#$9200,(a0)
-                            	   105: 
-                            	   106: 	; Palette 0 black, palette 1 white.
-00:000F4AC4 20BCC0000000    	   107: 	move.l	#$C0000000,(a0)
-00:000F4ACA 43F900C00000    	   108: 	lea	$C00000.l,a1
-00:000F4AD0 32BC0000        	   109: 	move.w	#$0000,(a1)
-00:000F4AD4 32BC0EEE        	   110: 	move.w	#$0EEE,(a1)
-                            	   111: 
-                            	   112: 	; Clear tile 0 and upload hex font at tile 1.
-00:000F4AD8 20BC40000000    	   113: 	move.l	#$40000000,(a0)
-00:000F4ADE 7207            	   114: 	moveq	#7,d1
-                            	   115: .clr:
-00:000F4AE0 22BC00000000    	   116: 	move.l	#0,(a1)
-00:000F4AE6 51C9FFF8        	   117: 	dbra	d1,.clr
-                            	   118: 
-00:000F4AEA 45FA0D2E        	   119: 	lea	hex_font,a2
-00:000F4AEE 740F            	   120: 	moveq	#15,d2
-                            	   121: .glyph:
-00:000F4AF0 7607            	   122: 	moveq	#7,d3
-                            	   123: .row:
-00:000F4AF2 7000            	   124: 	moveq	#0,d0
-00:000F4AF4 101A            	   125: 	move.b	(a2)+,d0
-00:000F4AF6 7800            	   126: 	moveq	#0,d4
-00:000F4AF8 7A07            	   127: 	moveq	#7,d5
-                            	   128: .bit:
-00:000F4AFA E98C            	   129: 	lsl.l	#4,d4
-00:000F4AFC 0B00            	   130: 	btst	d5,d0
-00:000F4AFE 6704            	   131: 	beq.s	.nobit
-00:000F4B00 00040001        	   132: 	ori.b	#1,d4
-                            	   133: .nobit:
-00:000F4B04 51CDFFF4        	   134: 	dbra	d5,.bit
-00:000F4B08 2284            	   135: 	move.l	d4,(a1)
-00:000F4B0A 51CBFFE6        	   136: 	dbra	d3,.row
-00:000F4B0E 51CAFFE0        	   137: 	dbra	d2,.glyph
-                            	   138: 
-                            	   139: 	; Clear plane A.
-00:000F4B12 20BC40000003    	   140: 	move.l	#$40000003,(a0)
-00:000F4B18 323C07FF        	   141: 	move.w	#($1000/2)-1,d1
-                            	   142: .plane:
-00:000F4B1C 32BC0000        	   143: 	move.w	#0,(a1)
-00:000F4B20 51C9FFFA        	   144: 	dbra	d1,.plane
-00:000F4B24 4E75            	   145: 	rts
-                            	   146: 
-                            	   147: draw_raw_bytes:
-                            	   148: 	; Show P1 hi/lo and P2 hi/lo as four hex bytes on row 2.
-00:000F4B26 47F900FF9C30    	   149: 	lea	$FF9C30.l,a3
-00:000F4B2C 3C3C0002        	   150: 	move.w	#2,d6			; column
-00:000F4B30 7E03            	   151: 	moveq	#3,d7
-                            	   152: .each:
-00:000F4B32 7200            	   153: 	moveq	#0,d1
-00:000F4B34 121B            	   154: 	move.b	(a3)+,d1
-00:000F4B36 3006            	   155: 	move.w	d6,d0
-00:000F4B38 6108            	   156: 	bsr	draw_hex_at
-00:000F4B3A 5646            	   157: 	addq.w	#3,d6
-00:000F4B3C 51CFFFF4        	   158: 	dbra	d7,.each
-00:000F4B40 4E75            	   159: 	rts
-                            	   160: 
-                            	   161: ; d0 = column, d1 = byte
-                            	   162: draw_hex_at:
-00:000F4B42 48E7E000        	   163: 	movem.l	d0-d2,-(a7)
-00:000F4B46 3401            	   164: 	move.w	d1,d2
-00:000F4B48 E809            	   165: 	lsr.b	#4,d1
-00:000F4B4A 6110            	   166: 	bsr	poke_tile
-00:000F4B4C 5240            	   167: 	addq.w	#1,d0
-00:000F4B4E 3202            	   168: 	move.w	d2,d1
-00:000F4B50 0201000F        	   169: 	andi.b	#$0F,d1
-00:000F4B54 6106            	   170: 	bsr	poke_tile
-00:000F4B56 4CDF0007        	   171: 	movem.l	(a7)+,d0-d2
-00:000F4B5A 4E75            	   172: 	rts
-                            	   173: 
-                            	   174: ; d0 = column, d1 = nibble 0-15, drawn on row 2
-                            	   175: poke_tile:
-00:000F4B5C 48E7C000        	   176: 	movem.l	d0-d1,-(a7)
-00:000F4B60 0240003F        	   177: 	andi.w	#$3F,d0
-00:000F4B64 D040            	   178: 	add.w	d0,d0
-00:000F4B66 06400100        	   179: 	addi.w	#2*64*2,d0		; row 2
-00:000F4B6A 00404000        	   180: 	ori.w	#$4000,d0
-00:000F4B6E 4840            	   181: 	swap	d0
-00:000F4B70 4240            	   182: 	clr.w	d0
-00:000F4B72 23C000C00004    	   183: 	move.l	d0,$C00004.l
-00:000F4B78 5241            	   184: 	addq.w	#1,d1			; tile 0 blank, font starts at 1
-00:000F4B7A 33C100C00000    	   185: 	move.w	d1,$C00000.l
-00:000F4B80 4CDF0003        	   186: 	movem.l	(a7)+,d0-d1
-00:000F4B84 4E75            	   187: 	rts
-                            	   188: 
-                            	   189: boot_end:
-                            	   190: 
-                            	   191: ; Pad reader, raw capture, and hex font live in the second unused hole.
-                            	   192: 	org	$0F56D4
-                            	   193: 
-                            	   194: ; ---------------------------------------------------------------------------
-                            	   195: ; Raw port capture. Bytes are the active-low values read from the pad ports.
-                            	   196: ; Stored in work RAM because the shim itself lives in flash.
-                            	   197: ; ---------------------------------------------------------------------------
-                            	   198: read_raw_ports:
-01:000F56D4 41F900A10003    	   199: 	lea	$A10003.l,a0
-01:000F56DA 10BC0040        	   200: 	move.b	#$40,(a0)
-01:000F56DE 4E71            	   201: 	nop
-01:000F56E0 4E71            	   202: 	nop
-01:000F56E2 13D000FF9C30    	   203: 	move.b	(a0),$FF9C30.l
-01:000F56E8 10BC0000        	   204: 	move.b	#$00,(a0)
-01:000F56EC 4E71            	   205: 	nop
-01:000F56EE 4E71            	   206: 	nop
-01:000F56F0 13D000FF9C31    	   207: 	move.b	(a0),$FF9C31.l
-                            	   208: 
-01:000F56F6 41F900A10005    	   209: 	lea	$A10005.l,a0
-01:000F56FC 10BC0040        	   210: 	move.b	#$40,(a0)
-01:000F5700 4E71            	   211: 	nop
-01:000F5702 4E71            	   212: 	nop
-01:000F5704 13D000FF9C32    	   213: 	move.b	(a0),$FF9C32.l
-01:000F570A 10BC0000        	   214: 	move.b	#$00,(a0)
-01:000F570E 4E71            	   215: 	nop
-01:000F5710 4E71            	   216: 	nop
-01:000F5712 13D000FF9C33    	   217: 	move.b	(a0),$FF9C33.l
-01:000F5718 10BC0040        	   218: 	move.b	#$40,(a0)
-01:000F571C 4E75            	   219: 	rts
-                            	   220: 
-                            	   221: pad_init:
-01:000F571E 13FC004000A10009	   222: 	move.b	#$40,$A10009.l
-01:000F5726 13FC004000A1000B	   223: 	move.b	#$40,$A1000B.l
-01:000F572E 13FC004000A10003	   224: 	move.b	#$40,$A10003.l
-01:000F5736 13FC004000A10005	   225: 	move.b	#$40,$A10005.l
-01:000F573E 4E75            	   226: 	rts
-                            	   227: 
+00:000F4AA4 30BC8174        	    97: 	move.w	#$8174,(a0)		; mode 5 first; regs above 10 are ignored in mode 4
+00:000F4AA8 30BC8F02        	    98: 	move.w	#$8F02,(a0)		; autoincrement 2
+00:000F4AAC 30BC8230        	    99: 	move.w	#$8230,(a0)
+00:000F4AB0 30BC8407        	   100: 	move.w	#$8407,(a0)
+00:000F4AB4 30BC8700        	   101: 	move.w	#$8700,(a0)
+00:000F4AB8 30BC8C81        	   102: 	move.w	#$8C81,(a0)
+00:000F4ABC 30BC9001        	   103: 	move.w	#$9001,(a0)
+00:000F4AC0 30BC9100        	   104: 	move.w	#$9100,(a0)
+00:000F4AC4 30BC9200        	   105: 	move.w	#$9200,(a0)
+                            	   106: 
+                            	   107: 	; Palette 0 black, palette 1 white.
+00:000F4AC8 20BCC0000000    	   108: 	move.l	#$C0000000,(a0)
+00:000F4ACE 43F900C00000    	   109: 	lea	$C00000.l,a1
+00:000F4AD4 32BC0000        	   110: 	move.w	#$0000,(a1)
+00:000F4AD8 32BC0EEE        	   111: 	move.w	#$0EEE,(a1)
+                            	   112: 
+                            	   113: 	; Clear tile 0 and upload hex font at tile 1.
+00:000F4ADC 20BC40000000    	   114: 	move.l	#$40000000,(a0)
+00:000F4AE2 7207            	   115: 	moveq	#7,d1
+                            	   116: .clr:
+00:000F4AE4 22BC00000000    	   117: 	move.l	#0,(a1)
+00:000F4AEA 51C9FFF8        	   118: 	dbra	d1,.clr
+                            	   119: 
+00:000F4AEE 45FA0D2A        	   120: 	lea	hex_font,a2
+00:000F4AF2 740F            	   121: 	moveq	#15,d2
+                            	   122: .glyph:
+00:000F4AF4 7607            	   123: 	moveq	#7,d3
+                            	   124: .row:
+00:000F4AF6 7000            	   125: 	moveq	#0,d0
+00:000F4AF8 101A            	   126: 	move.b	(a2)+,d0
+00:000F4AFA 7800            	   127: 	moveq	#0,d4
+00:000F4AFC 7A07            	   128: 	moveq	#7,d5
+                            	   129: .bit:
+00:000F4AFE E98C            	   130: 	lsl.l	#4,d4
+00:000F4B00 0B00            	   131: 	btst	d5,d0
+00:000F4B02 6704            	   132: 	beq.s	.nobit
+00:000F4B04 00040001        	   133: 	ori.b	#1,d4
+                            	   134: .nobit:
+00:000F4B08 51CDFFF4        	   135: 	dbra	d5,.bit
+00:000F4B0C 2284            	   136: 	move.l	d4,(a1)
+00:000F4B0E 51CBFFE6        	   137: 	dbra	d3,.row
+00:000F4B12 51CAFFE0        	   138: 	dbra	d2,.glyph
+                            	   139: 
+                            	   140: 	; Clear plane A.
+00:000F4B16 20BC40000003    	   141: 	move.l	#$40000003,(a0)
+00:000F4B1C 323C07FF        	   142: 	move.w	#($1000/2)-1,d1
+                            	   143: .plane:
+00:000F4B20 32BC0000        	   144: 	move.w	#0,(a1)
+00:000F4B24 51C9FFFA        	   145: 	dbra	d1,.plane
+00:000F4B28 4E75            	   146: 	rts
+                            	   147: 
+                            	   148: draw_raw_bytes:
+                            	   149: 	; Show P1 hi/lo and P2 hi/lo as four hex bytes on row 2.
+00:000F4B2A 47F900FF9C30    	   150: 	lea	$FF9C30.l,a3
+00:000F4B30 3C3C0002        	   151: 	move.w	#2,d6			; column
+00:000F4B34 7E03            	   152: 	moveq	#3,d7
+                            	   153: .each:
+00:000F4B36 7200            	   154: 	moveq	#0,d1
+00:000F4B38 121B            	   155: 	move.b	(a3)+,d1
+00:000F4B3A 3006            	   156: 	move.w	d6,d0
+00:000F4B3C 6108            	   157: 	bsr	draw_hex_at
+00:000F4B3E 5646            	   158: 	addq.w	#3,d6
+00:000F4B40 51CFFFF4        	   159: 	dbra	d7,.each
+00:000F4B44 4E75            	   160: 	rts
+                            	   161: 
+                            	   162: ; d0 = column, d1 = byte
+                            	   163: draw_hex_at:
+00:000F4B46 48E7E000        	   164: 	movem.l	d0-d2,-(a7)
+00:000F4B4A 3401            	   165: 	move.w	d1,d2
+00:000F4B4C E809            	   166: 	lsr.b	#4,d1
+00:000F4B4E 6110            	   167: 	bsr	poke_tile
+00:000F4B50 5240            	   168: 	addq.w	#1,d0
+00:000F4B52 3202            	   169: 	move.w	d2,d1
+00:000F4B54 0201000F        	   170: 	andi.b	#$0F,d1
+00:000F4B58 6106            	   171: 	bsr	poke_tile
+00:000F4B5A 4CDF0007        	   172: 	movem.l	(a7)+,d0-d2
+00:000F4B5E 4E75            	   173: 	rts
+                            	   174: 
+                            	   175: ; d0 = column, d1 = nibble 0-15, drawn on row 2
+                            	   176: poke_tile:
+00:000F4B60 48E7C000        	   177: 	movem.l	d0-d1,-(a7)
+00:000F4B64 0240003F        	   178: 	andi.w	#$3F,d0
+00:000F4B68 D040            	   179: 	add.w	d0,d0
+00:000F4B6A 06400100        	   180: 	addi.w	#2*64*2,d0		; row 2
+00:000F4B6E 00404000        	   181: 	ori.w	#$4000,d0
+00:000F4B72 4840            	   182: 	swap	d0
+00:000F4B74 303C0003        	   183: 	move.w	#$0003,d0		; plane A is at 0xC000, so address bits 15-14 are 3
+00:000F4B78 23C000C00004    	   184: 	move.l	d0,$C00004.l
+00:000F4B7E 5241            	   185: 	addq.w	#1,d1			; tile 0 blank, font starts at 1
+00:000F4B80 33C100C00000    	   186: 	move.w	d1,$C00000.l
+00:000F4B86 4CDF0003        	   187: 	movem.l	(a7)+,d0-d1
+00:000F4B8A 4E75            	   188: 	rts
+                            	   189: 
+                            	   190: boot_end:
+                            	   191: 
+                            	   192: ; Pad reader, raw capture, and hex font live in the second unused hole.
+                            	   193: 	org	$0F56D4
+                            	   194: 
+                            	   195: ; ---------------------------------------------------------------------------
+                            	   196: ; Raw port capture. Bytes are the active-low values read from the pad ports.
+                            	   197: ; Stored in work RAM because the shim itself lives in flash.
+                            	   198: ; ---------------------------------------------------------------------------
+                            	   199: read_raw_ports:
+01:000F56D4 41F900A10003    	   200: 	lea	$A10003.l,a0
+01:000F56DA 10BC0040        	   201: 	move.b	#$40,(a0)
+01:000F56DE 4E71            	   202: 	nop
+01:000F56E0 4E71            	   203: 	nop
+01:000F56E2 13D000FF9C30    	   204: 	move.b	(a0),$FF9C30.l
+01:000F56E8 10BC0000        	   205: 	move.b	#$00,(a0)
+01:000F56EC 4E71            	   206: 	nop
+01:000F56EE 4E71            	   207: 	nop
+01:000F56F0 13D000FF9C31    	   208: 	move.b	(a0),$FF9C31.l
+                            	   209: 
+01:000F56F6 41F900A10005    	   210: 	lea	$A10005.l,a0
+01:000F56FC 10BC0040        	   211: 	move.b	#$40,(a0)
+01:000F5700 4E71            	   212: 	nop
+01:000F5702 4E71            	   213: 	nop
+01:000F5704 13D000FF9C32    	   214: 	move.b	(a0),$FF9C32.l
+01:000F570A 10BC0000        	   215: 	move.b	#$00,(a0)
+01:000F570E 4E71            	   216: 	nop
+01:000F5710 4E71            	   217: 	nop
+01:000F5712 13D000FF9C33    	   218: 	move.b	(a0),$FF9C33.l
+01:000F5718 10BC0040        	   219: 	move.b	#$40,(a0)
+01:000F571C 4E75            	   220: 	rts
+                            	   221: 
+                            	   222: pad_init:
+01:000F571E 13FC004000A10009	   223: 	move.b	#$40,$A10009.l
+01:000F5726 13FC004000A1000B	   224: 	move.b	#$40,$A1000B.l
+01:000F572E 13FC004000A10003	   225: 	move.b	#$40,$A10003.l
+01:000F5736 13FC004000A10005	   226: 	move.b	#$40,$A10005.l
+01:000F573E 4E75            	   227: 	rts
                             	   228: 
-                            	   229: ; ---------------------------------------------------------------------------
-                            	   230: ; Replacement Star Trek pad reader.
-                            	   231: ; Same entry convention as 0x01001E: d2 = pad index 0 or 1.
-                            	   232: ; Player 1 uses the cabinet bits measured on mygalag and the Galaga firmware.
-                            	   233: ; ---------------------------------------------------------------------------
-                            	   234: 	even
-                            	   235: pad_read:
-01:000F5740 48E7F0BC        	   236: 	movem.l	d0-d3/a0/a2-a5,-(a7)
-01:000F5744 028200000001    	   237: 	andi.l	#1,d2
-01:000F574A 3602            	   238: 	move.w	d2,d3
-01:000F574C D643            	   239: 	add.w	d3,d3
-                            	   240: 
-01:000F574E 33FC010000A11100	   241: 	move.w	#$0100,$A11100.l
-                            	   242: .z80:
-01:000F5756 0839000000A11100	   243: 	btst	#0,$A11100.l
-01:000F575E 66F6            	   244: 	bne.s	.z80
-                            	   245: 
-01:000F5760 3002            	   246: 	move.w	d2,d0
-01:000F5762 6178            	   247: 	bsr	read_mask
-01:000F5764 4A42            	   248: 	tst.w	d2
-01:000F5766 662E            	   249: 	bne.s	.have_mask
-                            	   250: 
-                            	   251: 	; Cabinet map:
-                            	   252: 	; joystick  = pad 1 d-pad
-                            	   253: 	; Fire      = pad 1 B     -> A
-                            	   254: 	; 1 Player  = pad 1 Start -> B
-                            	   255: 	; 2 Players = pad 1 A     -> C
-                            	   256: 	; Credit    = pad 1 C     -> Start
-                            	   257: 	; HOME is not present on these pad ports.
-01:000F5768 1200            	   258: 	move.b	d0,d1
-01:000F576A 0200000F        	   259: 	andi.b	#$0F,d0			; d-pad
-                            	   260: 
-01:000F576E 08010004        	   261: 	btst	#4,d1			; Fire / B -> A
-01:000F5772 6704            	   262: 	beq.s	.no_fire
-01:000F5774 00000040        	   263: 	ori.b	#$40,d0
-                            	   264: .no_fire:
-01:000F5778 08010007        	   265: 	btst	#7,d1			; 1 Player / Start -> B
-01:000F577C 6704            	   266: 	beq.s	.no_1p
-01:000F577E 00000010        	   267: 	ori.b	#$10,d0
-                            	   268: .no_1p:
-01:000F5782 08010006        	   269: 	btst	#6,d1			; 2 Players / A -> C
-01:000F5786 6704            	   270: 	beq.s	.no_2p
-01:000F5788 00000020        	   271: 	ori.b	#$20,d0
-                            	   272: .no_2p:
-01:000F578C 08010005        	   273: 	btst	#5,d1			; Credit / C -> Start
-01:000F5790 6704            	   274: 	beq.s	.no_credit
-01:000F5792 00000080        	   275: 	ori.b	#$80,d0
-                            	   276: .no_credit:
-                            	   277: 
-                            	   278: .have_mask:
-01:000F5796 33FC000000A11100	   279: 	move.w	#0,$A11100.l
-                            	   280: 
-01:000F579E 41F900FF0F26    	   281: 	lea	$FF0F26.l,a0
-01:000F57A4 47F900FF0F2A    	   282: 	lea	$FF0F2A.l,a3
-01:000F57AA 49F900FF0F32    	   283: 	lea	$FF0F32.l,a4
-01:000F57B0 4BF900FF0F2E    	   284: 	lea	$FF0F2E.l,a5
-01:000F57B6 D0C3            	   285: 	adda.w	d3,a0
-01:000F57B8 D6C3            	   286: 	adda.w	d3,a3
-01:000F57BA D8C3            	   287: 	adda.w	d3,a4
-01:000F57BC DAC3            	   288: 	adda.w	d3,a5
-                            	   289: 
-01:000F57BE 1410            	   290: 	move.b	(a0),d2
-01:000F57C0 1682            	   291: 	move.b	d2,(a3)
-01:000F57C2 1080            	   292: 	move.b	d0,(a0)
-01:000F57C4 B102            	   293: 	eor.b	d0,d2
-01:000F57C6 1A82            	   294: 	move.b	d2,(a5)
-01:000F57C8 4602            	   295: 	not.b	d2
-01:000F57CA C400            	   296: 	and.b	d0,d2
-01:000F57CC 6704            	   297: 	beq.s	.no_hold
-01:000F57CE 5214            	   298: 	addq.b	#1,(a4)
-01:000F57D0 6004            	   299: 	bra.s	.done_hold
-                            	   300: .no_hold:
-01:000F57D2 18BC0000        	   301: 	move.b	#0,(a4)
-                            	   302: .done_hold:
-01:000F57D6 4CDF3D0F        	   303: 	movem.l	(a7)+,d0-d3/a0/a2-a5
-01:000F57DA 4E75            	   304: 	rts
-                            	   305: 
-                            	   306: ; d0 = pad index 0/1. Returns pressed mask in d0.b
-                            	   307: read_mask:
-01:000F57DC 48E76080        	   308: 	movem.l	d1-d2/a0,-(a7)
-01:000F57E0 41F900A10003    	   309: 	lea	$A10003.l,a0
-01:000F57E6 4A40            	   310: 	tst.w	d0
-01:000F57E8 6706            	   311: 	beq.s	.p1
-01:000F57EA 41F900A10005    	   312: 	lea	$A10005.l,a0
-                            	   313: .p1:
-01:000F57F0 10BC0000        	   314: 	move.b	#$00,(a0)
-01:000F57F4 4E71            	   315: 	nop
-01:000F57F6 4E71            	   316: 	nop
-01:000F57F8 1210            	   317: 	move.b	(a0),d1
-01:000F57FA 10BC0040        	   318: 	move.b	#$40,(a0)
-01:000F57FE 4E71            	   319: 	nop
-01:000F5800 4E71            	   320: 	nop
-01:000F5802 1410            	   321: 	move.b	(a0),d2
-01:000F5804 0202003F        	   322: 	andi.b	#$3F,d2
-01:000F5808 02010030        	   323: 	andi.b	#$30,d1
-01:000F580C E509            	   324: 	lsl.b	#2,d1
-01:000F580E 8202            	   325: 	or.b	d2,d1
-01:000F5810 4601            	   326: 	not.b	d1
-01:000F5812 1001            	   327: 	move.b	d1,d0
-01:000F5814 4CDF0106        	   328: 	movem.l	(a7)+,d1-d2/a0
-01:000F5818 4E75            	   329: 	rts
-                            	   330: 
-                            	   331: 	even
-                            	   332: hex_font:
-01:000F581A 3C              	   333: 	dc.b	$3C,$66,$6E,$76,$66,$66,$3C,$00	; 0
+                            	   229: 
+                            	   230: ; ---------------------------------------------------------------------------
+                            	   231: ; Replacement Star Trek pad reader.
+                            	   232: ; Same entry convention as 0x01001E: d2 = pad index 0 or 1.
+                            	   233: ; Player 1 uses the cabinet bits measured on mygalag and the Galaga firmware.
+                            	   234: ; ---------------------------------------------------------------------------
+                            	   235: 	even
+                            	   236: pad_read:
+01:000F5740 48E7F0BC        	   237: 	movem.l	d0-d3/a0/a2-a5,-(a7)
+01:000F5744 028200000001    	   238: 	andi.l	#1,d2
+01:000F574A 3602            	   239: 	move.w	d2,d3
+01:000F574C D643            	   240: 	add.w	d3,d3
+                            	   241: 
+01:000F574E 33FC010000A11100	   242: 	move.w	#$0100,$A11100.l
+                            	   243: .z80:
+01:000F5756 0839000000A11100	   244: 	btst	#0,$A11100.l
+01:000F575E 66F6            	   245: 	bne.s	.z80
+                            	   246: 
+01:000F5760 3002            	   247: 	move.w	d2,d0
+01:000F5762 6178            	   248: 	bsr	read_mask
+01:000F5764 4A42            	   249: 	tst.w	d2
+01:000F5766 662E            	   250: 	bne.s	.have_mask
+                            	   251: 
+                            	   252: 	; Cabinet map:
+                            	   253: 	; joystick  = pad 1 d-pad
+                            	   254: 	; Fire      = pad 1 B     -> A
+                            	   255: 	; 1 Player  = pad 1 Start -> B
+                            	   256: 	; 2 Players = pad 1 A     -> C
+                            	   257: 	; Credit    = pad 1 C     -> Start
+                            	   258: 	; HOME is not present on these pad ports.
+01:000F5768 1200            	   259: 	move.b	d0,d1
+01:000F576A 0200000F        	   260: 	andi.b	#$0F,d0			; d-pad
+                            	   261: 
+01:000F576E 08010004        	   262: 	btst	#4,d1			; Fire / B -> A
+01:000F5772 6704            	   263: 	beq.s	.no_fire
+01:000F5774 00000040        	   264: 	ori.b	#$40,d0
+                            	   265: .no_fire:
+01:000F5778 08010007        	   266: 	btst	#7,d1			; 1 Player / Start -> B
+01:000F577C 6704            	   267: 	beq.s	.no_1p
+01:000F577E 00000010        	   268: 	ori.b	#$10,d0
+                            	   269: .no_1p:
+01:000F5782 08010006        	   270: 	btst	#6,d1			; 2 Players / A -> C
+01:000F5786 6704            	   271: 	beq.s	.no_2p
+01:000F5788 00000020        	   272: 	ori.b	#$20,d0
+                            	   273: .no_2p:
+01:000F578C 08010005        	   274: 	btst	#5,d1			; Credit / C -> Start
+01:000F5790 6704            	   275: 	beq.s	.no_credit
+01:000F5792 00000080        	   276: 	ori.b	#$80,d0
+                            	   277: .no_credit:
+                            	   278: 
+                            	   279: .have_mask:
+01:000F5796 33FC000000A11100	   280: 	move.w	#0,$A11100.l
+                            	   281: 
+01:000F579E 41F900FF0F26    	   282: 	lea	$FF0F26.l,a0
+01:000F57A4 47F900FF0F2A    	   283: 	lea	$FF0F2A.l,a3
+01:000F57AA 49F900FF0F32    	   284: 	lea	$FF0F32.l,a4
+01:000F57B0 4BF900FF0F2E    	   285: 	lea	$FF0F2E.l,a5
+01:000F57B6 D0C3            	   286: 	adda.w	d3,a0
+01:000F57B8 D6C3            	   287: 	adda.w	d3,a3
+01:000F57BA D8C3            	   288: 	adda.w	d3,a4
+01:000F57BC DAC3            	   289: 	adda.w	d3,a5
+                            	   290: 
+01:000F57BE 1410            	   291: 	move.b	(a0),d2
+01:000F57C0 1682            	   292: 	move.b	d2,(a3)
+01:000F57C2 1080            	   293: 	move.b	d0,(a0)
+01:000F57C4 B102            	   294: 	eor.b	d0,d2
+01:000F57C6 1A82            	   295: 	move.b	d2,(a5)
+01:000F57C8 4602            	   296: 	not.b	d2
+01:000F57CA C400            	   297: 	and.b	d0,d2
+01:000F57CC 6704            	   298: 	beq.s	.no_hold
+01:000F57CE 5214            	   299: 	addq.b	#1,(a4)
+01:000F57D0 6004            	   300: 	bra.s	.done_hold
+                            	   301: .no_hold:
+01:000F57D2 18BC0000        	   302: 	move.b	#0,(a4)
+                            	   303: .done_hold:
+01:000F57D6 4CDF3D0F        	   304: 	movem.l	(a7)+,d0-d3/a0/a2-a5
+01:000F57DA 4E75            	   305: 	rts
+                            	   306: 
+                            	   307: ; d0 = pad index 0/1. Returns pressed mask in d0.b
+                            	   308: read_mask:
+01:000F57DC 48E76080        	   309: 	movem.l	d1-d2/a0,-(a7)
+01:000F57E0 41F900A10003    	   310: 	lea	$A10003.l,a0
+01:000F57E6 4A40            	   311: 	tst.w	d0
+01:000F57E8 6706            	   312: 	beq.s	.p1
+01:000F57EA 41F900A10005    	   313: 	lea	$A10005.l,a0
+                            	   314: .p1:
+01:000F57F0 10BC0000        	   315: 	move.b	#$00,(a0)
+01:000F57F4 4E71            	   316: 	nop
+01:000F57F6 4E71            	   317: 	nop
+01:000F57F8 1210            	   318: 	move.b	(a0),d1
+01:000F57FA 10BC0040        	   319: 	move.b	#$40,(a0)
+01:000F57FE 4E71            	   320: 	nop
+01:000F5800 4E71            	   321: 	nop
+01:000F5802 1410            	   322: 	move.b	(a0),d2
+01:000F5804 0202003F        	   323: 	andi.b	#$3F,d2
+01:000F5808 02010030        	   324: 	andi.b	#$30,d1
+01:000F580C E509            	   325: 	lsl.b	#2,d1
+01:000F580E 8202            	   326: 	or.b	d2,d1
+01:000F5810 4601            	   327: 	not.b	d1
+01:000F5812 1001            	   328: 	move.b	d1,d0
+01:000F5814 4CDF0106        	   329: 	movem.l	(a7)+,d1-d2/a0
+01:000F5818 4E75            	   330: 	rts
+                            	   331: 
+                            	   332: 	even
+                            	   333: hex_font:
+01:000F581A 3C              	   334: 	dc.b	$3C,$66,$6E,$76,$66,$66,$3C,$00	; 0
 01:000F581B 66
 01:000F581C 6E
 01:000F581D 76
@@ -345,7 +346,7 @@ Source: "C:\Users\harpe\Documents\GitHub\Galaga-to-ST-Echoes-From-The-Past-Micro
 01:000F581F 66
 01:000F5820 3C
 01:000F5821 00
-01:000F5822 18              	   334: 	dc.b	$18,$38,$18,$18,$18,$18,$7E,$00	; 1
+01:000F5822 18              	   335: 	dc.b	$18,$38,$18,$18,$18,$18,$7E,$00	; 1
 01:000F5823 38
 01:000F5824 18
 01:000F5825 18
@@ -353,7 +354,7 @@ Source: "C:\Users\harpe\Documents\GitHub\Galaga-to-ST-Echoes-From-The-Past-Micro
 01:000F5827 18
 01:000F5828 7E
 01:000F5829 00
-01:000F582A 3C              	   335: 	dc.b	$3C,$66,$06,$0C,$18,$30,$7E,$00	; 2
+01:000F582A 3C              	   336: 	dc.b	$3C,$66,$06,$0C,$18,$30,$7E,$00	; 2
 01:000F582B 66
 01:000F582C 06
 01:000F582D 0C
@@ -361,7 +362,7 @@ Source: "C:\Users\harpe\Documents\GitHub\Galaga-to-ST-Echoes-From-The-Past-Micro
 01:000F582F 30
 01:000F5830 7E
 01:000F5831 00
-01:000F5832 3C              	   336: 	dc.b	$3C,$66,$06,$1C,$06,$66,$3C,$00	; 3
+01:000F5832 3C              	   337: 	dc.b	$3C,$66,$06,$1C,$06,$66,$3C,$00	; 3
 01:000F5833 66
 01:000F5834 06
 01:000F5835 1C
@@ -369,7 +370,7 @@ Source: "C:\Users\harpe\Documents\GitHub\Galaga-to-ST-Echoes-From-The-Past-Micro
 01:000F5837 66
 01:000F5838 3C
 01:000F5839 00
-01:000F583A 0C              	   337: 	dc.b	$0C,$1C,$3C,$6C,$7E,$0C,$0C,$00	; 4
+01:000F583A 0C              	   338: 	dc.b	$0C,$1C,$3C,$6C,$7E,$0C,$0C,$00	; 4
 01:000F583B 1C
 01:000F583C 3C
 01:000F583D 6C
@@ -377,7 +378,7 @@ Source: "C:\Users\harpe\Documents\GitHub\Galaga-to-ST-Echoes-From-The-Past-Micro
 01:000F583F 0C
 01:000F5840 0C
 01:000F5841 00
-01:000F5842 7E              	   338: 	dc.b	$7E,$60,$7C,$06,$06,$66,$3C,$00	; 5
+01:000F5842 7E              	   339: 	dc.b	$7E,$60,$7C,$06,$06,$66,$3C,$00	; 5
 01:000F5843 60
 01:000F5844 7C
 01:000F5845 06
@@ -385,7 +386,7 @@ Source: "C:\Users\harpe\Documents\GitHub\Galaga-to-ST-Echoes-From-The-Past-Micro
 01:000F5847 66
 01:000F5848 3C
 01:000F5849 00
-01:000F584A 1C              	   339: 	dc.b	$1C,$30,$60,$7C,$66,$66,$3C,$00	; 6
+01:000F584A 1C              	   340: 	dc.b	$1C,$30,$60,$7C,$66,$66,$3C,$00	; 6
 01:000F584B 30
 01:000F584C 60
 01:000F584D 7C
@@ -393,7 +394,7 @@ Source: "C:\Users\harpe\Documents\GitHub\Galaga-to-ST-Echoes-From-The-Past-Micro
 01:000F584F 66
 01:000F5850 3C
 01:000F5851 00
-01:000F5852 7E              	   340: 	dc.b	$7E,$06,$0C,$18,$30,$30,$30,$00	; 7
+01:000F5852 7E              	   341: 	dc.b	$7E,$06,$0C,$18,$30,$30,$30,$00	; 7
 01:000F5853 06
 01:000F5854 0C
 01:000F5855 18
@@ -401,7 +402,7 @@ Source: "C:\Users\harpe\Documents\GitHub\Galaga-to-ST-Echoes-From-The-Past-Micro
 01:000F5857 30
 01:000F5858 30
 01:000F5859 00
-01:000F585A 3C              	   341: 	dc.b	$3C,$66,$66,$3C,$66,$66,$3C,$00	; 8
+01:000F585A 3C              	   342: 	dc.b	$3C,$66,$66,$3C,$66,$66,$3C,$00	; 8
 01:000F585B 66
 01:000F585C 66
 01:000F585D 3C
@@ -409,7 +410,7 @@ Source: "C:\Users\harpe\Documents\GitHub\Galaga-to-ST-Echoes-From-The-Past-Micro
 01:000F585F 66
 01:000F5860 3C
 01:000F5861 00
-01:000F5862 3C              	   342: 	dc.b	$3C,$66,$66,$3E,$06,$0C,$38,$00	; 9
+01:000F5862 3C              	   343: 	dc.b	$3C,$66,$66,$3E,$06,$0C,$38,$00	; 9
 01:000F5863 66
 01:000F5864 66
 01:000F5865 3E
@@ -417,7 +418,7 @@ Source: "C:\Users\harpe\Documents\GitHub\Galaga-to-ST-Echoes-From-The-Past-Micro
 01:000F5867 0C
 01:000F5868 38
 01:000F5869 00
-01:000F586A 18              	   343: 	dc.b	$18,$3C,$66,$66,$7E,$66,$66,$00	; A
+01:000F586A 18              	   344: 	dc.b	$18,$3C,$66,$66,$7E,$66,$66,$00	; A
 01:000F586B 3C
 01:000F586C 66
 01:000F586D 66
@@ -425,7 +426,7 @@ Source: "C:\Users\harpe\Documents\GitHub\Galaga-to-ST-Echoes-From-The-Past-Micro
 01:000F586F 66
 01:000F5870 66
 01:000F5871 00
-01:000F5872 7C              	   344: 	dc.b	$7C,$66,$66,$7C,$66,$66,$7C,$00	; B
+01:000F5872 7C              	   345: 	dc.b	$7C,$66,$66,$7C,$66,$66,$7C,$00	; B
 01:000F5873 66
 01:000F5874 66
 01:000F5875 7C
@@ -433,7 +434,7 @@ Source: "C:\Users\harpe\Documents\GitHub\Galaga-to-ST-Echoes-From-The-Past-Micro
 01:000F5877 66
 01:000F5878 7C
 01:000F5879 00
-01:000F587A 3C              	   345: 	dc.b	$3C,$66,$60,$60,$60,$66,$3C,$00	; C
+01:000F587A 3C              	   346: 	dc.b	$3C,$66,$60,$60,$60,$66,$3C,$00	; C
 01:000F587B 66
 01:000F587C 60
 01:000F587D 60
@@ -441,7 +442,7 @@ Source: "C:\Users\harpe\Documents\GitHub\Galaga-to-ST-Echoes-From-The-Past-Micro
 01:000F587F 66
 01:000F5880 3C
 01:000F5881 00
-01:000F5882 78              	   346: 	dc.b	$78,$6C,$66,$66,$66,$6C,$78,$00	; D
+01:000F5882 78              	   347: 	dc.b	$78,$6C,$66,$66,$66,$6C,$78,$00	; D
 01:000F5883 6C
 01:000F5884 66
 01:000F5885 66
@@ -449,7 +450,7 @@ Source: "C:\Users\harpe\Documents\GitHub\Galaga-to-ST-Echoes-From-The-Past-Micro
 01:000F5887 6C
 01:000F5888 78
 01:000F5889 00
-01:000F588A 7E              	   347: 	dc.b	$7E,$60,$60,$7C,$60,$60,$7E,$00	; E
+01:000F588A 7E              	   348: 	dc.b	$7E,$60,$60,$7C,$60,$60,$7E,$00	; E
 01:000F588B 60
 01:000F588C 60
 01:000F588D 7C
@@ -457,7 +458,7 @@ Source: "C:\Users\harpe\Documents\GitHub\Galaga-to-ST-Echoes-From-The-Past-Micro
 01:000F588F 60
 01:000F5890 7E
 01:000F5891 00
-01:000F5892 7E              	   348: 	dc.b	$7E,$60,$60,$7C,$60,$60,$60,$00	; F
+01:000F5892 7E              	   349: 	dc.b	$7E,$60,$60,$7C,$60,$60,$60,$00	; F
 01:000F5893 60
 01:000F5894 60
 01:000F5895 7C
@@ -465,21 +466,21 @@ Source: "C:\Users\harpe\Documents\GitHub\Galaga-to-ST-Echoes-From-The-Past-Micro
 01:000F5897 60
 01:000F5898 60
 01:000F5899 00
-                            	   349: 
-                            	   350: shim_end:
-                            	   351: 
+                            	   350: 
+                            	   351: shim_end:
+                            	   352: 
 
 
 Symbols by name:
 SHIM_BASE                        E:000F4946
-boot_end                         A:000F4B86
+boot_end                         A:000F4B8C
 diag_show                        A:000F4A58
-draw_hex_at                      A:000F4B42
-draw_raw_bytes                   A:000F4B26
+draw_hex_at                      A:000F4B46
+draw_raw_bytes                   A:000F4B2A
 hex_font                         A:000F581A
 pad_init                         A:000F571E
 pad_read                         A:000F5740
-poke_tile                        A:000F4B5C
+poke_tile                        A:000F4B60
 read_mask                        A:000F57DC
 read_raw_ports                   A:000F56D4
 shim_end                         A:000F589A
@@ -491,10 +492,10 @@ Symbols by value:
 000F4946 SHIM_BASE
 000F4A58 diag_show
 000F4A9A vdp_diag_init
-000F4B26 draw_raw_bytes
-000F4B42 draw_hex_at
-000F4B5C poke_tile
-000F4B86 boot_end
+000F4B2A draw_raw_bytes
+000F4B46 draw_hex_at
+000F4B60 poke_tile
+000F4B8C boot_end
 000F56D4 read_raw_ports
 000F571E pad_init
 000F5740 pad_read

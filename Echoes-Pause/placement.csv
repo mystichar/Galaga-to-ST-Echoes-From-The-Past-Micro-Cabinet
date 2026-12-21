@@ -1,0 +1,10 @@
+field_id,panel_marker,table_index,vram_offset,tile_x,tile_y,screen_x,screen_y,width_pixels,height_pixels
+0,D-pad Up,8,0x0044,2,1,8,0,104,8
+1,Start,7,0x0062,17,1,128,0,104,8
+2,D-pad Right,6,0x00C4,2,3,8,16,104,8
+3,C,5,0x00E2,17,3,128,16,104,8
+4,D-pad Left,4,0x04C4,2,19,8,144,104,8
+5,A,3,0x04E2,17,19,128,144,104,8
+6,D-pad Down,2,0x0544,2,21,8,160,104,8
+7,B,1,0x0562,17,21,128,160,104,8
+8,A+B+C,0,0x05D4,10,23,72,176,160,8

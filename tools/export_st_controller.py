@@ -56,6 +56,19 @@ SLOT_NAMES = [
     "B",
     "Mode / unused",
 ]
+# Pause labels are drawn on a 32-tile-wide plane. Field N uses position-table
+# entry 8-N. Offsets are relative to the nametable base in $FF136C.
+FIELD_PLACEMENT = [
+    (8, 0x0044, 2, 1, 13),
+    (7, 0x0062, 17, 1, 13),
+    (6, 0x00C4, 2, 3, 13),
+    (5, 0x00E2, 17, 3, 13),
+    (4, 0x04C4, 2, 19, 13),
+    (3, 0x04E2, 17, 19, 13),
+    (2, 0x0544, 2, 21, 13),
+    (1, 0x0562, 17, 21, 13),
+    (0, 0x05D4, 10, 23, 20),
+]
 
 
 def u16(off: int) -> int:
@@ -199,9 +212,38 @@ def main() -> None:
     csv_path = OUT_DIR / "controller_layouts.csv"
     with csv_path.open("w", newline="", encoding="utf-8") as fh:
         writer = csv.writer(fh)
-        writer.writerow(["layout_index", "screen", *SLOT_NAMES])
+        writer.writerow([
+            "layout_index",
+            "screen",
+            "field_id",
+            "control",
+            "text",
+            "position_table_index",
+            "vram_offset",
+            "tile_x",
+            "tile_y",
+            "pixel_x",
+            "pixel_y",
+            "width_tiles",
+        ])
         for index, name in USED_LAYOUTS:
-            writer.writerow([index, name, *layout_labels(index)])
+            labels = layout_labels(index)
+            for field_id, text in enumerate(labels):
+                table_index, offset, tile_x, tile_y, width = FIELD_PLACEMENT[field_id]
+                writer.writerow([
+                    index,
+                    name,
+                    field_id,
+                    SLOT_NAMES[field_id],
+                    text,
+                    table_index,
+                    f"0x{offset:04X}",
+                    tile_x,
+                    tile_y,
+                    tile_x * 8,
+                    tile_y * 8,
+                    width,
+                ])
     print(f"wrote {csv_path}")
 
 

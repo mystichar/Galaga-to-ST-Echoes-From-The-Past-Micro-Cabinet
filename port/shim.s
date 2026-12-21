@@ -94,7 +94,8 @@ diag_show:
 vdp_diag_init:
 	lea	$C00004.l,a0
 	move.w	#$8004,(a0)
-	move.w	#$8174,(a0)
+	move.w	#$8174,(a0)		; mode 5 first; regs above 10 are ignored in mode 4
+	move.w	#$8F02,(a0)		; autoincrement 2
 	move.w	#$8230,(a0)
 	move.w	#$8407,(a0)
 	move.w	#$8700,(a0)
@@ -179,7 +180,7 @@ poke_tile:
 	addi.w	#2*64*2,d0		; row 2
 	ori.w	#$4000,d0
 	swap	d0
-	clr.w	d0
+	move.w	#$0003,d0		; plane A is at 0xC000, so address bits 15-14 are 3
 	move.l	d0,$C00004.l
 	addq.w	#1,d1			; tile 0 blank, font starts at 1
 	move.w	d1,$C00000.l

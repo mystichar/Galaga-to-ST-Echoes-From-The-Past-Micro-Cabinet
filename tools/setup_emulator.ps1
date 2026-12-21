@@ -1,7 +1,7 @@
 #Requires -Version 5.1
 <#
 .SYNOPSIS
-  Download official MAME 0.289 and package the local Galaga firmware dumps.
+  Package the local Galaga firmware dumps and keep the Firecore MAME play binary.
 #>
 [CmdletBinding()]
 param(
@@ -15,8 +15,10 @@ $MameDir = Join-Path $EmuRoot 'mame'
 $RomsDir = Join-Path $MameDir 'roms'
 $Installer = Join-Path $EmuRoot 'mame0289b_x64.exe'
 $MameExe = Join-Path $MameDir 'mame.exe'
+$OfficialMameExe = Join-Path $MameDir 'mame0289.exe'
 $ExpectedSha256 = 'A1AA7912168C9D1B05E611906BC21B8B9BE3935822AEAD36D12A1DA363150B7D'
 $DownloadUrl = 'https://github.com/mamedev/mame/releases/download/mame0289/mame0289b_x64.exe'
+$OfficialMameSize = 316431360
 
 function Get-Sha256([string]$Path) {
     return (Get-FileHash -Algorithm SHA256 -Path $Path).Hash.ToUpperInvariant()
@@ -24,7 +26,11 @@ function Get-Sha256([string]$Path) {
 
 New-Item -ItemType Directory -Force -Path $EmuRoot, $MameDir, $RomsDir | Out-Null
 
-if ($ForceDownload -or -not (Test-Path $MameExe)) {
+$playMameExists = Test-Path $MameExe
+$playMameIsOfficial = $playMameExists -and ((Get-Item $MameExe).Length -eq $OfficialMameSize)
+$keepFirecoreBuild = $playMameExists -and -not $playMameIsOfficial
+
+if ($ForceDownload -or -not $playMameExists) {
     $needDownload = $ForceDownload -or -not (Test-Path $Installer)
     if (-not $needDownload) {
         $needDownload = (Get-Sha256 $Installer) -ne $ExpectedSha256
@@ -37,10 +43,30 @@ if ($ForceDownload -or -not (Test-Path $MameExe)) {
     if ($hash -ne $ExpectedSha256) {
         throw "MAME installer SHA-256 mismatch. Expected $ExpectedSha256, got $hash"
     }
-    Write-Host "Extracting MAME into $MameDir"
-    $proc = Start-Process -FilePath $Installer -ArgumentList @("-o$MameDir", '-y') -Wait -PassThru -NoNewWindow
-    if ($proc.ExitCode -ne 0 -or -not (Test-Path $MameExe)) {
-        throw "MAME extraction failed with exit code $($proc.ExitCode)"
+
+    if ($keepFirecoreBuild) {
+        $officialExtract = Join-Path $EmuRoot 'mame0289-extract'
+        if (Test-Path $officialExtract) {
+            Remove-Item $officialExtract -Recurse -Force
+        }
+        New-Item -ItemType Directory -Force -Path $officialExtract | Out-Null
+        Write-Host "Extracting official MAME 0.289 beside the Firecore play binary"
+        $proc = Start-Process -FilePath $Installer -ArgumentList @("-o$officialExtract", '-y') -Wait -PassThru -NoNewWindow
+        $extracted = Join-Path $officialExtract 'mame.exe'
+        if ($proc.ExitCode -ne 0 -or -not (Test-Path $extracted)) {
+            throw "MAME extraction failed with exit code $($proc.ExitCode)"
+        }
+        Copy-Item $extracted $OfficialMameExe -Force
+        Remove-Item $officialExtract -Recurse -Force
+        Write-Host "Kept Firecore play binary at $MameExe"
+    }
+    else {
+        Write-Host "Extracting MAME into $MameDir"
+        $proc = Start-Process -FilePath $Installer -ArgumentList @("-o$MameDir", '-y') -Wait -PassThru -NoNewWindow
+        if ($proc.ExitCode -ne 0 -or -not (Test-Path $MameExe)) {
+            throw "MAME extraction failed with exit code $($proc.ExitCode)"
+        }
+        Copy-Item $MameExe $OfficialMameExe -Force
     }
 }
 
