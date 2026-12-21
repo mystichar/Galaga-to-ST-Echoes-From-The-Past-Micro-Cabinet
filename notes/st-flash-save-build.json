@@ -1,0 +1,53 @@
+{
+ "persistent": true,
+ "saved": 26472,
+ "bank1_free": [
+  1178242,
+  16940
+ ],
+ "bank2_free": [
+  1375906,
+  5839
+ ],
+ "code_dest": 1178370,
+ "asset_base": 1375906,
+ "flash_base": 1376270,
+ "symbols": {
+  "asset_lz_end": "15000E",
+  "bit_set": "14FF96",
+  "bit_test": "14FF86",
+  "c02a_dispatch": "14FEA2",
+  "c3f4_dispatch": "14FEC8",
+  "interleave_planes": "14FF1C",
+  "lzss_decompress": "14FFAC",
+  "build_record": "1503AA",
+  "copy_driver": "150056",
+  "crc_bytes": "15038E",
+  "crc_record": "150370",
+  "draw_byte": "150606",
+  "draw_nib": "150614",
+  "draw_word": "1505F8",
+  "erase_bank": "1504AC",
+  "flash_boot": "15000E",
+  "flash_diag": "150570",
+  "flash_end": "150644",
+  "flash_load": "150022",
+  "flash_store": "15003C",
+  "parse_bank": "150330",
+  "pick_latest": "1502DA",
+  "program_next": "1503D8",
+  "program_record": "1503EC",
+  "program_word": "150488",
+  "quiesce": "150544",
+  "ram_base": "150090",
+  "ram_end": "150570",
+  "ram_load": "1501EA",
+  "ram_probe": "150090",
+  "ram_store": "150226",
+  "read_combo": "1505C6",
+  "resume": "150566",
+  "unlock": "1504DC",
+  "wait_ready": "1504EE"
+ },
+ "streams": 233
+}

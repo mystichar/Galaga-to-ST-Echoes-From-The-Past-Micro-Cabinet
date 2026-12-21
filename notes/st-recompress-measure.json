@@ -1,0 +1,2109 @@
+{
+ "streams": [
+  {
+   "decoder": 49194,
+   "src": 587058,
+   "comp_len": 8097,
+   "out_len": 14336,
+   "new_len": 9043,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 50164,
+   "src": 595156,
+   "comp_len": 1118,
+   "out_len": 1792,
+   "new_len": 895,
+   "kind": "planes",
+   "save": 223
+  },
+  {
+   "decoder": 50164,
+   "src": 1040518,
+   "comp_len": 6,
+   "out_len": 512,
+   "new_len": 11,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1061750,
+   "comp_len": 754,
+   "out_len": 1984,
+   "new_len": 508,
+   "kind": "linear",
+   "save": 246
+  },
+  {
+   "decoder": 49194,
+   "src": 1062504,
+   "comp_len": 775,
+   "out_len": 1984,
+   "new_len": 522,
+   "kind": "linear",
+   "save": 253
+  },
+  {
+   "decoder": 49194,
+   "src": 1063280,
+   "comp_len": 20,
+   "out_len": 288,
+   "new_len": 33,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1063300,
+   "comp_len": 56,
+   "out_len": 288,
+   "new_len": 73,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1063356,
+   "comp_len": 40,
+   "out_len": 160,
+   "new_len": 50,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1063396,
+   "comp_len": 271,
+   "out_len": 800,
+   "new_len": 188,
+   "kind": "linear",
+   "save": 83
+  },
+  {
+   "decoder": 49194,
+   "src": 1063668,
+   "comp_len": 158,
+   "out_len": 352,
+   "new_len": 132,
+   "kind": "linear",
+   "save": 26
+  },
+  {
+   "decoder": 49194,
+   "src": 1063826,
+   "comp_len": 7625,
+   "out_len": 15360,
+   "new_len": 7978,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1071452,
+   "comp_len": 10319,
+   "out_len": 17984,
+   "new_len": 10230,
+   "kind": "linear",
+   "save": 89
+  },
+  {
+   "decoder": 49194,
+   "src": 1081772,
+   "comp_len": 6176,
+   "out_len": 9248,
+   "new_len": 5796,
+   "kind": "linear",
+   "save": 380
+  },
+  {
+   "decoder": 49194,
+   "src": 1087948,
+   "comp_len": 9281,
+   "out_len": 11296,
+   "new_len": 9174,
+   "kind": "linear",
+   "save": 107
+  },
+  {
+   "decoder": 49194,
+   "src": 1097230,
+   "comp_len": 7464,
+   "out_len": 10720,
+   "new_len": 7183,
+   "kind": "linear",
+   "save": 281
+  },
+  {
+   "decoder": 49194,
+   "src": 1104694,
+   "comp_len": 5134,
+   "out_len": 8000,
+   "new_len": 4777,
+   "kind": "linear",
+   "save": 357
+  },
+  {
+   "decoder": 49194,
+   "src": 1109828,
+   "comp_len": 5867,
+   "out_len": 11136,
+   "new_len": 6106,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1115696,
+   "comp_len": 9269,
+   "out_len": 17024,
+   "new_len": 9249,
+   "kind": "linear",
+   "save": 20
+  },
+  {
+   "decoder": 49194,
+   "src": 1124966,
+   "comp_len": 40,
+   "out_len": 96,
+   "new_len": 48,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1125006,
+   "comp_len": 741,
+   "out_len": 1024,
+   "new_len": 846,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1125748,
+   "comp_len": 431,
+   "out_len": 1184,
+   "new_len": 449,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1126180,
+   "comp_len": 731,
+   "out_len": 1120,
+   "new_len": 834,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1126912,
+   "comp_len": 446,
+   "out_len": 672,
+   "new_len": 465,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1127358,
+   "comp_len": 616,
+   "out_len": 1024,
+   "new_len": 663,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1127974,
+   "comp_len": 486,
+   "out_len": 1024,
+   "new_len": 564,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1128460,
+   "comp_len": 431,
+   "out_len": 896,
+   "new_len": 520,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1128892,
+   "comp_len": 516,
+   "out_len": 1152,
+   "new_len": 538,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1129408,
+   "comp_len": 176,
+   "out_len": 448,
+   "new_len": 190,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1129584,
+   "comp_len": 633,
+   "out_len": 928,
+   "new_len": 750,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1130218,
+   "comp_len": 459,
+   "out_len": 1088,
+   "new_len": 515,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1130678,
+   "comp_len": 348,
+   "out_len": 768,
+   "new_len": 501,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1131026,
+   "comp_len": 222,
+   "out_len": 480,
+   "new_len": 282,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1131248,
+   "comp_len": 171,
+   "out_len": 352,
+   "new_len": 202,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1131420,
+   "comp_len": 600,
+   "out_len": 896,
+   "new_len": 660,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1132020,
+   "comp_len": 439,
+   "out_len": 864,
+   "new_len": 448,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1132460,
+   "comp_len": 337,
+   "out_len": 608,
+   "new_len": 411,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1132798,
+   "comp_len": 727,
+   "out_len": 1184,
+   "new_len": 807,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1133526,
+   "comp_len": 1117,
+   "out_len": 1344,
+   "new_len": 1248,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1134644,
+   "comp_len": 650,
+   "out_len": 1088,
+   "new_len": 729,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1135294,
+   "comp_len": 565,
+   "out_len": 704,
+   "new_len": 621,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1135860,
+   "comp_len": 411,
+   "out_len": 928,
+   "new_len": 467,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1136272,
+   "comp_len": 343,
+   "out_len": 672,
+   "new_len": 342,
+   "kind": "linear",
+   "save": 1
+  },
+  {
+   "decoder": 49194,
+   "src": 1136616,
+   "comp_len": 629,
+   "out_len": 960,
+   "new_len": 704,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1137246,
+   "comp_len": 72,
+   "out_len": 448,
+   "new_len": 67,
+   "kind": "linear",
+   "save": 5
+  },
+  {
+   "decoder": 49194,
+   "src": 1137318,
+   "comp_len": 338,
+   "out_len": 608,
+   "new_len": 277,
+   "kind": "linear",
+   "save": 61
+  },
+  {
+   "decoder": 49194,
+   "src": 1137656,
+   "comp_len": 278,
+   "out_len": 640,
+   "new_len": 331,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1137934,
+   "comp_len": 339,
+   "out_len": 608,
+   "new_len": 321,
+   "kind": "linear",
+   "save": 18
+  },
+  {
+   "decoder": 49194,
+   "src": 1138274,
+   "comp_len": 363,
+   "out_len": 576,
+   "new_len": 414,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1138638,
+   "comp_len": 255,
+   "out_len": 640,
+   "new_len": 318,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1138894,
+   "comp_len": 448,
+   "out_len": 960,
+   "new_len": 534,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1139342,
+   "comp_len": 312,
+   "out_len": 608,
+   "new_len": 324,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1139654,
+   "comp_len": 218,
+   "out_len": 480,
+   "new_len": 220,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1139872,
+   "comp_len": 194,
+   "out_len": 480,
+   "new_len": 220,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1140066,
+   "comp_len": 126,
+   "out_len": 416,
+   "new_len": 86,
+   "kind": "linear",
+   "save": 40
+  },
+  {
+   "decoder": 49194,
+   "src": 1140192,
+   "comp_len": 339,
+   "out_len": 864,
+   "new_len": 346,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1140532,
+   "comp_len": 493,
+   "out_len": 928,
+   "new_len": 456,
+   "kind": "linear",
+   "save": 37
+  },
+  {
+   "decoder": 49194,
+   "src": 1141026,
+   "comp_len": 355,
+   "out_len": 768,
+   "new_len": 372,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1141382,
+   "comp_len": 344,
+   "out_len": 576,
+   "new_len": 371,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1141726,
+   "comp_len": 419,
+   "out_len": 1088,
+   "new_len": 431,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1142146,
+   "comp_len": 350,
+   "out_len": 704,
+   "new_len": 387,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1142496,
+   "comp_len": 253,
+   "out_len": 480,
+   "new_len": 259,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1142750,
+   "comp_len": 235,
+   "out_len": 480,
+   "new_len": 248,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1142986,
+   "comp_len": 235,
+   "out_len": 544,
+   "new_len": 256,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1143222,
+   "comp_len": 265,
+   "out_len": 544,
+   "new_len": 272,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1143488,
+   "comp_len": 256,
+   "out_len": 608,
+   "new_len": 276,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1143744,
+   "comp_len": 267,
+   "out_len": 608,
+   "new_len": 275,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1144012,
+   "comp_len": 315,
+   "out_len": 576,
+   "new_len": 304,
+   "kind": "linear",
+   "save": 11
+  },
+  {
+   "decoder": 49194,
+   "src": 1144328,
+   "comp_len": 304,
+   "out_len": 576,
+   "new_len": 298,
+   "kind": "linear",
+   "save": 6
+  },
+  {
+   "decoder": 49194,
+   "src": 1144632,
+   "comp_len": 128,
+   "out_len": 288,
+   "new_len": 128,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1144760,
+   "comp_len": 732,
+   "out_len": 1216,
+   "new_len": 749,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1145492,
+   "comp_len": 403,
+   "out_len": 800,
+   "new_len": 402,
+   "kind": "linear",
+   "save": 1
+  },
+  {
+   "decoder": 49194,
+   "src": 1145896,
+   "comp_len": 300,
+   "out_len": 640,
+   "new_len": 352,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1146196,
+   "comp_len": 338,
+   "out_len": 704,
+   "new_len": 348,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1146534,
+   "comp_len": 310,
+   "out_len": 736,
+   "new_len": 327,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1146844,
+   "comp_len": 132,
+   "out_len": 288,
+   "new_len": 133,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1146976,
+   "comp_len": 269,
+   "out_len": 672,
+   "new_len": 285,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1147246,
+   "comp_len": 138,
+   "out_len": 288,
+   "new_len": 134,
+   "kind": "linear",
+   "save": 4
+  },
+  {
+   "decoder": 49194,
+   "src": 1147384,
+   "comp_len": 494,
+   "out_len": 992,
+   "new_len": 525,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1147878,
+   "comp_len": 398,
+   "out_len": 608,
+   "new_len": 446,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1148276,
+   "comp_len": 578,
+   "out_len": 832,
+   "new_len": 540,
+   "kind": "linear",
+   "save": 38
+  },
+  {
+   "decoder": 49194,
+   "src": 1148854,
+   "comp_len": 679,
+   "out_len": 992,
+   "new_len": 651,
+   "kind": "linear",
+   "save": 28
+  },
+  {
+   "decoder": 49194,
+   "src": 1149534,
+   "comp_len": 919,
+   "out_len": 1248,
+   "new_len": 915,
+   "kind": "linear",
+   "save": 4
+  },
+  {
+   "decoder": 49194,
+   "src": 1150454,
+   "comp_len": 506,
+   "out_len": 1184,
+   "new_len": 529,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1150960,
+   "comp_len": 506,
+   "out_len": 1184,
+   "new_len": 529,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1151466,
+   "comp_len": 506,
+   "out_len": 1184,
+   "new_len": 529,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1151972,
+   "comp_len": 878,
+   "out_len": 1344,
+   "new_len": 882,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1152850,
+   "comp_len": 296,
+   "out_len": 480,
+   "new_len": 282,
+   "kind": "linear",
+   "save": 14
+  },
+  {
+   "decoder": 49194,
+   "src": 1153146,
+   "comp_len": 72,
+   "out_len": 448,
+   "new_len": 67,
+   "kind": "linear",
+   "save": 5
+  },
+  {
+   "decoder": 49194,
+   "src": 1153218,
+   "comp_len": 506,
+   "out_len": 1184,
+   "new_len": 529,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1153724,
+   "comp_len": 559,
+   "out_len": 832,
+   "new_len": 631,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1154284,
+   "comp_len": 195,
+   "out_len": 352,
+   "new_len": 223,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1154480,
+   "comp_len": 472,
+   "out_len": 704,
+   "new_len": 547,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1154952,
+   "comp_len": 359,
+   "out_len": 608,
+   "new_len": 433,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1155312,
+   "comp_len": 299,
+   "out_len": 608,
+   "new_len": 390,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1155612,
+   "comp_len": 267,
+   "out_len": 544,
+   "new_len": 328,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1155880,
+   "comp_len": 279,
+   "out_len": 576,
+   "new_len": 358,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1156160,
+   "comp_len": 990,
+   "out_len": 1248,
+   "new_len": 1157,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1157150,
+   "comp_len": 552,
+   "out_len": 1056,
+   "new_len": 664,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1157702,
+   "comp_len": 495,
+   "out_len": 1120,
+   "new_len": 609,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1158198,
+   "comp_len": 567,
+   "out_len": 992,
+   "new_len": 700,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1158766,
+   "comp_len": 548,
+   "out_len": 1120,
+   "new_len": 644,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1159314,
+   "comp_len": 608,
+   "out_len": 1152,
+   "new_len": 682,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1159922,
+   "comp_len": 702,
+   "out_len": 1312,
+   "new_len": 819,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1160624,
+   "comp_len": 2830,
+   "out_len": 7552,
+   "new_len": 2991,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1163454,
+   "comp_len": 780,
+   "out_len": 2144,
+   "new_len": 791,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1164234,
+   "comp_len": 17,
+   "out_len": 288,
+   "new_len": 18,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1164252,
+   "comp_len": 42,
+   "out_len": 288,
+   "new_len": 63,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1164294,
+   "comp_len": 87,
+   "out_len": 288,
+   "new_len": 118,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1164382,
+   "comp_len": 130,
+   "out_len": 288,
+   "new_len": 161,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1164512,
+   "comp_len": 148,
+   "out_len": 288,
+   "new_len": 168,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1164660,
+   "comp_len": 149,
+   "out_len": 288,
+   "new_len": 169,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1164810,
+   "comp_len": 98,
+   "out_len": 288,
+   "new_len": 96,
+   "kind": "linear",
+   "save": 2
+  },
+  {
+   "decoder": 49194,
+   "src": 1164908,
+   "comp_len": 100,
+   "out_len": 288,
+   "new_len": 124,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1165008,
+   "comp_len": 94,
+   "out_len": 288,
+   "new_len": 122,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1165102,
+   "comp_len": 93,
+   "out_len": 288,
+   "new_len": 117,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1165196,
+   "comp_len": 87,
+   "out_len": 288,
+   "new_len": 104,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1165284,
+   "comp_len": 54,
+   "out_len": 288,
+   "new_len": 72,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1165338,
+   "comp_len": 50,
+   "out_len": 288,
+   "new_len": 52,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1165388,
+   "comp_len": 26,
+   "out_len": 288,
+   "new_len": 30,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1165414,
+   "comp_len": 108,
+   "out_len": 256,
+   "new_len": 126,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1165522,
+   "comp_len": 98,
+   "out_len": 256,
+   "new_len": 115,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1165620,
+   "comp_len": 163,
+   "out_len": 512,
+   "new_len": 191,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1165784,
+   "comp_len": 148,
+   "out_len": 512,
+   "new_len": 191,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1165932,
+   "comp_len": 159,
+   "out_len": 512,
+   "new_len": 181,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1166092,
+   "comp_len": 148,
+   "out_len": 512,
+   "new_len": 182,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1166240,
+   "comp_len": 163,
+   "out_len": 384,
+   "new_len": 159,
+   "kind": "linear",
+   "save": 4
+  },
+  {
+   "decoder": 49194,
+   "src": 1166404,
+   "comp_len": 103,
+   "out_len": 384,
+   "new_len": 138,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1166508,
+   "comp_len": 99,
+   "out_len": 384,
+   "new_len": 127,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1166608,
+   "comp_len": 26,
+   "out_len": 32,
+   "new_len": 26,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1166634,
+   "comp_len": 68,
+   "out_len": 256,
+   "new_len": 88,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1166702,
+   "comp_len": 34,
+   "out_len": 256,
+   "new_len": 53,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1166736,
+   "comp_len": 502,
+   "out_len": 1792,
+   "new_len": 422,
+   "kind": "linear",
+   "save": 80
+  },
+  {
+   "decoder": 49194,
+   "src": 1167238,
+   "comp_len": 436,
+   "out_len": 1152,
+   "new_len": 307,
+   "kind": "linear",
+   "save": 129
+  },
+  {
+   "decoder": 49194,
+   "src": 1167674,
+   "comp_len": 600,
+   "out_len": 2560,
+   "new_len": 486,
+   "kind": "linear",
+   "save": 114
+  },
+  {
+   "decoder": 49194,
+   "src": 1168274,
+   "comp_len": 224,
+   "out_len": 1088,
+   "new_len": 173,
+   "kind": "linear",
+   "save": 51
+  },
+  {
+   "decoder": 49194,
+   "src": 1168498,
+   "comp_len": 40,
+   "out_len": 160,
+   "new_len": 50,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1168538,
+   "comp_len": 85,
+   "out_len": 128,
+   "new_len": 99,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1168624,
+   "comp_len": 90,
+   "out_len": 128,
+   "new_len": 106,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1168714,
+   "comp_len": 97,
+   "out_len": 128,
+   "new_len": 118,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1168812,
+   "comp_len": 102,
+   "out_len": 128,
+   "new_len": 121,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1168914,
+   "comp_len": 98,
+   "out_len": 128,
+   "new_len": 115,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 50164,
+   "src": 1169012,
+   "comp_len": 10711,
+   "out_len": 16128,
+   "new_len": 3274,
+   "kind": "planes",
+   "save": 7437
+  },
+  {
+   "decoder": 50164,
+   "src": 1179724,
+   "comp_len": 2794,
+   "out_len": 8400,
+   "new_len": 1927,
+   "kind": "planes",
+   "save": 867
+  },
+  {
+   "decoder": 50164,
+   "src": 1182518,
+   "comp_len": 40,
+   "out_len": 72,
+   "new_len": 48,
+   "kind": "planes",
+   "save": 0
+  },
+  {
+   "decoder": 50164,
+   "src": 1182558,
+   "comp_len": 246,
+   "out_len": 1792,
+   "new_len": 177,
+   "kind": "planes",
+   "save": 69
+  },
+  {
+   "decoder": 50164,
+   "src": 1182804,
+   "comp_len": 618,
+   "out_len": 1408,
+   "new_len": 93,
+   "kind": "planes",
+   "save": 525
+  },
+  {
+   "decoder": 50164,
+   "src": 1183422,
+   "comp_len": 658,
+   "out_len": 1792,
+   "new_len": 472,
+   "kind": "planes",
+   "save": 186
+  },
+  {
+   "decoder": 50164,
+   "src": 1184080,
+   "comp_len": 287,
+   "out_len": 704,
+   "new_len": 117,
+   "kind": "linear",
+   "save": 170
+  },
+  {
+   "decoder": 50164,
+   "src": 1184368,
+   "comp_len": 262,
+   "out_len": 704,
+   "new_len": 137,
+   "kind": "linear",
+   "save": 125
+  },
+  {
+   "decoder": 50164,
+   "src": 1184630,
+   "comp_len": 209,
+   "out_len": 704,
+   "new_len": 128,
+   "kind": "linear",
+   "save": 81
+  },
+  {
+   "decoder": 50164,
+   "src": 1184840,
+   "comp_len": 29,
+   "out_len": 36,
+   "new_len": 30,
+   "kind": "planes",
+   "save": 0
+  },
+  {
+   "decoder": 50164,
+   "src": 1184870,
+   "comp_len": 339,
+   "out_len": 1792,
+   "new_len": 249,
+   "kind": "planes",
+   "save": 90
+  },
+  {
+   "decoder": 50164,
+   "src": 1185210,
+   "comp_len": 324,
+   "out_len": 1792,
+   "new_len": 233,
+   "kind": "planes",
+   "save": 91
+  },
+  {
+   "decoder": 50164,
+   "src": 1185534,
+   "comp_len": 2134,
+   "out_len": 3840,
+   "new_len": 1386,
+   "kind": "planes",
+   "save": 748
+  },
+  {
+   "decoder": 50164,
+   "src": 1187668,
+   "comp_len": 544,
+   "out_len": 640,
+   "new_len": 420,
+   "kind": "planes",
+   "save": 124
+  },
+  {
+   "decoder": 50164,
+   "src": 1188212,
+   "comp_len": 1074,
+   "out_len": 2048,
+   "new_len": 102,
+   "kind": "planes",
+   "save": 972
+  },
+  {
+   "decoder": 50164,
+   "src": 1189286,
+   "comp_len": 1170,
+   "out_len": 1792,
+   "new_len": 839,
+   "kind": "planes",
+   "save": 331
+  },
+  {
+   "decoder": 50164,
+   "src": 1190456,
+   "comp_len": 1325,
+   "out_len": 1792,
+   "new_len": 1119,
+   "kind": "planes",
+   "save": 206
+  },
+  {
+   "decoder": 50164,
+   "src": 1191782,
+   "comp_len": 603,
+   "out_len": 1792,
+   "new_len": 574,
+   "kind": "planes",
+   "save": 29
+  },
+  {
+   "decoder": 50164,
+   "src": 1192386,
+   "comp_len": 1450,
+   "out_len": 1792,
+   "new_len": 969,
+   "kind": "planes",
+   "save": 481
+  },
+  {
+   "decoder": 50164,
+   "src": 1193836,
+   "comp_len": 1346,
+   "out_len": 1792,
+   "new_len": 1062,
+   "kind": "planes",
+   "save": 284
+  },
+  {
+   "decoder": 49194,
+   "src": 1252566,
+   "comp_len": 3654,
+   "out_len": 5120,
+   "new_len": 3931,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 50164,
+   "src": 1256220,
+   "comp_len": 573,
+   "out_len": 1792,
+   "new_len": 514,
+   "kind": "planes",
+   "save": 59
+  },
+  {
+   "decoder": 49194,
+   "src": 1256794,
+   "comp_len": 4409,
+   "out_len": 6176,
+   "new_len": 4792,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 50164,
+   "src": 1261204,
+   "comp_len": 608,
+   "out_len": 1792,
+   "new_len": 533,
+   "kind": "planes",
+   "save": 75
+  },
+  {
+   "decoder": 49194,
+   "src": 1261812,
+   "comp_len": 7363,
+   "out_len": 12320,
+   "new_len": 7403,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 50164,
+   "src": 1269176,
+   "comp_len": 724,
+   "out_len": 1792,
+   "new_len": 671,
+   "kind": "planes",
+   "save": 53
+  },
+  {
+   "decoder": 49194,
+   "src": 1269900,
+   "comp_len": 6052,
+   "out_len": 9536,
+   "new_len": 5825,
+   "kind": "linear",
+   "save": 227
+  },
+  {
+   "decoder": 50164,
+   "src": 1275952,
+   "comp_len": 484,
+   "out_len": 1792,
+   "new_len": 469,
+   "kind": "planes",
+   "save": 15
+  },
+  {
+   "decoder": 49194,
+   "src": 1276436,
+   "comp_len": 66,
+   "out_len": 352,
+   "new_len": 105,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 50164,
+   "src": 1276502,
+   "comp_len": 57,
+   "out_len": 512,
+   "new_len": 38,
+   "kind": "planes",
+   "save": 19
+  },
+  {
+   "decoder": 49194,
+   "src": 1276560,
+   "comp_len": 9736,
+   "out_len": 15968,
+   "new_len": 9836,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 50164,
+   "src": 1286296,
+   "comp_len": 568,
+   "out_len": 1020,
+   "new_len": 515,
+   "kind": "planes",
+   "save": 53
+  },
+  {
+   "decoder": 50164,
+   "src": 1286864,
+   "comp_len": 677,
+   "out_len": 1020,
+   "new_len": 585,
+   "kind": "planes",
+   "save": 92
+  },
+  {
+   "decoder": 50164,
+   "src": 1287542,
+   "comp_len": 673,
+   "out_len": 1020,
+   "new_len": 613,
+   "kind": "planes",
+   "save": 60
+  },
+  {
+   "decoder": 49194,
+   "src": 1288216,
+   "comp_len": 9353,
+   "out_len": 12416,
+   "new_len": 9009,
+   "kind": "linear",
+   "save": 344
+  },
+  {
+   "decoder": 50164,
+   "src": 1297570,
+   "comp_len": 846,
+   "out_len": 1280,
+   "new_len": 432,
+   "kind": "planes",
+   "save": 414
+  },
+  {
+   "decoder": 50164,
+   "src": 1298416,
+   "comp_len": 688,
+   "out_len": 1020,
+   "new_len": 577,
+   "kind": "planes",
+   "save": 111
+  },
+  {
+   "decoder": 49194,
+   "src": 1299104,
+   "comp_len": 8842,
+   "out_len": 12064,
+   "new_len": 8783,
+   "kind": "linear",
+   "save": 59
+  },
+  {
+   "decoder": 50164,
+   "src": 1307946,
+   "comp_len": 944,
+   "out_len": 1280,
+   "new_len": 789,
+   "kind": "planes",
+   "save": 155
+  },
+  {
+   "decoder": 49194,
+   "src": 1308890,
+   "comp_len": 4678,
+   "out_len": 6816,
+   "new_len": 5031,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 50164,
+   "src": 1313568,
+   "comp_len": 690,
+   "out_len": 1020,
+   "new_len": 502,
+   "kind": "planes",
+   "save": 188
+  },
+  {
+   "decoder": 49194,
+   "src": 1314258,
+   "comp_len": 5366,
+   "out_len": 8224,
+   "new_len": 5164,
+   "kind": "linear",
+   "save": 202
+  },
+  {
+   "decoder": 50164,
+   "src": 1319624,
+   "comp_len": 891,
+   "out_len": 1280,
+   "new_len": 661,
+   "kind": "planes",
+   "save": 230
+  },
+  {
+   "decoder": 49194,
+   "src": 1320516,
+   "comp_len": 7138,
+   "out_len": 10624,
+   "new_len": 7036,
+   "kind": "linear",
+   "save": 102
+  },
+  {
+   "decoder": 50164,
+   "src": 1327654,
+   "comp_len": 815,
+   "out_len": 1020,
+   "new_len": 691,
+   "kind": "planes",
+   "save": 124
+  },
+  {
+   "decoder": 49194,
+   "src": 1328470,
+   "comp_len": 6596,
+   "out_len": 9920,
+   "new_len": 6734,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 50164,
+   "src": 1335066,
+   "comp_len": 677,
+   "out_len": 1020,
+   "new_len": 641,
+   "kind": "planes",
+   "save": 36
+  },
+  {
+   "decoder": 49194,
+   "src": 1335744,
+   "comp_len": 7538,
+   "out_len": 10528,
+   "new_len": 7431,
+   "kind": "linear",
+   "save": 107
+  },
+  {
+   "decoder": 50164,
+   "src": 1343282,
+   "comp_len": 757,
+   "out_len": 1020,
+   "new_len": 661,
+   "kind": "planes",
+   "save": 96
+  },
+  {
+   "decoder": 49194,
+   "src": 1344040,
+   "comp_len": 8126,
+   "out_len": 12064,
+   "new_len": 8815,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 50164,
+   "src": 1352166,
+   "comp_len": 737,
+   "out_len": 1020,
+   "new_len": 644,
+   "kind": "planes",
+   "save": 93
+  },
+  {
+   "decoder": 49194,
+   "src": 1352904,
+   "comp_len": 6784,
+   "out_len": 11328,
+   "new_len": 7155,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 50164,
+   "src": 1359688,
+   "comp_len": 696,
+   "out_len": 1020,
+   "new_len": 586,
+   "kind": "planes",
+   "save": 110
+  },
+  {
+   "decoder": 49194,
+   "src": 1360384,
+   "comp_len": 5050,
+   "out_len": 8832,
+   "new_len": 5395,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 50164,
+   "src": 1365434,
+   "comp_len": 668,
+   "out_len": 1020,
+   "new_len": 597,
+   "kind": "planes",
+   "save": 71
+  },
+  {
+   "decoder": 49194,
+   "src": 1366102,
+   "comp_len": 3293,
+   "out_len": 5408,
+   "new_len": 3245,
+   "kind": "linear",
+   "save": 48
+  },
+  {
+   "decoder": 50164,
+   "src": 1369396,
+   "comp_len": 400,
+   "out_len": 1020,
+   "new_len": 373,
+   "kind": "planes",
+   "save": 27
+  },
+  {
+   "decoder": 49194,
+   "src": 1369796,
+   "comp_len": 9474,
+   "out_len": 14048,
+   "new_len": 8841,
+   "kind": "linear",
+   "save": 633
+  },
+  {
+   "decoder": 50164,
+   "src": 1379270,
+   "comp_len": 801,
+   "out_len": 1280,
+   "new_len": 632,
+   "kind": "planes",
+   "save": 169
+  },
+  {
+   "decoder": 50164,
+   "src": 1380072,
+   "comp_len": 831,
+   "out_len": 1280,
+   "new_len": 638,
+   "kind": "planes",
+   "save": 193
+  },
+  {
+   "decoder": 50164,
+   "src": 1380904,
+   "comp_len": 841,
+   "out_len": 1280,
+   "new_len": 641,
+   "kind": "planes",
+   "save": 200
+  },
+  {
+   "decoder": 50164,
+   "src": 1549964,
+   "comp_len": 292,
+   "out_len": 512,
+   "new_len": 266,
+   "kind": "planes",
+   "save": 26
+  },
+  {
+   "decoder": 50164,
+   "src": 1550256,
+   "comp_len": 322,
+   "out_len": 512,
+   "new_len": 276,
+   "kind": "planes",
+   "save": 46
+  },
+  {
+   "decoder": 50164,
+   "src": 1550578,
+   "comp_len": 320,
+   "out_len": 512,
+   "new_len": 224,
+   "kind": "linear",
+   "save": 96
+  },
+  {
+   "decoder": 50164,
+   "src": 1550898,
+   "comp_len": 269,
+   "out_len": 512,
+   "new_len": 153,
+   "kind": "planes",
+   "save": 116
+  },
+  {
+   "decoder": 50164,
+   "src": 1551168,
+   "comp_len": 117,
+   "out_len": 512,
+   "new_len": 61,
+   "kind": "linear",
+   "save": 56
+  },
+  {
+   "decoder": 50164,
+   "src": 1551286,
+   "comp_len": 18,
+   "out_len": 512,
+   "new_len": 11,
+   "kind": "linear",
+   "save": 7
+  },
+  {
+   "decoder": 50164,
+   "src": 1572212,
+   "comp_len": 315,
+   "out_len": 896,
+   "new_len": 301,
+   "kind": "planes",
+   "save": 14
+  },
+  {
+   "decoder": 50164,
+   "src": 1572528,
+   "comp_len": 1554,
+   "out_len": 1792,
+   "new_len": 525,
+   "kind": "linear",
+   "save": 1029
+  },
+  {
+   "decoder": 50164,
+   "src": 1574082,
+   "comp_len": 446,
+   "out_len": 1144,
+   "new_len": 411,
+   "kind": "planes",
+   "save": 35
+  },
+  {
+   "decoder": 50164,
+   "src": 1574528,
+   "comp_len": 1164,
+   "out_len": 2400,
+   "new_len": 825,
+   "kind": "planes",
+   "save": 339
+  },
+  {
+   "decoder": 50164,
+   "src": 1575692,
+   "comp_len": 239,
+   "out_len": 1792,
+   "new_len": 233,
+   "kind": "planes",
+   "save": 6
+  },
+  {
+   "decoder": 50164,
+   "src": 1575932,
+   "comp_len": 200,
+   "out_len": 204,
+   "new_len": 179,
+   "kind": "planes",
+   "save": 21
+  },
+  {
+   "decoder": 50164,
+   "src": 1576132,
+   "comp_len": 913,
+   "out_len": 1792,
+   "new_len": 732,
+   "kind": "planes",
+   "save": 181
+  },
+  {
+   "decoder": 50164,
+   "src": 1602388,
+   "comp_len": 206,
+   "out_len": 494,
+   "new_len": 211,
+   "kind": "planes",
+   "save": 0
+  },
+  {
+   "decoder": 50164,
+   "src": 1602594,
+   "comp_len": 412,
+   "out_len": 800,
+   "new_len": 372,
+   "kind": "planes",
+   "save": 40
+  },
+  {
+   "decoder": 50164,
+   "src": 1603006,
+   "comp_len": 546,
+   "out_len": 1520,
+   "new_len": 519,
+   "kind": "planes",
+   "save": 27
+  },
+  {
+   "decoder": 50164,
+   "src": 1603552,
+   "comp_len": 18,
+   "out_len": 512,
+   "new_len": 11,
+   "kind": "linear",
+   "save": 7
+  },
+  {
+   "decoder": 49194,
+   "src": 1603570,
+   "comp_len": 527,
+   "out_len": 1024,
+   "new_len": 540,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1604098,
+   "comp_len": 431,
+   "out_len": 768,
+   "new_len": 415,
+   "kind": "linear",
+   "save": 16
+  },
+  {
+   "decoder": 49194,
+   "src": 1604530,
+   "comp_len": 372,
+   "out_len": 512,
+   "new_len": 336,
+   "kind": "linear",
+   "save": 36
+  },
+  {
+   "decoder": 49194,
+   "src": 1604902,
+   "comp_len": 318,
+   "out_len": 640,
+   "new_len": 323,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1605220,
+   "comp_len": 337,
+   "out_len": 704,
+   "new_len": 330,
+   "kind": "linear",
+   "save": 7
+  },
+  {
+   "decoder": 49194,
+   "src": 1605558,
+   "comp_len": 484,
+   "out_len": 896,
+   "new_len": 477,
+   "kind": "linear",
+   "save": 7
+  },
+  {
+   "decoder": 49194,
+   "src": 1606042,
+   "comp_len": 160,
+   "out_len": 320,
+   "new_len": 183,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1606202,
+   "comp_len": 285,
+   "out_len": 576,
+   "new_len": 336,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1606488,
+   "comp_len": 94,
+   "out_len": 128,
+   "new_len": 113,
+   "kind": "linear",
+   "save": 0
+  },
+  {
+   "decoder": 49194,
+   "src": 1606582,
+   "comp_len": 63,
+   "out_len": 128,
+   "new_len": 78,
+   "kind": "linear",
+   "save": 0
+  }
+ ],
+ "clusters": [
+  {
+   "start": 1061750,
+   "end": 1195182,
+   "saved": 15311,
+   "count": 158
+  },
+  {
+   "start": 1252566,
+   "end": 1381745,
+   "saved": 4365,
+   "count": 41
+  },
+  {
+   "start": 1572212,
+   "end": 1577045,
+   "saved": 1625,
+   "count": 7
+  },
+  {
+   "start": 1549964,
+   "end": 1551304,
+   "saved": 347,
+   "count": 6
+  },
+  {
+   "start": 587058,
+   "end": 596274,
+   "saved": 223,
+   "count": 2
+  },
+  {
+   "start": 1602388,
+   "end": 1606645,
+   "saved": 140,
+   "count": 14
+  },
+  {
+   "start": 1040518,
+   "end": 1040524,
+   "saved": 0,
+   "count": 1
+  }
+ ]
+}

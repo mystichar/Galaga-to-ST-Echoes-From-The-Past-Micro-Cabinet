@@ -1,0 +1,223 @@
+Sections:
+00: "org0001:14fea2" (14FEA2-15000E)
+
+
+Source: "C:\Users\harpe\Documents\GitHub\Galaga-to-ST-Echoes-From-The-Past-Micro-Cabinet\port\asset_lz_built.s"
+                            	     1: ASSET_BASE	equ	$14FEA2
+                            	     2: PLANE_SCRATCH	equ	$FFB000
+                            	     3: PLANE_BACKUP	equ	$FFD000
+                            	     4: PLANE_BACKUP_SAVE	equ	$FFF000
+                            	     5: PLANE_BYTES	equ	$2000
+                            	     6: ; Dispatcher for recompressed Star Trek streams.
+                            	     7: ; C02A flag: high byte of the 4-byte length is $80, length stays in the low 24 bits.
+                            	     8: ; C3F4 flag: length word bit 15. Bit 0 selects plane-split LZSS.
+                            	     9: ; Unflagged streams replay the original prologue and resume the stock decoder.
+                            	    10: ;
+                            	    11: ; LZSS matches the pause decoder, except length code 15 reads one extra byte
+                            	    12: ; and the match length is 18 + that byte.
+                            	    13: 
+                            	    14: 	org	ASSET_BASE
+                            	    15: 
+                            	    16: c02a_dispatch:
+00:0014FEA2 4A10            	    17: 	tst.b	(a0)
+00:0014FEA4 6B0C            	    18: 	bmi.s	.flagged
+00:0014FEA6 48E7FFFE        	    19: 	movem.l	d0-d7/a0-a6,-(a7)
+00:0014FEAA 2448            	    20: 	movea.l	a0,a2
+00:0014FEAC 4EF90000C030    	    21: 	jmp	$00C030.l
+                            	    22: .flagged:
+00:0014FEB2 48E7FFFE        	    23: 	movem.l	d0-d7/a0-a6,-(a7)
+00:0014FEB6 2018            	    24: 	move.l	(a0)+,d0
+00:0014FEB8 028000FFFFFF    	    25: 	andi.l	#$00FFFFFF,d0
+00:0014FEBE 610000EC        	    26: 	bsr	lzss_decompress
+00:0014FEC2 4CDF7FFF        	    27: 	movem.l	(a7)+,d0-d7/a0-a6
+00:0014FEC6 4E75            	    28: 	rts
+                            	    29: 
+                            	    30: c3f4_dispatch:
+00:0014FEC8 3010            	    31: 	move.w	(a0),d0
+00:0014FECA 6B0C            	    32: 	bmi.s	.flagged
+00:0014FECC 48E73EE0        	    33: 	movem.l	d2-d6/a0-a2,-(a7)
+00:0014FED0 2449            	    34: 	movea.l	a1,a2
+00:0014FED2 4EF90000C3FA    	    35: 	jmp	$00C3FA.l
+                            	    36: .flagged:
+00:0014FED8 48E73EE0        	    37: 	movem.l	d2-d6/a0-a2,-(a7)
+00:0014FEDC 3A18            	    38: 	move.w	(a0)+,d5
+00:0014FEDE 3C05            	    39: 	move.w	d5,d6
+00:0014FEE0 02467FFE        	    40: 	andi.w	#$7FFE,d6
+00:0014FEE4 E24E            	    41: 	lsr.w	#1,d6			; bytes per plane
+00:0014FEE6 08050000        	    42: 	btst	#0,d5
+00:0014FEEA 660C            	    43: 	bne.s	.planes
+00:0014FEEC 7000            	    44: 	moveq	#0,d0
+00:0014FEEE 3006            	    45: 	move.w	d6,d0
+00:0014FEF0 D040            	    46: 	add.w	d0,d0
+00:0014FEF2 610000B8        	    47: 	bsr	lzss_decompress
+00:0014FEF6 601E            	    48: 	bra.s	.done
+                            	    49: .planes:
+                            	    50: 	; Both planes decode into the caller's RAM destination, then interleave
+                            	    51: 	; in place. No work-RAM scratch window is borrowed.
+00:0014FEF8 2F0C            	    52: 	move.l	a4,-(a7)
+00:0014FEFA 2849            	    53: 	movea.l	a1,a4
+00:0014FEFC 7000            	    54: 	moveq	#0,d0
+00:0014FEFE 3006            	    55: 	move.w	d6,d0
+00:0014FF00 610000AA        	    56: 	bsr	lzss_decompress
+00:0014FF04 224C            	    57: 	movea.l	a4,a1
+00:0014FF06 D2C6            	    58: 	adda.w	d6,a1
+00:0014FF08 7000            	    59: 	moveq	#0,d0
+00:0014FF0A 3006            	    60: 	move.w	d6,d0
+00:0014FF0C 6100009E        	    61: 	bsr	lzss_decompress
+00:0014FF10 224C            	    62: 	movea.l	a4,a1
+00:0014FF12 6108            	    63: 	bsr	interleave_planes
+00:0014FF14 285F            	    64: 	movea.l	(a7)+,a4
+                            	    65: .done:
+00:0014FF16 4CDF077C        	    66: 	movem.l	(a7)+,d2-d6/a0-a2
+00:0014FF1A 4E75            	    67: 	rts
+                            	    68: 
+                            	    69: ; a1 = destination, d6 = bytes per plane. Even plane is in the first half,
+                            	    70: ; odd plane in the second. Visited bits live at $FFF600, unused during decode.
+                            	    71: interleave_planes:
+00:0014FF1C 48E7FCE0        	    72: 	movem.l	d0-d5/a0-a2,-(a7)
+00:0014FF20 45F900FFF600    	    73: 	lea	$00FFF600.l,a2
+00:0014FF26 3006            	    74: 	move.w	d6,d0
+00:0014FF28 D040            	    75: 	add.w	d0,d0			; output bytes
+00:0014FF2A 3A00            	    76: 	move.w	d0,d5
+00:0014FF2C 5E40            	    77: 	addq.w	#7,d0
+00:0014FF2E E648            	    78: 	lsr.w	#3,d0
+00:0014FF30 5340            	    79: 	subq.w	#1,d0
+00:0014FF32 6B06            	    80: 	bmi.s	.cleared
+                            	    81: .clr:
+00:0014FF34 421A            	    82: 	clr.b	(a2)+
+00:0014FF36 51C8FFFC        	    83: 	dbra	d0,.clr
+                            	    84: .cleared:
+00:0014FF3A 45F900FFF600    	    85: 	lea	$00FFF600.l,a2
+00:0014FF40 7800            	    86: 	moveq	#0,d4			; start index
+                            	    87: .scan:
+00:0014FF42 B845            	    88: 	cmp.w	d5,d4
+00:0014FF44 643A            	    89: 	bhs	.done
+00:0014FF46 3004            	    90: 	move.w	d4,d0
+00:0014FF48 613C            	    91: 	bsr	bit_test
+00:0014FF4A 6630            	    92: 	bne.s	.next
+00:0014FF4C 3204            	    93: 	move.w	d4,d1			; cycle cursor
+00:0014FF4E 14314000        	    94: 	move.b	(a1,d4.w),d2		; carry
+                            	    95: .cycle:
+00:0014FF52 3001            	    96: 	move.w	d1,d0
+00:0014FF54 6140            	    97: 	bsr	bit_set
+00:0014FF56 3601            	    98: 	move.w	d1,d3
+00:0014FF58 B646            	    99: 	cmp.w	d6,d3
+00:0014FF5A 6404            	   100: 	bhs.s	.odd
+00:0014FF5C D643            	   101: 	add.w	d3,d3			; even byte -> 2*i
+00:0014FF5E 6006            	   102: 	bra.s	.have
+                            	   103: .odd:
+00:0014FF60 9646            	   104: 	sub.w	d6,d3
+00:0014FF62 D643            	   105: 	add.w	d3,d3
+00:0014FF64 5243            	   106: 	addq.w	#1,d3			; odd byte -> 2*i+1
+                            	   107: .have:
+00:0014FF66 B644            	   108: 	cmp.w	d4,d3
+00:0014FF68 670E            	   109: 	beq.s	.close
+00:0014FF6A 10313000        	   110: 	move.b	(a1,d3.w),d0
+00:0014FF6E 13823000        	   111: 	move.b	d2,(a1,d3.w)
+00:0014FF72 1400            	   112: 	move.b	d0,d2
+00:0014FF74 3203            	   113: 	move.w	d3,d1
+00:0014FF76 60DA            	   114: 	bra.s	.cycle
+                            	   115: .close:
+00:0014FF78 13824000        	   116: 	move.b	d2,(a1,d4.w)
+                            	   117: .next:
+00:0014FF7C 5244            	   118: 	addq.w	#1,d4
+00:0014FF7E 60C2            	   119: 	bra.s	.scan
+                            	   120: .done:
+00:0014FF80 4CDF073F        	   121: 	movem.l	(a7)+,d0-d5/a0-a2
+00:0014FF84 4E75            	   122: 	rts
+                            	   123: 
+                            	   124: ; d0 = bit index, a2 = bitset. Returns Z clear if already set.
+                            	   125: bit_test:
+00:0014FF86 3600            	   126: 	move.w	d0,d3
+00:0014FF88 E64B            	   127: 	lsr.w	#3,d3
+00:0014FF8A 16323000        	   128: 	move.b	(a2,d3.w),d3
+00:0014FF8E 02400007        	   129: 	andi.w	#7,d0
+00:0014FF92 0103            	   130: 	btst	d0,d3
+00:0014FF94 4E75            	   131: 	rts
+                            	   132: 
+                            	   133: bit_set:
+00:0014FF96 48E7C000        	   134: 	movem.l	d0-d1,-(a7)
+00:0014FF9A 3200            	   135: 	move.w	d0,d1
+00:0014FF9C E649            	   136: 	lsr.w	#3,d1
+00:0014FF9E 02400007        	   137: 	andi.w	#7,d0
+00:0014FFA2 01F21000        	   138: 	bset	d0,(a2,d1.w)
+00:0014FFA6 4CDF0003        	   139: 	movem.l	(a7)+,d0-d1
+00:0014FFAA 4E75            	   140: 	rts
+                            	   141: 
+                            	   142: ; a0 = compressed source, a1 = destination, d0 = output byte count.
+                            	   143: ; Returns with a0 advanced to the next stream byte.
+                            	   144: lzss_decompress:
+00:0014FFAC 48E77C30        	   145: 	movem.l	d1-d5/a2-a3,-(a7)
+00:0014FFB0 2449            	   146: 	movea.l	a1,a2
+00:0014FFB2 D5C0            	   147: 	adda.l	d0,a2
+                            	   148: .block:
+00:0014FFB4 B3CA            	   149: 	cmpa.l	a2,a1
+00:0014FFB6 6450            	   150: 	bhs	.done
+00:0014FFB8 7A00            	   151: 	moveq	#0,d5
+00:0014FFBA 1A18            	   152: 	move.b	(a0)+,d5
+00:0014FFBC 7800            	   153: 	moveq	#0,d4
+                            	   154: .item:
+00:0014FFBE B3CA            	   155: 	cmpa.l	a2,a1
+00:0014FFC0 6446            	   156: 	bhs	.done
+00:0014FFC2 0905            	   157: 	btst	d4,d5
+00:0014FFC4 6704            	   158: 	beq.s	.match
+00:0014FFC6 12D8            	   159: 	move.b	(a0)+,(a1)+
+00:0014FFC8 6034            	   160: 	bra.s	.next
+                            	   161: .match:
+00:0014FFCA 7200            	   162: 	moveq	#0,d1
+00:0014FFCC 1218            	   163: 	move.b	(a0)+,d1
+00:0014FFCE E949            	   164: 	lsl.w	#4,d1
+00:0014FFD0 7400            	   165: 	moveq	#0,d2
+00:0014FFD2 1418            	   166: 	move.b	(a0)+,d2
+00:0014FFD4 3602            	   167: 	move.w	d2,d3
+00:0014FFD6 E84A            	   168: 	lsr.w	#4,d2
+00:0014FFD8 8242            	   169: 	or.w	d2,d1
+00:0014FFDA 5241            	   170: 	addq.w	#1,d1
+00:0014FFDC 0243000F        	   171: 	andi.w	#$000F,d3
+00:0014FFE0 0C43000F        	   172: 	cmpi.w	#15,d3
+00:0014FFE4 660A            	   173: 	bne.s	.short
+00:0014FFE6 7600            	   174: 	moveq	#0,d3
+00:0014FFE8 1618            	   175: 	move.b	(a0)+,d3
+00:0014FFEA 06430012        	   176: 	addi.w	#18,d3
+00:0014FFEE 6002            	   177: 	bra.s	.gotlen
+                            	   178: .short:
+00:0014FFF0 5643            	   179: 	addq.w	#3,d3
+                            	   180: .gotlen:
+00:0014FFF2 2649            	   181: 	movea.l	a1,a3
+00:0014FFF4 96C1            	   182: 	suba.w	d1,a3
+00:0014FFF6 5343            	   183: 	subq.w	#1,d3
+                            	   184: .copy:
+00:0014FFF8 12DB            	   185: 	move.b	(a3)+,(a1)+
+00:0014FFFA 51CBFFFC        	   186: 	dbra	d3,.copy
+                            	   187: .next:
+00:0014FFFE 5244            	   188: 	addq.w	#1,d4
+00:00150000 0C440008        	   189: 	cmpi.w	#8,d4
+00:00150004 66B8            	   190: 	bne.s	.item
+00:00150006 60AC            	   191: 	bra.s	.block
+                            	   192: .done:
+00:00150008 4CDF0C3E        	   193: 	movem.l	(a7)+,d1-d5/a2-a3
+00:0015000C 4E75            	   194: 	rts
+                            	   195: 
+                            	   196: asset_lz_end:
+                            	   197: 
+
+
+Symbols by name:
+ASSET_BASE                       E:0014FEA2
+asset_lz_end                     A:0015000E
+bit_set                          A:0014FF96
+bit_test                         A:0014FF86
+c02a_dispatch                    A:0014FEA2
+c3f4_dispatch                    A:0014FEC8
+interleave_planes                A:0014FF1C
+lzss_decompress                  A:0014FFAC
+
+Symbols by value:
+0014FEA2 c02a_dispatch
+0014FEA2 ASSET_BASE
+0014FEC8 c3f4_dispatch
+0014FF1C interleave_planes
+0014FF86 bit_test
+0014FF96 bit_set
+0014FFAC lzss_decompress
+0015000E asset_lz_end

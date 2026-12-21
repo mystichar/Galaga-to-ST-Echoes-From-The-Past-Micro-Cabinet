@@ -1,0 +1,708 @@
+Sections:
+00: "org0001:15000e" (15000E-150644)
+
+
+Source: "C:\Users\harpe\Documents\GitHub\Galaga-to-ST-Echoes-From-The-Past-Micro-Cabinet\port\flash_save_built.s"
+                            	     1: FLASH_BASE	equ	$15000E
+                            	     2: ; Mission Log flash journal for the S29AL016.
+                            	     3: ; ROM entries copy the driver to RAM, then run it there. Flash command cycles
+                            	     4: ; never execute from the array. Address zero is never used.
+                            	     5: 
+                            	     6: 	org	FLASH_BASE
+                            	     7: 
+                            	     8: SAVE_BUF	equ	$00FF9C40
+                            	     9: SAVE_LEN	equ	2901
+                            	    10: ; High-water playthrough left $FFF400 and $FFF600-$FFFDFF untouched.
+                            	    11: HDR		equ	$00FFF400
+                            	    12: CTX		equ	$00FFF600
+                            	    13: DRIVER_RAM	equ	$00FFF640
+                            	    14: BANK_A		equ	$00004000
+                            	    15: BANK_B		equ	$00006000
+                            	    16: U1		equ	$00000AAA
+                            	    17: U2		equ	$00000554
+                            	    18: RESET_CMD	equ	$000000AA
+                            	    19: 
+                            	    20: ; Context layout at CTX:
+                            	    21: ; +0  qualified byte
+                            	    22: ; +1  active bank, $FF if none
+                            	    23: ; +2  generation long
+                            	    24: ; +6  last result word
+                            	    25: ; +8  dirty byte
+                            	    26: ; +10 probe QRY words, 8 bytes
+                            	    27: ; +18 maker, device, protA, protB
+                            	    28: 
+                            	    29: flash_boot:
+00:0015000E 6146            	    30: 	bsr	copy_driver
+00:00150010 660A            	    31: 	bne.s	.skip
+00:00150012 4EB900FFF640    	    32: 	jsr	DRIVER_RAM+ram_probe-ram_base
+00:00150018 61000556        	    33: 	bsr	flash_diag
+                            	    34: .skip:
+00:0015001C 4EF900002B66    	    35: 	jmp	$00002B66.l
+                            	    36: 
+                            	    37: flash_load:
+00:00150022 4EB900010966    	    38: 	jsr	$00010966.l
+00:00150028 48E7FFFE        	    39: 	movem.l	d0-d7/a0-a6,-(a7)
+00:0015002C 6128            	    40: 	bsr	copy_driver
+00:0015002E 6606            	    41: 	bne.s	.out
+00:00150030 4EB900FFF79A    	    42: 	jsr	DRIVER_RAM+ram_load-ram_base
+                            	    43: .out:
+00:00150036 4CDF7FFF        	    44: 	movem.l	(a7)+,d0-d7/a0-a6
+00:0015003A 4E75            	    45: 	rts
+                            	    46: 
+                            	    47: flash_store:
+00:0015003C 4EB900010960    	    48: 	jsr	$00010960.l
+00:00150042 48E7FFFE        	    49: 	movem.l	d0-d7/a0-a6,-(a7)
+00:00150046 610E            	    50: 	bsr	copy_driver
+00:00150048 6606            	    51: 	bne.s	.out
+00:0015004A 4EB900FFF7D6    	    52: 	jsr	DRIVER_RAM+ram_store-ram_base
+                            	    53: .out:
+00:00150050 4CDF7FFF        	    54: 	movem.l	(a7)+,d0-d7/a0-a6
+00:00150054 4E75            	    55: 	rts
+                            	    56: 
+                            	    57: ; Returns Z if the RAM copy matches the ROM driver.
+                            	    58: copy_driver:
+00:00150056 41FA0038        	    59: 	lea	ram_base,a0
+00:0015005A 43F900FFF640    	    60: 	lea	DRIVER_RAM.l,a1
+00:00150060 303C04DF        	    61: 	move.w	#(ram_end-ram_base)-1,d0
+00:00150064 6B1C            	    62: 	bmi.s	.done
+                            	    63: .copy:
+00:00150066 12D8            	    64: 	move.b	(a0)+,(a1)+
+00:00150068 51C8FFFC        	    65: 	dbra	d0,.copy
+00:0015006C 41FA0022        	    66: 	lea	ram_base,a0
+00:00150070 43F900FFF640    	    67: 	lea	DRIVER_RAM.l,a1
+00:00150076 303C04DF        	    68: 	move.w	#(ram_end-ram_base)-1,d0
+                            	    69: .check:
+00:0015007A B308            	    70: 	cmpm.b	(a0)+,(a1)+
+00:0015007C 6608            	    71: 	bne.s	.bad
+00:0015007E 51C8FFFA        	    72: 	dbra	d0,.check
+                            	    73: .done:
+00:00150082 7000            	    74: 	moveq	#0,d0
+00:00150084 4E75            	    75: 	rts
+                            	    76: .bad:
+00:00150086 423900FFF600    	    77: 	clr.b	CTX.l
+00:0015008C 7001            	    78: 	moveq	#1,d0
+00:0015008E 4E75            	    79: 	rts
+                            	    80: 
+                            	    81: ; ---------------------------------------------------------------------------
+                            	    82: ; RAM driver. Copied before use. Internal calls use bsr so the copy can run
+                            	    83: ; at DRIVER_RAM.
+                            	    84: ; ---------------------------------------------------------------------------
+                            	    85: 	even
+                            	    86: ram_base:
+                            	    87: 
+                            	    88: ram_probe:
+00:00150090 48E7FFE0        	    89: 	movem.l	d0-d7/a0-a2,-(a7)
+00:00150094 40E7            	    90: 	move.w	sr,-(a7)
+00:00150096 007C0700        	    91: 	ori.w	#$0700,sr
+00:0015009A 423900FFF600    	    92: 	clr.b	CTX.l
+00:001500A0 33FC000400FFF606	    93: 	move.w	#$0004,CTX+6.l
+                            	    94: 	; Sentinels: reset vector word and a word in SA3.
+00:001500A8 3C3900000004    	    95: 	move.w	$00000004.l,d6
+00:001500AE 3E3900008000    	    96: 	move.w	$00008000.l,d7
+00:001500B4 33F90000002000FF	    97: 	move.w	$00000020.l,CTX+10.l
+00:001500BC F60A
+00:001500BE 33F90000002200FF	    98: 	move.w	$00000022.l,CTX+12.l
+00:001500C6 F60C
+00:001500C8 33F90000002400FF	    99: 	move.w	$00000024.l,CTX+14.l
+00:001500D0 F60E
+00:001500D2 33F90000004E00FF	   100: 	move.w	$0000004E.l,CTX+16.l
+00:001500DA F610
+00:001500DC 33FC0098000000AA	   101: 	move.w	#$0098,RESET_CMD.l
+00:001500E4 303900000020    	   102: 	move.w	$00000020.l,d0
+00:001500EA 323900000022    	   103: 	move.w	$00000022.l,d1
+00:001500F0 343900000024    	   104: 	move.w	$00000024.l,d2
+00:001500F6 36390000004E    	   105: 	move.w	$0000004E.l,d3
+00:001500FC 33FC00F0000000AA	   106: 	move.w	#$00F0,RESET_CMD.l
+00:00150104 BC7900000004    	   107: 	cmp.w	$00000004.l,d6
+00:0015010A 660000C8        	   108: 	bne	.fail
+00:0015010E BE7900008000    	   109: 	cmp.w	$00008000.l,d7
+00:00150114 660000BE        	   110: 	bne	.fail
+00:00150118 B07900FFF60A    	   111: 	cmp.w	CTX+10.l,d0
+00:0015011E 670000B4        	   112: 	beq	.fail
+00:00150122 0C400051        	   113: 	cmpi.w	#$0051,d0
+00:00150126 660000AC        	   114: 	bne	.fail
+00:0015012A 0C410052        	   115: 	cmpi.w	#$0052,d1
+00:0015012E 660000A4        	   116: 	bne	.fail
+00:00150132 0C420059        	   117: 	cmpi.w	#$0059,d2
+00:00150136 6600009C        	   118: 	bne	.fail
+00:0015013A 0C430015        	   119: 	cmpi.w	#$0015,d3
+00:0015013E 66000094        	   120: 	bne	.fail
+00:00150142 33C000FFF60A    	   121: 	move.w	d0,CTX+10.l
+00:00150148 33C100FFF60C    	   122: 	move.w	d1,CTX+12.l
+00:0015014E 33C200FFF60E    	   123: 	move.w	d2,CTX+14.l
+00:00150154 33C300FFF610    	   124: 	move.w	d3,CTX+16.l
+00:0015015A 61000380        	   125: 	bsr	unlock
+00:0015015E 33FC009000000AAA	   126: 	move.w	#$0090,U1.l
+00:00150166 303900000000    	   127: 	move.w	$00000000.l,d0
+00:0015016C 024000FF        	   128: 	andi.w	#$00FF,d0
+00:00150170 323900000002    	   129: 	move.w	$00000002.l,d1
+00:00150176 343900004004    	   130: 	move.w	BANK_A+4.l,d2
+00:0015017C 024200FF        	   131: 	andi.w	#$00FF,d2
+00:00150180 363900006004    	   132: 	move.w	BANK_B+4.l,d3
+00:00150186 024300FF        	   133: 	andi.w	#$00FF,d3
+00:0015018A 33FC00F0000000AA	   134: 	move.w	#$00F0,RESET_CMD.l
+00:00150192 13C000FFF612    	   135: 	move.b	d0,CTX+18.l
+00:00150198 33C100FFF614    	   136: 	move.w	d1,CTX+20.l
+00:0015019E 13C200FFF616    	   137: 	move.b	d2,CTX+22.l
+00:001501A4 13C300FFF617    	   138: 	move.b	d3,CTX+23.l
+00:001501AA BC7900000004    	   139: 	cmp.w	$00000004.l,d6
+00:001501B0 6622            	   140: 	bne	.fail
+00:001501B2 0C400001        	   141: 	cmpi.w	#$0001,d0
+00:001501B6 661C            	   142: 	bne	.fail
+00:001501B8 0C412249        	   143: 	cmpi.w	#$2249,d1
+00:001501BC 6616            	   144: 	bne	.fail
+00:001501BE 4A42            	   145: 	tst.w	d2
+00:001501C0 6612            	   146: 	bne	.fail
+00:001501C2 4A43            	   147: 	tst.w	d3
+00:001501C4 660E            	   148: 	bne	.fail
+00:001501C6 50F900FFF600    	   149: 	st	CTX.l
+00:001501CC 427900FFF606    	   150: 	clr.w	CTX+6.l
+00:001501D2 600E            	   151: 	bra.s	.out
+                            	   152: .fail:
+00:001501D4 33FC00F0000000AA	   153: 	move.w	#$00F0,RESET_CMD.l
+00:001501DC 423900FFF600    	   154: 	clr.b	CTX.l
+                            	   155: .out:
+00:001501E2 46DF            	   156: 	move.w	(a7)+,sr
+00:001501E4 4CDF07FF        	   157: 	movem.l	(a7)+,d0-d7/a0-a2
+00:001501E8 4E75            	   158: 	rts
+                            	   159: 
+                            	   160: ram_load:
+00:001501EA 48E7FFFE        	   161: 	movem.l	d0-d7/a0-a6,-(a7)
+00:001501EE 4A3900FFF600    	   162: 	tst.b	CTX.l
+00:001501F4 660C            	   163: 	bne.s	.scan
+00:001501F6 6100FE98        	   164: 	bsr	ram_probe
+00:001501FA 4A3900FFF600    	   165: 	tst.b	CTX.l
+00:00150200 671E            	   166: 	beq.s	.out
+                            	   167: .scan:
+00:00150202 610000D6        	   168: 	bsr	pick_latest
+00:00150206 4A80            	   169: 	tst.l	d0
+00:00150208 6716            	   170: 	beq.s	.out
+                            	   171: 	; d0 generation, a0 payload
+00:0015020A 23C000FFF602    	   172: 	move.l	d0,CTX+2.l
+00:00150210 43F900FF9C40    	   173: 	lea	SAVE_BUF.l,a1
+00:00150216 323C0B54        	   174: 	move.w	#SAVE_LEN-1,d1
+                            	   175: .copy:
+00:0015021A 12D8            	   176: 	move.b	(a0)+,(a1)+
+00:0015021C 51C9FFFC        	   177: 	dbra	d1,.copy
+                            	   178: .out:
+00:00150220 4CDF7FFF        	   179: 	movem.l	(a7)+,d0-d7/a0-a6
+00:00150224 4E75            	   180: 	rts
+                            	   181: 
+                            	   182: ram_store:
+00:00150226 48E7FFF0        	   183: 	movem.l	d0-d7/a0-a3,-(a7)
+00:0015022A 40E7            	   184: 	move.w	sr,-(a7)
+00:0015022C 007C0700        	   185: 	ori.w	#$0700,sr
+00:00150230 61000312        	   186: 	bsr	quiesce
+00:00150234 4A3900FFF600    	   187: 	tst.b	CTX.l
+00:0015023A 660E            	   188: 	bne.s	.scan
+00:0015023C 6100FE52        	   189: 	bsr	ram_probe
+00:00150240 4A3900FFF600    	   190: 	tst.b	CTX.l
+00:00150246 67000086        	   191: 	beq	.restore
+                            	   192: .scan:
+00:0015024A 6100008E        	   193: 	bsr	pick_latest
+                            	   194: 	; Compare against the newest payload when one exists.
+00:0015024E 4A80            	   195: 	tst.l	d0
+00:00150250 671C            	   196: 	beq.s	.fresh
+00:00150252 43F900FF9C40    	   197: 	lea	SAVE_BUF.l,a1
+00:00150258 343C0B54        	   198: 	move.w	#SAVE_LEN-1,d2
+                            	   199: .cmp:
+00:0015025C B308            	   200: 	cmpm.b	(a0)+,(a1)+
+00:0015025E 660E            	   201: 	bne.s	.fresh
+00:00150260 51CAFFFA        	   202: 	dbra	d2,.cmp
+00:00150264 33FC000100FFF606	   203: 	move.w	#$0001,CTX+6.l		; identical, skipped
+00:0015026C 6060            	   204: 	bra	.restore
+                            	   205: .fresh:
+00:0015026E 0C80FFFFFFFF    	   206: 	cmpi.l	#$FFFFFFFF,d0
+00:00150274 674A            	   207: 	beq	.fail
+00:00150276 2A00            	   208: 	move.l	d0,d5
+00:00150278 5285            	   209: 	addq.l	#1,d5			; new generation
+                            	   210: 	; First save goes to A. Later saves use the opposite bank.
+00:0015027A 7800            	   211: 	moveq	#0,d4
+00:0015027C 4A80            	   212: 	tst.l	d0
+00:0015027E 670C            	   213: 	beq.s	.build
+00:00150280 7801            	   214: 	moveq	#1,d4
+00:00150282 4A3900FFF601    	   215: 	tst.b	CTX+1.l
+00:00150288 6702            	   216: 	beq.s	.build
+00:0015028A 7800            	   217: 	moveq	#0,d4
+                            	   218: .build:
+00:0015028C 6100011C        	   219: 	bsr	build_record
+00:00150290 347C4000        	   220: 	movea.l	#BANK_A,a2
+00:00150294 4A44            	   221: 	tst.w	d4
+00:00150296 6704            	   222: 	beq.s	.erase
+00:00150298 347C6000        	   223: 	movea.l	#BANK_B,a2
+                            	   224: .erase:
+00:0015029C 6100020E        	   225: 	bsr	erase_bank
+00:001502A0 4A40            	   226: 	tst.w	d0
+00:001502A2 661C            	   227: 	bne	.fail
+00:001502A4 61000146        	   228: 	bsr	program_record
+00:001502A8 4A40            	   229: 	tst.w	d0
+00:001502AA 6614            	   230: 	bne	.fail
+00:001502AC 13C400FFF601    	   231: 	move.b	d4,CTX+1.l
+00:001502B2 23C500FFF602    	   232: 	move.l	d5,CTX+2.l
+00:001502B8 427900FFF606    	   233: 	clr.w	CTX+6.l
+00:001502BE 600E            	   234: 	bra.s	.restore
+                            	   235: .fail:
+00:001502C0 33FC000200FFF606	   236: 	move.w	#$0002,CTX+6.l
+00:001502C8 423900FFF600    	   237: 	clr.b	CTX.l
+                            	   238: .restore:
+00:001502CE 61000296        	   239: 	bsr	resume
+00:001502D2 46DF            	   240: 	move.w	(a7)+,sr
+00:001502D4 4CDF0FFF        	   241: 	movem.l	(a7)+,d0-d7/a0-a3
+00:001502D8 4E75            	   242: 	rts
+                            	   243: 
+                            	   244: ; Returns generation in d0 and payload pointer in a0. d0=0 if none.
+                            	   245: pick_latest:
+00:001502DA 7000            	   246: 	moveq	#0,d0
+00:001502DC 91C8            	   247: 	suba.l	a0,a0
+00:001502DE 13FC00FF00FFF601	   248: 	move.b	#$FF,CTX+1.l
+00:001502E6 43F900004000    	   249: 	lea	BANK_A.l,a1
+00:001502EC 6142            	   250: 	bsr	parse_bank
+00:001502EE 2401            	   251: 	move.l	d1,d2
+00:001502F0 264A            	   252: 	movea.l	a2,a3
+00:001502F2 43F900006000    	   253: 	lea	BANK_B.l,a1
+00:001502F8 6136            	   254: 	bsr	parse_bank
+00:001502FA B282            	   255: 	cmp.l	d2,d1
+00:001502FC 671C            	   256: 	beq.s	.tie
+00:001502FE 620C            	   257: 	bhi.s	.bwin
+00:00150300 2002            	   258: 	move.l	d2,d0
+00:00150302 204B            	   259: 	movea.l	a3,a0
+00:00150304 423900FFF601    	   260: 	clr.b	CTX+1.l
+00:0015030A 4E75            	   261: 	rts
+                            	   262: .bwin:
+00:0015030C 2001            	   263: 	move.l	d1,d0
+00:0015030E 204A            	   264: 	movea.l	a2,a0
+00:00150310 13FC000100FFF601	   265: 	move.b	#1,CTX+1.l
+00:00150318 4E75            	   266: 	rts
+                            	   267: .tie:
+00:0015031A 4A81            	   268: 	tst.l	d1
+00:0015031C 670E            	   269: 	beq.s	.none
+                            	   270: 	; Equal generations are ambiguous. Keep the RAM save and inhibit writes.
+00:0015031E 423900FFF600    	   271: 	clr.b	CTX.l
+00:00150324 33FC000300FFF606	   272: 	move.w	#$0003,CTX+6.l
+                            	   273: .none:
+00:0015032C 7000            	   274: 	moveq	#0,d0
+00:0015032E 4E75            	   275: 	rts
+                            	   276: 
+                            	   277: ; a1 = bank. Returns generation in d1 and payload in a2. d1=0 if invalid.
+                            	   278: parse_bank:
+00:00150330 7200            	   279: 	moveq	#0,d1
+00:00150332 4A690B66        	   280: 	cmpi.w	#$0000,$B66(a1)
+00:00150336 6636            	   281: 	bne.s	.bad
+00:00150338 0C9145544E47    	   282: 	cmpi.l	#$45544E47,(a1)
+00:0015033E 662E            	   283: 	bne.s	.bad
+00:00150340 0C6900010004    	   284: 	cmpi.w	#1,4(a1)
+00:00150346 6626            	   285: 	bne.s	.bad
+00:00150348 0C690B550006    	   286: 	cmpi.w	#SAVE_LEN,6(a1)
+00:0015034E 661E            	   287: 	bne.s	.bad
+00:00150350 22290008        	   288: 	move.l	8(a1),d1
+00:00150354 6718            	   289: 	beq.s	.bad
+00:00150356 0C2900FF0B65    	   290: 	cmpi.b	#$FF,$B65(a1)
+00:0015035C 660E            	   291: 	bne.s	.bad0
+00:0015035E 45E90010        	   292: 	lea	16(a1),a2
+00:00150362 610C            	   293: 	bsr	crc_record
+00:00150364 B6A9000C        	   294: 	cmp.l	12(a1),d3
+00:00150368 6602            	   295: 	bne.s	.bad0
+00:0015036A 4E75            	   296: 	rts
+                            	   297: .bad0:
+00:0015036C 7200            	   298: 	moveq	#0,d1
+                            	   299: .bad:
+00:0015036E 4E75            	   300: 	rts
+                            	   301: 
+                            	   302: ; CRC-32/ISO-HDLC of header bytes 0..11 followed by the payload. Result in d3.
+                            	   303: crc_record:
+00:00150370 48E7E080        	   304: 	movem.l	d0-d2/a0,-(a7)
+00:00150374 76FF            	   305: 	moveq	#-1,d3
+00:00150376 2049            	   306: 	movea.l	a1,a0
+00:00150378 343C000B        	   307: 	move.w	#11,d2
+00:0015037C 6110            	   308: 	bsr	crc_bytes
+00:0015037E 204A            	   309: 	movea.l	a2,a0
+00:00150380 343C0B54        	   310: 	move.w	#SAVE_LEN-1,d2
+00:00150384 6108            	   311: 	bsr	crc_bytes
+00:00150386 4683            	   312: 	not.l	d3
+00:00150388 4CDF0107        	   313: 	movem.l	(a7)+,d0-d2/a0
+00:0015038C 4E75            	   314: 	rts
+                            	   315: 
+                            	   316: crc_bytes:
+00:0015038E 7000            	   317: 	moveq	#0,d0
+00:00150390 1018            	   318: 	move.b	(a0)+,d0
+00:00150392 B103            	   319: 	eor.b	d0,d3
+00:00150394 7207            	   320: 	moveq	#7,d1
+                            	   321: .bit:
+00:00150396 E28B            	   322: 	lsr.l	#1,d3
+00:00150398 6406            	   323: 	bcc.s	.nox
+00:0015039A 0A83EDB88320    	   324: 	eori.l	#$EDB88320,d3
+                            	   325: .nox:
+00:001503A0 51C9FFF4        	   326: 	dbra	d1,.bit
+00:001503A4 51CAFFE8        	   327: 	dbra	d2,crc_bytes
+00:001503A8 4E75            	   328: 	rts
+                            	   329: 
+                            	   330: build_record:
+00:001503AA 41F900FFF400    	   331: 	lea	HDR.l,a0
+00:001503B0 20FC45544E47    	   332: 	move.l	#$45544E47,(a0)+
+00:001503B6 30FC0001        	   333: 	move.w	#1,(a0)+
+00:001503BA 30FC0B55        	   334: 	move.w	#SAVE_LEN,(a0)+
+00:001503BE 20C5            	   335: 	move.l	d5,(a0)+
+00:001503C0 4298            	   336: 	clr.l	(a0)+
+00:001503C2 43F900FFF400    	   337: 	lea	HDR.l,a1
+00:001503C8 45F900FF9C40    	   338: 	lea	SAVE_BUF.l,a2
+00:001503CE 61A0            	   339: 	bsr	crc_record
+00:001503D0 23C300FFF40C    	   340: 	move.l	d3,HDR+12.l
+00:001503D6 4E75            	   341: 	rts
+                            	   342: 
+                            	   343: ; Program one word from d1 to (a1), then advance a1.
+                            	   344: ; Returns d0=0 on success.
+                            	   345: program_next:
+00:001503D8 0C41FFFF        	   346: 	cmpi.w	#$FFFF,d1
+00:001503DC 6708            	   347: 	beq.s	.skip
+00:001503DE 610000A8        	   348: 	bsr	program_word
+00:001503E2 4A40            	   349: 	tst.w	d0
+00:001503E4 6604            	   350: 	bne.s	.out
+                            	   351: .skip:
+00:001503E6 5449            	   352: 	addq.w	#2,a1
+00:001503E8 7000            	   353: 	moveq	#0,d0
+                            	   354: .out:
+00:001503EA 4E75            	   355: 	rts
+                            	   356: 
+                            	   357: program_record:
+00:001503EC 41F900FFF400    	   358: 	lea	HDR.l,a0
+00:001503F2 224A            	   359: 	movea.l	a2,a1
+00:001503F4 7E07            	   360: 	moveq	#7,d7
+                            	   361: .hdr:
+00:001503F6 3218            	   362: 	move.w	(a0)+,d1
+00:001503F8 61DE            	   363: 	bsr	program_next
+00:001503FA 4A40            	   364: 	tst.w	d0
+00:001503FC 66000086        	   365: 	bne	.bad
+00:00150400 51CFFFF4        	   366: 	dbra	d7,.hdr
+00:00150404 41F900FF9C40    	   367: 	lea	SAVE_BUF.l,a0
+00:0015040A 3E3C05A9        	   368: 	move.w	#(SAVE_LEN/2)-1,d7
+                            	   369: .pay:
+00:0015040E 3218            	   370: 	move.w	(a0)+,d1
+00:00150410 61C6            	   371: 	bsr	program_next
+00:00150412 4A40            	   372: 	tst.w	d0
+00:00150414 666E            	   373: 	bne	.bad
+00:00150416 51CFFFF6        	   374: 	dbra	d7,.pay
+                            	   375: 	; Odd payload tail shares a word with the erased pad byte.
+00:0015041A 7200            	   376: 	moveq	#0,d1
+00:0015041C 1210            	   377: 	move.b	(a0),d1
+00:0015041E E149            	   378: 	lsl.w	#8,d1
+00:00150420 004100FF        	   379: 	ori.w	#$00FF,d1
+00:00150424 61B2            	   380: 	bsr	program_next
+00:00150426 4A40            	   381: 	tst.w	d0
+00:00150428 665A            	   382: 	bne	.bad
+                            	   383: 	; Verify prefix and erased commit word.
+00:0015042A 41F900FFF400    	   384: 	lea	HDR.l,a0
+00:00150430 224A            	   385: 	movea.l	a2,a1
+00:00150432 7E07            	   386: 	moveq	#7,d7
+                            	   387: .vhdr:
+00:00150434 B348            	   388: 	cmpm.w	(a0)+,(a1)+
+00:00150436 664C            	   389: 	bne	.bad
+00:00150438 51CFFFFA        	   390: 	dbra	d7,.vhdr
+00:0015043C 41F900FF9C40    	   391: 	lea	SAVE_BUF.l,a0
+00:00150442 3E3C05A9        	   392: 	move.w	#(SAVE_LEN/2)-1,d7
+                            	   393: .vpay:
+00:00150446 B348            	   394: 	cmpm.w	(a0)+,(a1)+
+00:00150448 663A            	   395: 	bne	.bad
+00:0015044A 51CFFFFA        	   396: 	dbra	d7,.vpay
+00:0015044E 7200            	   397: 	moveq	#0,d1
+00:00150450 1210            	   398: 	move.b	(a0),d1
+00:00150452 E149            	   399: 	lsl.w	#8,d1
+00:00150454 004100FF        	   400: 	ori.w	#$00FF,d1
+00:00150458 B251            	   401: 	cmp.w	(a1),d1
+00:0015045A 6628            	   402: 	bne	.bad
+00:0015045C 0C6AFFFF0B66    	   403: 	cmpi.w	#$FFFF,$B66(a2)
+00:00150462 6620            	   404: 	bne	.bad
+00:00150464 323C0000        	   405: 	move.w	#$0000,d1
+00:00150468 43EA0B66        	   406: 	lea	$B66(a2),a1
+00:0015046C 611A            	   407: 	bsr	program_word
+00:0015046E 4A40            	   408: 	tst.w	d0
+00:00150470 6612            	   409: 	bne.s	.bad
+00:00150472 224A            	   410: 	movea.l	a2,a1
+00:00150474 6100FEBA        	   411: 	bsr	parse_bank
+00:00150478 4A81            	   412: 	tst.l	d1
+00:0015047A 6708            	   413: 	beq.s	.bad
+00:0015047C B285            	   414: 	cmp.l	d5,d1
+00:0015047E 6604            	   415: 	bne.s	.bad
+00:00150480 7000            	   416: 	moveq	#0,d0
+00:00150482 4E75            	   417: 	rts
+                            	   418: .bad:
+00:00150484 7001            	   419: 	moveq	#1,d0
+00:00150486 4E75            	   420: 	rts
+                            	   421: 
+                            	   422: ; a1 = destination, d1 = word. Returns d0=0 on success.
+                            	   423: program_word:
+00:00150488 0C51FFFF        	   424: 	cmpi.w	#$FFFF,(a1)
+00:0015048C 661A            	   425: 	bne.s	.bad
+00:0015048E 614C            	   426: 	bsr	unlock
+00:00150490 33FC00A000000AAA	   427: 	move.w	#$00A0,U1.l
+00:00150498 3281            	   428: 	move.w	d1,(a1)
+00:0015049A 6152            	   429: 	bsr	wait_ready
+00:0015049C 4A40            	   430: 	tst.w	d0
+00:0015049E 6608            	   431: 	bne.s	.bad
+00:001504A0 B251            	   432: 	cmp.w	(a1),d1
+00:001504A2 6604            	   433: 	bne.s	.bad
+00:001504A4 7000            	   434: 	moveq	#0,d0
+00:001504A6 4E75            	   435: 	rts
+                            	   436: .bad:
+00:001504A8 7001            	   437: 	moveq	#1,d0
+00:001504AA 4E75            	   438: 	rts
+                            	   439: 
+                            	   440: erase_bank:
+00:001504AC 612E            	   441: 	bsr	unlock
+00:001504AE 33FC008000000AAA	   442: 	move.w	#$0080,U1.l
+00:001504B6 6124            	   443: 	bsr	unlock
+00:001504B8 34BC0030        	   444: 	move.w	#$0030,(a2)
+00:001504BC 224A            	   445: 	movea.l	a2,a1
+00:001504BE 612E            	   446: 	bsr	wait_ready
+00:001504C0 4A40            	   447: 	tst.w	d0
+00:001504C2 6614            	   448: 	bne.s	.bad
+00:001504C4 224A            	   449: 	movea.l	a2,a1
+00:001504C6 323C0FFF        	   450: 	move.w	#($2000/2)-1,d1
+                            	   451: .blank:
+00:001504CA 0C59FFFF        	   452: 	cmpi.w	#$FFFF,(a1)+
+00:001504CE 6608            	   453: 	bne.s	.bad
+00:001504D0 51C9FFF8        	   454: 	dbra	d1,.blank
+00:001504D4 7000            	   455: 	moveq	#0,d0
+00:001504D6 4E75            	   456: 	rts
+                            	   457: .bad:
+00:001504D8 7001            	   458: 	moveq	#1,d0
+00:001504DA 4E75            	   459: 	rts
+                            	   460: 
+                            	   461: unlock:
+00:001504DC 33FC00AA00000AAA	   462: 	move.w	#$00AA,U1.l
+00:001504E4 33FC005500000554	   463: 	move.w	#$0055,U2.l
+00:001504EC 4E75            	   464: 	rts
+                            	   465: 
+                            	   466: ; a1 = status address. DQ6 toggle, DQ5 fail. Bounded loop.
+                            	   467: ; A timeout keeps polling from RAM with writes inhibited until DQ6 stops
+                            	   468: ; or DQ5 confirms failure. The caller still sees a failed transaction.
+                            	   469: wait_ready:
+00:001504EE 48E70C00        	   470: 	movem.l	d4-d5,-(a7)
+00:001504F2 7C204846        	   471: 	move.l	#$00200000,d6
+00:001504F6 7A00            	   472: 	moveq	#0,d5
+                            	   473: .loop:
+00:001504F8 3411            	   474: 	move.w	(a1),d2
+00:001504FA 3611            	   475: 	move.w	(a1),d3
+00:001504FC 3802            	   476: 	move.w	d2,d4
+00:001504FE B744            	   477: 	eor.w	d3,d4
+00:00150500 02440040        	   478: 	andi.w	#$0040,d4
+00:00150504 672A            	   479: 	beq.s	.done
+00:00150506 08030005        	   480: 	btst	#5,d3
+00:0015050A 6718            	   481: 	beq.s	.more
+00:0015050C 3411            	   482: 	move.w	(a1),d2
+00:0015050E 3611            	   483: 	move.w	(a1),d3
+00:00150510 3802            	   484: 	move.w	d2,d4
+00:00150512 B744            	   485: 	eor.w	d3,d4
+00:00150514 02440040        	   486: 	andi.w	#$0040,d4
+00:00150518 6716            	   487: 	beq.s	.done
+00:0015051A 33FC00F0000000AA	   488: 	move.w	#$00F0,RESET_CMD.l
+00:00150522 6018            	   489: 	bra.s	.bad
+                            	   490: .more:
+00:00150524 4A45            	   491: 	tst.w	d5
+00:00150526 66D0            	   492: 	bne.s	.loop
+00:00150528 5386            	   493: 	subq.l	#1,d6
+00:0015052A 66CC            	   494: 	bne.s	.loop
+00:0015052C 7A01            	   495: 	moveq	#1,d5
+00:0015052E 60C8            	   496: 	bra.s	.loop
+                            	   497: .done:
+00:00150530 4A45            	   498: 	tst.w	d5
+00:00150532 6608            	   499: 	bne.s	.bad
+00:00150534 4CDF0030        	   500: 	movem.l	(a7)+,d4-d5
+00:00150538 7000            	   501: 	moveq	#0,d0
+00:0015053A 4E75            	   502: 	rts
+                            	   503: .bad:
+00:0015053C 4CDF0030        	   504: 	movem.l	(a7)+,d4-d5
+00:00150540 7001            	   505: 	moveq	#1,d0
+00:00150542 4E75            	   506: 	rts
+                            	   507: 
+                            	   508: quiesce:
+00:00150544 33FC010000A11100	   509: 	move.w	#$0100,$A11100.l
+                            	   510: .z80:
+00:0015054C 0839000000A11100	   511: 	btst	#0,$A11100.l
+00:00150554 66F6            	   512: 	bne.s	.z80
+00:00150556 41F900C00004    	   513: 	lea	$C00004.l,a0
+                            	   514: .dma:
+00:0015055C 3010            	   515: 	move.w	(a0),d0
+00:0015055E 08000001        	   516: 	btst	#1,d0
+00:00150562 66F8            	   517: 	bne.s	.dma
+00:00150564 4E75            	   518: 	rts
+                            	   519: 
+                            	   520: resume:
+00:00150566 33FC000000A11100	   521: 	move.w	#0,$A11100.l
+00:0015056E 4E75            	   522: 	rts
+                            	   523: 
+                            	   524: ram_end:
+                            	   525: 
+                            	   526: ; Hold Fire + 1 Player + 2 Players to keep this screen up.
+                            	   527: ; Raw ports are active low: Fire is TH=1 bit 4, 1P/2P are TH=0 bits 5 and 4.
+                            	   528: flash_diag:
+00:00150570 6154            	   529: 	bsr	read_combo
+00:00150572 6450            	   530: 	bcc.s	.out
+00:00150574 323900FFF60A    	   531: 	move.w	CTX+10.l,d1
+00:0015057A 7002            	   532: 	moveq	#2,d0
+00:0015057C 617A            	   533: 	bsr	draw_word
+00:0015057E 323900FFF614    	   534: 	move.w	CTX+20.l,d1
+00:00150584 7008            	   535: 	moveq	#8,d0
+00:00150586 6170            	   536: 	bsr	draw_word
+00:00150588 7200            	   537: 	moveq	#0,d1
+00:0015058A 123900FFF616    	   538: 	move.b	CTX+22.l,d1
+00:00150590 700E            	   539: 	moveq	#14,d0
+00:00150592 6172            	   540: 	bsr	draw_byte
+00:00150594 7200            	   541: 	moveq	#0,d1
+00:00150596 123900FFF617    	   542: 	move.b	CTX+23.l,d1
+00:0015059C 7011            	   543: 	moveq	#17,d0
+00:0015059E 6166            	   544: 	bsr	draw_byte
+00:001505A0 7200            	   545: 	moveq	#0,d1
+00:001505A2 123900FFF601    	   546: 	move.b	CTX+1.l,d1
+00:001505A8 7014            	   547: 	moveq	#20,d0
+00:001505AA 615A            	   548: 	bsr	draw_byte
+00:001505AC 323900FFF604    	   549: 	move.w	CTX+4.l,d1
+00:001505B2 7018            	   550: 	moveq	#24,d0
+00:001505B4 6142            	   551: 	bsr	draw_word
+00:001505B6 323900FFF606    	   552: 	move.w	CTX+6.l,d1
+00:001505BC 701E            	   553: 	moveq	#30,d0
+00:001505BE 6138            	   554: 	bsr	draw_word
+                            	   555: .wait:
+00:001505C0 6104            	   556: 	bsr	read_combo
+00:001505C2 65FC            	   557: 	bcs.s	.wait
+                            	   558: .out:
+00:001505C4 4E75            	   559: 	rts
+                            	   560: 
+                            	   561: read_combo:
+00:001505C6 41F900A10003    	   562: 	lea	$A10003.l,a0
+00:001505CC 10BC0040        	   563: 	move.b	#$40,(a0)
+00:001505D0 4E71            	   564: 	nop
+00:001505D2 4E71            	   565: 	nop
+00:001505D4 1010            	   566: 	move.b	(a0),d0
+00:001505D6 08000004        	   567: 	btst	#4,d0
+00:001505DA 6616            	   568: 	bne.s	.no
+00:001505DC 10BC0000        	   569: 	move.b	#$00,(a0)
+00:001505E0 4E71            	   570: 	nop
+00:001505E2 4E71            	   571: 	nop
+00:001505E4 1010            	   572: 	move.b	(a0),d0
+00:001505E6 02000030        	   573: 	andi.b	#$30,d0
+00:001505EA 6606            	   574: 	bne.s	.no
+00:001505EC 003C0001        	   575: 	ori	#1,ccr
+00:001505F0 4E75            	   576: 	rts
+                            	   577: .no:
+00:001505F2 023C00FE        	   578: 	andi	#$FE,ccr
+00:001505F6 4E75            	   579: 	rts
+                            	   580: 
+                            	   581: ; d0 = column, d1 = word
+                            	   582: draw_word:
+00:001505F8 3F01            	   583: 	move.w	d1,-(a7)
+00:001505FA E049            	   584: 	lsr.w	#8,d1
+00:001505FC 6108            	   585: 	bsr	draw_byte
+00:001505FE 321F            	   586: 	move.w	(a7)+,d1
+00:00150600 5440            	   587: 	addq.w	#2,d0
+00:00150602 6102            	   588: 	bsr	draw_byte
+00:00150604 4E75            	   589: 	rts
+                            	   590: 
+                            	   591: draw_byte:
+00:00150606 3F01            	   592: 	move.w	d1,-(a7)
+00:00150608 E809            	   593: 	lsr.b	#4,d1
+00:0015060A 6108            	   594: 	bsr	draw_nib
+00:0015060C 321F            	   595: 	move.w	(a7)+,d1
+00:0015060E 5240            	   596: 	addq.w	#1,d0
+00:00150610 6102            	   597: 	bsr	draw_nib
+00:00150612 4E75            	   598: 	rts
+                            	   599: 
+                            	   600: draw_nib:
+00:00150614 48E7C000        	   601: 	movem.l	d0-d1,-(a7)
+00:00150618 0240003F        	   602: 	andi.w	#$3F,d0
+00:0015061C D040            	   603: 	add.w	d0,d0
+00:0015061E 06400200        	   604: 	addi.w	#2*64*4,d0		; row 4
+00:00150622 00404000        	   605: 	ori.w	#$4000,d0
+00:00150626 4840            	   606: 	swap	d0
+00:00150628 303C0003        	   607: 	move.w	#$0003,d0
+00:0015062C 23C000C00004    	   608: 	move.l	d0,$C00004.l
+00:00150632 0241000F        	   609: 	andi.w	#$000F,d1
+00:00150636 5241            	   610: 	addq.w	#1,d1
+00:00150638 33C100C00000    	   611: 	move.w	d1,$C00000.l
+00:0015063E 4CDF0003        	   612: 	movem.l	(a7)+,d0-d1
+00:00150642 4E75            	   613: 	rts
+                            	   614: 
+                            	   615: flash_end:
+                            	   616: 
+
+
+Symbols by name:
+BANK_A                           E:00004000
+BANK_B                           E:00006000
+CTX                              E:00FFF600
+DRIVER_RAM                       E:00FFF640
+FLASH_BASE                       E:0015000E
+HDR                              E:00FFF400
+RESET_CMD                        E:000000AA
+SAVE_BUF                         E:00FF9C40
+SAVE_LEN                         E:00000B55
+U1                               E:00000AAA
+U2                               E:00000554
+build_record                     A:001503AA
+copy_driver                      A:00150056
+crc_bytes                        A:0015038E
+crc_record                       A:00150370
+draw_byte                        A:00150606
+draw_nib                         A:00150614
+draw_word                        A:001505F8
+erase_bank                       A:001504AC
+flash_boot                       A:0015000E
+flash_diag                       A:00150570
+flash_end                        A:00150644
+flash_load                       A:00150022
+flash_store                      A:0015003C
+parse_bank                       A:00150330
+pick_latest                      A:001502DA
+program_next                     A:001503D8
+program_record                   A:001503EC
+program_word                     A:00150488
+quiesce                          A:00150544
+ram_base                         A:00150090
+ram_end                          A:00150570
+ram_load                         A:001501EA
+ram_probe                        A:00150090
+ram_store                        A:00150226
+read_combo                       A:001505C6
+resume                           A:00150566
+unlock                           A:001504DC
+wait_ready                       A:001504EE
+
+Symbols by value:
+000000AA RESET_CMD
+00000554 U2
+00000AAA U1
+00000B55 SAVE_LEN
+00004000 BANK_A
+00006000 BANK_B
+0015000E FLASH_BASE
+0015000E flash_boot
+00150022 flash_load
+0015003C flash_store
+00150056 copy_driver
+00150090 ram_probe
+00150090 ram_base
+001501EA ram_load
+00150226 ram_store
+001502DA pick_latest
+00150330 parse_bank
+00150370 crc_record
+0015038E crc_bytes
+001503AA build_record
+001503D8 program_next
+001503EC program_record
+00150488 program_word
+001504AC erase_bank
+001504DC unlock
+001504EE wait_ready
+00150544 quiesce
+00150566 resume
+00150570 flash_diag
+00150570 ram_end
+001505C6 read_combo
+001505F8 draw_word
+00150606 draw_byte
+00150614 draw_nib
+00150644 flash_end
+00FF9C40 SAVE_BUF
+00FFF400 HDR
+00FFF600 CTX
+00FFF640 DRIVER_RAM

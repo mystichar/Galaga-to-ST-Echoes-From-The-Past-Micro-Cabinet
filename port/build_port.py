@@ -246,6 +246,7 @@ def word_swap(data: bytes) -> bytes:
 
 
 def main() -> None:
+    flash_save = "--flash-save" in __import__("sys").argv
     if not SRC_ROM.exists():
         raise SystemExit(f"missing {SRC_ROM}")
     original = SRC_ROM.read_bytes()
@@ -292,6 +293,22 @@ def main() -> None:
 
     OUT_68K.write_bytes(rom)
     OUT_FLASH.write_bytes(word_swap(bytes(rom)))
+
+    if flash_save:
+        from flash_save_build import build_flash_image
+
+        flash_rom, info = build_flash_image(bytes(rom))
+        flash_68k = PORT / "star_trek_mpp_flashsave.68k.bin"
+        flash_bin = PORT / "star_trek_mpp_flashsave.bin"
+        flash_68k.write_bytes(flash_rom)
+        flash_bin.write_bytes(word_swap(flash_rom))
+        print(
+            "flash-save "
+            f"persistent {info['persistent']} saved {info['saved']} "
+            f"code {info['code_dest']:06X} driver {info['flash_base']:06X}"
+        )
+        print(f"68k  {flash_68k.name} sha1 {sha1(flash_rom)}")
+        print(f"flash {flash_bin.name} sha1 {sha1(flash_bin.read_bytes())}")
 
     print(f"boot hole {SHIM_BASE:06X} len {len(first)}")
     print(f"pad hole  {PAD_BASE:06X} len {len(second)} pad_read {pad_read:06X}")

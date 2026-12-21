@@ -7,14 +7,26 @@ First flashable image for the original S29AL016. The cabinet still needs a hardw
 | File | Role | SHA-1 |
 |---|---|---|
 | `firmware/star_trek_echoes.md` | Unpatched Star Trek v1.1 working copy, 68000 byte order | `fe72aff307182dc6970048e88eaa5f03348781f5` |
-| `port/star_trek_mpp.68k.bin` | Patched 2 MB image, 68000 byte order | `f33cabd1a83fd7cb99198909775f1373f37bba33` |
-| `port/star_trek_mpp.bin` | Same image, word-swapped like the S29AL016 dump | `c88670c55f73be3d54b2c6183faca657749ac30b` |
+| `port/star_trek_mpp.68k.bin` | Pause-screen image, 68000 byte order | `62b9964a61a632805a7bb8dbab8209f53d4ffd71` |
+| `port/star_trek_mpp.bin` | Same pause image, word-swapped like the S29AL016 dump | `153e17059078e14c1c01a481f276f1befab8fbeb` |
+| `port/backups/star_trek_mpp_pause_v1.68k.bin` | Backup of the pause image before flash-save work | `62b9964a61a632805a7bb8dbab8209f53d4ffd71` |
+| `port/backups/star_trek_mpp_pause_v1.bin` | Word-swapped pause backup | `153e17059078e14c1c01a481f276f1befab8fbeb` |
+| `port/star_trek_mpp_flashsave.68k.bin` | Flash-save variant, 68000 byte order | `ccba665f05c354be15cfb4f6ee13d2b0f8ee2b82` |
+| `port/star_trek_mpp_flashsave.bin` | Flash-save variant, word-swapped for the programmer | `b23f0b77b922a3522c9f91ba67bb8c6012ed9c2b` |
 
-Rebuild with:
+Rebuild the pause image with:
 
 ```text
 python port/build_port.py
 ```
+
+Rebuild the flash-save variant with:
+
+```text
+python port/build_port.py --flash-save
+```
+
+The default build still writes `port/star_trek_mpp.bin`. Burn the word-swapped `.bin` file, not the `.68k.bin` file.
 
 The original ROM under `ROM/` and the dumps under `My Dump/` are left unchanged. Burn `port/star_trek_mpp.bin`, not the `.68k.bin` file. The dump programmer byte order matches `My Dump/Flash_S29AL016D70TFI02@TSOP48.BIN`.
 
@@ -97,6 +109,50 @@ The emulator runs this same flash image on `mygalag`, with the cabinet keys only
 7. Listen for FM/PSG pitch. If audio is sharp or flat, revisit `$B01054` / `$B00018`.
 8. Start a game, power off, and power on. The save should be gone. That is expected on this image.
 9. If the diagnostic never appears, check the latch, `$B01008`, and `$B00010` writes before changing Star Trek itself.
+
+## Flash-save variant
+
+The flash-save image keeps the pause screen and adds a Mission Log journal in the two 8 KiB boot sectors. The default pause image is unchanged.
+
+| Sector | Range | Role |
+|---|---|---|
+| SA0 | `0x000000-0x003FFF` | Reset vectors and boot path |
+| SA1 | `0x004000-0x005FFF` | Save bank A, blank in the programmed image |
+| SA2 | `0x006000-0x007FFF` | Save bank B, blank in the programmed image |
+| SA3 | `0x008000-0x00FFFF` | Left intact |
+
+The code that used to occupy `0x4000-0x7FFF` now lives at `0x11FB02`. Bank 1 recompression freed 16,940 bytes, which covers that 16 KiB move. Flagged streams are decoded by the dispatcher at `0x14FEA2` / `0x14FEC8`. The flash driver is at `0x15000E`.
+
+| Hook | Address | Role |
+|---|---|---|
+| Shim game jump | `0x0F4A52` | Enters `flash_boot` at `0x15000E` |
+| Load | `0x093026` | `flash_load` restores the newest valid record into `$FF9C40` |
+| Store | `0x092E0C` | `flash_store` writes the 2,901-byte buffer after the game checksum |
+| C02A | `0x00C02A` | Flagged graphics streams |
+| C3F4 | `0x00C3F4` | Flagged nametable streams |
+
+The RAM driver is copied to `$FFF640` before each probe, load, or store. The record header is built at `$FFF400`, and the probe context is at `$FFF600`. Command cycles use `$000AAA`, `$000554`, and reset `$0000AA`. Address zero is not used for commands. A failed CFI, ID, or protection check leaves saves in RAM only.
+
+Hold Fire + 1 Player + 2 Players after the pad diagnostic to show QRY, device ID, both protection bytes, active bank, generation, and the last result.
+
+Emulator checks:
+
+- `python tools/flash_journal_model.py` prints `7310 operation boundaries passed` and `45544e4700010b5500000001079b2025`.
+- With `emulator/probe/flash_model.lua`, three stores alternate banks A, B, A and a cold load restores generation 3.
+- A wrong device ID, or a boot with no flash model, leaves the backend unqualified.
+- A corrupt newest bank falls back to the previous valid generation.
+- Pause, unpause, bridge, and communications screens match the pause image.
+
+## Hardware checks before flashing the save variant
+
+Do these with batteries and USB removed, after the rail has discharged. Do not burn the save variant until they pass.
+
+1. Identify U2 pin 1. Confirm VSS pads 27 and 46 against battery negative.
+2. Measure WE# pin 11 to VCC pin 37 and to VSS, both directions. A hard tie to VCC means the chip cannot be written in circuit.
+3. Confirm BYTE# pin 47 is high for x16. CE# is pin 26, OE# is pin 28, RESET# is pin 12.
+4. Confirm data-lane order from a known ROM word. Do not infer lane order from the programmer file alone.
+5. Address zero is the RedKid latch. The driver never issues a flash command there.
+6. After the first cabinet boot, the diagnostic should show QRY, ID `$2249`, and protection `00` / `00`. Then record a mission, remove power, and confirm Review Mission Log still has that save.
 
 ## Known risks
 
