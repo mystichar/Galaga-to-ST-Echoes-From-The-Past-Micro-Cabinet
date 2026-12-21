@@ -16,6 +16,21 @@ VASM = ROOT / "tools" / "vasm" / "vasmm68k_mot.exe"
 SHIM_S = PORT / "shim.s"
 SHIM_BIN = PORT / "shim.bin"
 SHIM_LST = PORT / "shim.lst"
+PAUSE_S = PORT / "pause_load.s"
+PAUSE_BIN = PORT / "pause_load.bin"
+PAUSE_LST = PORT / "pause_load.lst"
+PAUSE_DIR = ROOT / "Echoes-Pause"
+PAUSE_BLOB = 0x1883F6
+PAUSE_BLOB_END = 0x189755
+PAUSE_TILE_LEA = 0x01054C
+PAUSE_MAP_LEA = 0x0105CC
+PAUSE_PAL_LEA = 0x010668
+PAUSE_FONT_SCRATCH = 0x01058E
+PAUSE_SAVE_TILES = 0x010496
+PAUSE_SAVE_PALETTE = 0x0104F0
+PAUSE_RESTORE_TILES = 0x01077E
+PAUSE_RESTORE_FONT = 0x01079C
+PAUSE_RESTORE_PALETTE = 0x01080A
 OUT_68K = PORT / "star_trek_mpp.68k.bin"
 OUT_FLASH = PORT / "star_trek_mpp.bin"
 
@@ -88,18 +103,112 @@ def sha1(data: bytes) -> str:
     return hashlib.sha1(data).hexdigest()
 
 
-def assemble() -> tuple[bytes, dict[str, int]]:
+def assemble(source: Path, binary: Path, listing: Path) -> tuple[bytes, dict[str, int]]:
     subprocess.run(
-        [str(VASM), "-Fbin", "-o", str(SHIM_BIN), "-L", str(SHIM_LST), str(SHIM_S)],
+        [str(VASM), "-Fbin", "-o", str(binary), "-L", str(listing), str(source)],
         check=True,
+        cwd=str(PORT),
     )
-    blob = SHIM_BIN.read_bytes()
+    blob = binary.read_bytes()
     symbols: dict[str, int] = {}
-    for line in SHIM_LST.read_text(errors="replace").splitlines():
+    for line in listing.read_text(errors="replace").splitlines():
         parts = line.split()
         if len(parts) >= 2 and parts[1].startswith("A:"):
             symbols[parts[0]] = int(parts[1][2:], 16)
     return blob, symbols
+
+
+def lzss_compress(data: bytes, window: int = 4096, max_match: int = 18) -> bytes:
+    out = bytearray()
+    i = 0
+    n = len(data)
+    while i < n:
+        flags_pos = len(out)
+        out.append(0)
+        flags = 0
+        for bit in range(8):
+            if i >= n:
+                break
+            best_len = 0
+            best_off = 0
+            start = max(0, i - window)
+            max_len = min(max_match, n - i)
+            if max_len >= 3:
+                for j in range(i - 1, start - 1, -1):
+                    length = 0
+                    span = i - j
+                    while length < max_len and data[j + (length % span)] == data[i + length]:
+                        length += 1
+                    if length > best_len:
+                        best_len = length
+                        best_off = span
+                        if best_len == max_len:
+                            break
+            if best_len >= 3:
+                out.append(((best_off - 1) >> 4) & 0xFF)
+                out.append((((best_off - 1) & 0x0F) << 4) | (best_len - 3))
+                i += best_len
+            else:
+                flags |= 1 << bit
+                out.append(data[i])
+                i += 1
+        out[flags_pos] = flags
+    return bytes(out)
+
+
+def prepare_pause_assets() -> None:
+    tiles = (PAUSE_DIR / "tiles.4bpp").read_bytes()
+    tilemap = (PAUSE_DIR / "map.u16be").read_bytes()
+    palette = bytearray((PAUSE_DIR / "palette.cram").read_bytes())
+    if len(tiles) != 10912 or len(tilemap) != 1620 or len(palette) != 32:
+        raise SystemExit("Echoes-Pause assets are not the expected size")
+    # Palette index 4 is unused by the art and becomes the opaque black underlay.
+    palette[8:10] = b"\x00\x00"
+    (PORT / "pause_tiles.lz").write_bytes(lzss_compress(tiles))
+    (PORT / "pause_map.lz").write_bytes(lzss_compress(tilemap))
+    (PORT / "pause_palette.bin").write_bytes(palette)
+
+
+def patch_pause_screen(rom: bytearray) -> dict[str, int]:
+    prepare_pause_assets()
+    blob, symbols = assemble(PAUSE_S, PAUSE_BIN, PAUSE_LST)
+    end = PAUSE_BLOB + len(blob)
+    if end > PAUSE_BLOB_END:
+        raise SystemExit(f"pause blob overflow: {len(blob)} bytes")
+    rom[PAUSE_BLOB:end] = blob
+
+    def patch_jsr(site: int, expected: bytes, target: int) -> None:
+        expect(rom, site, expected)
+        rom[site : site + 6] = b"\x4E\xB9" + struct.pack(">I", target)
+        rom[site + 6 : site + len(expected)] = b"\x4E\x71" * ((len(expected) - 6) // 2)
+
+    patch_jsr(PAUSE_TILE_LEA, bytes.fromhex("41F9001883F6"), symbols["load_pause_tiles"])
+    # The original tile upload runs through the jsr at 0x01057C. Leave the
+    # font upload at 0x010582 intact by only replacing the tile lea itself
+    # after the new loader performs the upload and returns.
+    rom[PAUSE_TILE_LEA + 6 : 0x010582] = b"\x4E\x71" * ((0x010582 - (PAUSE_TILE_LEA + 6)) // 2)
+
+    patch_jsr(PAUSE_MAP_LEA, bytes.fromhex("41F9001894B0"), symbols["load_pause_map"])
+    rom[PAUSE_MAP_LEA + 6 : 0x010614] = b"\x4E\x71" * ((0x010614 - (PAUSE_MAP_LEA + 6)) // 2)
+
+    patch_jsr(PAUSE_PAL_LEA, bytes.fromhex("41F9000338A0"), symbols["load_pause_palette"])
+    rom[PAUSE_PAL_LEA + 6 : 0x010678] = b"\x4E\x71" * ((0x010678 - (PAUSE_PAL_LEA + 6)) // 2)
+
+    # Save and restore VRAM $7000-$9ABF, and move the pause scratch window
+    # to $FF1370+$3A00 so the larger tile upload can be undone.
+    expect(rom, PAUSE_SAVE_TILES, bytes.fromhex("3E3C0F4F"))
+    rom[PAUSE_SAVE_TILES : PAUSE_SAVE_TILES + 4] = bytes.fromhex("3E3C155F")
+    expect(rom, PAUSE_SAVE_PALETTE, bytes.fromhex("D2FC2D60"))
+    rom[PAUSE_SAVE_PALETTE : PAUSE_SAVE_PALETTE + 4] = bytes.fromhex("D2FC3980")
+    expect(rom, PAUSE_FONT_SCRATCH, bytes.fromhex("D2FC2DE0"))
+    rom[PAUSE_FONT_SCRATCH : PAUSE_FONT_SCRATCH + 4] = bytes.fromhex("D2FC3A00")
+    expect(rom, PAUSE_RESTORE_TILES, bytes.fromhex("303C0F50"))
+    rom[PAUSE_RESTORE_TILES : PAUSE_RESTORE_TILES + 4] = bytes.fromhex("303C1560")
+    expect(rom, PAUSE_RESTORE_FONT, bytes.fromhex("D0FC25A0"))
+    rom[PAUSE_RESTORE_FONT : PAUSE_RESTORE_FONT + 4] = bytes.fromhex("D0FC31C0")
+    expect(rom, PAUSE_RESTORE_PALETTE, bytes.fromhex("D0FC2D60"))
+    rom[PAUSE_RESTORE_PALETTE : PAUSE_RESTORE_PALETTE + 4] = bytes.fromhex("D0FC3980")
+    return symbols
 
 
 def expect(rom: bytearray, off: int, expected: bytes) -> None:
@@ -145,7 +254,7 @@ def main() -> None:
     if ORIG_ROM.exists() and ORIG_ROM.read_bytes() != original:
         raise SystemExit("working copy no longer matches the original Star Trek ROM")
 
-    blob, symbols = assemble()
+    blob, symbols = assemble(SHIM_S, SHIM_BIN, SHIM_LST)
     boot_len = symbols["boot_end"] - SHIM_BASE
     first = blob[:boot_len]
     second_off = PAD_BASE - SHIM_BASE
@@ -176,6 +285,7 @@ def main() -> None:
     rom[PAD_READER_ENTRY : PAD_READER_ENTRY + 6] = b"\x4E\xF9" + struct.pack(">I", pad_read)
 
     patch_sram(rom)
+    pause_symbols = patch_pause_screen(rom)
 
     if SRC_ROM.read_bytes() != original:
         raise SystemExit("working copy changed during the build")
@@ -185,6 +295,12 @@ def main() -> None:
 
     print(f"boot hole {SHIM_BASE:06X} len {len(first)}")
     print(f"pad hole  {PAD_BASE:06X} len {len(second)} pad_read {pad_read:06X}")
+    print(
+        "pause art "
+        f"{PAUSE_BLOB:06X} tiles {pause_symbols['load_pause_tiles']:06X} "
+        f"map {pause_symbols['load_pause_map']:06X} "
+        f"palette {pause_symbols['load_pause_palette']:06X}"
+    )
     print(f"68k  {OUT_68K.name} sha1 {sha1(bytes(rom))}")
     print(f"flash {OUT_FLASH.name} sha1 {sha1(OUT_FLASH.read_bytes())}")
     print(f"source sha1 {sha1(original)}")
