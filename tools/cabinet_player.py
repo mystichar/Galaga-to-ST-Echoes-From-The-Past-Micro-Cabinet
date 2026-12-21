@@ -9,6 +9,7 @@ import subprocess
 import sys
 import time
 from ctypes import wintypes
+from dataclasses import dataclass
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageTk
@@ -19,6 +20,7 @@ ASSET_DIR = ROOT / "Pannel-Assets"
 MAME_DIR = ROOT / "emulator" / "mame"
 MAME_EXE = MAME_DIR / "mame.exe"
 ROMS_DIR = MAME_DIR / "roms"
+STAR_TREK_CFG_DIR = MAME_DIR / "cfg-star-trek"
 
 BEZEL_SIZE = (960, 912)
 CONTROLS_SIZE = (960, 472)
@@ -181,8 +183,7 @@ def find_mame_window(pid: int) -> int | None:
     return found[0][1]
 
 
-def load_rgba(name: str) -> Image.Image:
-    path = ASSET_DIR / name
+def load_rgba(path: Path) -> Image.Image:
     if not path.exists():
         raise FileNotFoundError(f"Missing panel scan: {path}")
     return Image.open(path).convert("RGBA")
@@ -212,23 +213,160 @@ def draw_shaded_circle(
     draw.ellipse(circle_bbox(hx, hy, hr), fill=highlight)
 
 
-def render_joystick(size: int, dx: float, dy: float) -> Image.Image:
+@dataclass(frozen=True)
+class ButtonLook:
+    fill: tuple[int, int, int]
+    highlight: tuple[int, int, int]
+    shade: tuple[int, int, int]
+    fill_down: tuple[int, int, int]
+    highlight_down: tuple[int, int, int]
+    shade_down: tuple[int, int, int]
+
+
+@dataclass(frozen=True)
+class StickLook:
+    well: tuple[int, int, int]
+    well_inner: tuple[int, int, int]
+    shaft: tuple[int, int, int]
+    shaft_dark: tuple[int, int, int]
+    base: tuple[int, int, int]
+    base_dark: tuple[int, int, int]
+    ball: tuple[int, int, int]
+    ball_highlight: tuple[int, int, int]
+    ball_shade: tuple[int, int, int]
+
+
+@dataclass(frozen=True)
+class CabinetSkin:
+    name: str
+    asset_dir: Path
+    bezel_name: str
+    controls_name: str
+    credit_name: str
+    controls_crop_bottom: int
+    screen_hole: tuple[int, int, int, int]
+    move_hole: tuple[float, float, float]
+    fire_hole: tuple[float, float, float]
+    home_hole: tuple[float, float, float]
+    p1_hole: tuple[float, float, float]
+    p2_hole: tuple[float, float, float]
+    credit_hole: tuple[float, float, float]
+    fire: ButtonLook
+    home: ButtonLook
+    p1: ButtonLook
+    p2: ButtonLook
+    credit: ButtonLook
+    stick: StickLook
+
+
+GALAGA_WHITE = ButtonLook(
+    (244, 244, 244), (255, 255, 255), (150, 150, 150),
+    (206, 206, 206), (230, 230, 230), (120, 120, 120),
+)
+GALAGA_SKIN = CabinetSkin(
+    name="galaga",
+    asset_dir=ASSET_DIR,
+    bezel_name="bezel-matte.png",
+    controls_name="controls-matte.png",
+    credit_name="credit-matte.png",
+    controls_crop_bottom=CONTROLS_CROP_BOTTOM,
+    screen_hole=SCREEN_HOLE,
+    move_hole=MOVE_HOLE,
+    fire_hole=FIRE_HOLE,
+    home_hole=HOME_HOLE,
+    p1_hole=P1_HOLE,
+    p2_hole=P2_HOLE,
+    credit_hole=CREDIT_HOLE,
+    fire=ButtonLook(
+        (242, 206, 28), (255, 244, 150), (150, 112, 8),
+        (196, 158, 16), (230, 200, 80), (110, 80, 6),
+    ),
+    home=GALAGA_WHITE,
+    p1=GALAGA_WHITE,
+    p2=GALAGA_WHITE,
+    credit=ButtonLook(
+        (214, 36, 36), (255, 130, 120), (110, 12, 12),
+        (164, 22, 22), (220, 80, 70), (80, 8, 8),
+    ),
+    stick=StickLook(
+        well=(18, 10, 10),
+        well_inner=(42, 16, 16),
+        shaft=(168, 22, 22),
+        shaft_dark=(92, 10, 10),
+        base=(120, 16, 16),
+        base_dark=(70, 8, 8),
+        ball=(214, 28, 28),
+        ball_highlight=(255, 120, 110),
+        ball_shade=(110, 10, 10),
+    ),
+)
+ECHOES_DIR = ASSET_DIR / "Emulator-Echoes-Panels"
+ECHOES_SKIN = CabinetSkin(
+    name="echoes",
+    asset_dir=ECHOES_DIR,
+    bezel_name="bezel.png",
+    controls_name="controls.png",
+    credit_name="credit.png",
+    controls_crop_bottom=0,
+    screen_hole=SCREEN_HOLE,
+    move_hole=(187.5, 241.0, 89.5),
+    fire_hole=(745.5, 251.0, 78.5),
+    home_hole=(316.5, 51.5, 28.5),
+    p1_hole=(422.0, 51.5, 28.5),
+    p2_hole=(527.5, 51.5, 28.5),
+    credit_hole=(802.5, 183.0, 60.5),
+    fire=ButtonLook(
+        (232, 156, 48), (255, 220, 140), (140, 80, 16),
+        (188, 118, 28), (230, 180, 90), (110, 60, 10),
+    ),
+    home=ButtonLook(
+        (168, 156, 188), (220, 210, 235), (80, 70, 100),
+        (132, 122, 150), (190, 180, 205), (60, 52, 78),
+    ),
+    p1=ButtonLook(
+        (90, 130, 230), (180, 200, 255), (30, 50, 120),
+        (64, 98, 190), (140, 170, 230), (22, 38, 96),
+    ),
+    p2=ButtonLook(
+        (232, 140, 64), (255, 200, 140), (140, 70, 20),
+        (188, 108, 40), (230, 164, 100), (110, 52, 14),
+    ),
+    credit=ButtonLook(
+        (232, 168, 48), (255, 220, 130), (140, 90, 16),
+        (188, 128, 28), (230, 180, 90), (110, 68, 10),
+    ),
+    stick=StickLook(
+        well=(10, 12, 22),
+        well_inner=(22, 28, 48),
+        shaft=(196, 168, 72),
+        shaft_dark=(120, 96, 32),
+        base=(168, 140, 56),
+        base_dark=(88, 70, 24),
+        ball=(214, 176, 64),
+        ball_highlight=(255, 230, 150),
+        ball_shade=(110, 82, 20),
+    ),
+)
+SKINS = {"galaga": GALAGA_SKIN, "echoes": ECHOES_SKIN}
+
+
+def render_joystick(size: int, dx: float, dy: float, look: StickLook) -> Image.Image:
     scale = 4
     canvas = Image.new("RGBA", (size * scale, size * scale), (0, 0, 0, 0))
     draw = ImageDraw.Draw(canvas)
     cx = cy = size * scale / 2
     hole_r = size * scale * 0.48
-    draw.ellipse(circle_bbox(cx, cy, hole_r), fill=(18, 10, 10, 255))
-    draw.ellipse(circle_bbox(cx, cy, hole_r * 0.90), fill=(42, 16, 16, 255))
+    draw.ellipse(circle_bbox(cx, cy, hole_r), fill=(*look.well, 255))
+    draw.ellipse(circle_bbox(cx, cy, hole_r * 0.90), fill=(*look.well_inner, 255))
 
     travel = hole_r * 0.36
     bx = cx + dx * travel
     by = cy + dy * travel
     shaft_w = hole_r * 0.16
-    draw.line((cx, cy + hole_r * 0.08, bx, by), fill=(92, 10, 10, 255), width=int(shaft_w * 1.25))
-    draw.line((cx, cy, bx, by), fill=(168, 22, 22, 255), width=int(shaft_w))
-    draw.ellipse(circle_bbox(cx, cy + hole_r * 0.10, shaft_w * 0.95), fill=(70, 8, 8, 255))
-    draw.ellipse(circle_bbox(cx, cy, shaft_w * 0.72), fill=(120, 16, 16, 255))
+    draw.line((cx, cy + hole_r * 0.08, bx, by), fill=(*look.shaft_dark, 255), width=int(shaft_w * 1.25))
+    draw.line((cx, cy, bx, by), fill=(*look.shaft, 255), width=int(shaft_w))
+    draw.ellipse(circle_bbox(cx, cy + hole_r * 0.10, shaft_w * 0.95), fill=(*look.base_dark, 255))
+    draw.ellipse(circle_bbox(cx, cy, shaft_w * 0.72), fill=(*look.base, 255))
 
     ball_r = hole_r * 0.36
     draw_shaded_circle(
@@ -236,9 +374,9 @@ def render_joystick(size: int, dx: float, dy: float) -> Image.Image:
         bx,
         by,
         ball_r,
-        fill=(214, 28, 28),
-        highlight=(255, 120, 110),
-        shade=(110, 10, 10),
+        fill=look.ball,
+        highlight=look.ball_highlight,
+        shade=look.ball_shade,
         pressed=False,
     )
     return canvas.resize((size, size), Image.Resampling.LANCZOS)
@@ -266,39 +404,43 @@ def render_round_button(
     return canvas.resize((size, size), Image.Resampling.LANCZOS)
 
 
+def _button_pair(size: int, look: ButtonLook) -> tuple[Image.Image, Image.Image]:
+    up = render_round_button(size, look.fill, look.highlight, look.shade, False)
+    down = render_round_button(size, look.fill_down, look.highlight_down, look.shade_down, True)
+    return up, down
+
+
 class CabinetArt:
-    def __init__(self) -> None:
-        self.bezel = load_rgba("bezel-matte.png")
-        controls = load_rgba("controls-matte.png")
-        self.controls = controls.crop((0, 0, CONTROLS_SIZE[0], CONTROLS_SIZE[1] - CONTROLS_CROP_BOTTOM))
-        self.credit = load_rgba("credit-matte.png")
-        self.controls_y = BEZEL_SIZE[1]
+    def __init__(self, skin: CabinetSkin = GALAGA_SKIN) -> None:
+        self.skin = skin
+        self.screen_hole = skin.screen_hole
+        self.move_hole = skin.move_hole
+        self.fire_hole = skin.fire_hole
+        self.home_hole = skin.home_hole
+        self.p1_hole = skin.p1_hole
+        self.p2_hole = skin.p2_hole
+        self.credit_hole = skin.credit_hole
+        self.bezel = load_rgba(skin.asset_dir / skin.bezel_name)
+        controls = load_rgba(skin.asset_dir / skin.controls_name)
+        crop = skin.controls_crop_bottom
+        self.controls = controls.crop((0, 0, controls.size[0], controls.size[1] - crop))
+        self.credit = load_rgba(skin.asset_dir / skin.credit_name)
+        self.controls_y = self.bezel.size[1]
         self.credit_y = self.controls_y + self.controls.size[1]
-        self.width = BEZEL_SIZE[0]
-        self.height = self.credit_y + CREDIT_SIZE[1]
+        self.width = self.bezel.size[0]
+        self.height = self.credit_y + self.credit.size[1]
         self.base = self._build_base()
-        self.stick_size = int(MOVE_HOLE[2] * 2) - 4
-        self.fire_size = int(FIRE_HOLE[2] * 2) - 6
-        self.small_size = int(HOME_HOLE[2] * 2) - 4
-        self.credit_size = int(CREDIT_HOLE[2] * 2) - 6
-        self.fire_up = render_round_button(
-            self.fire_size, (242, 206, 28), (255, 244, 150), (150, 112, 8), False
-        )
-        self.fire_down = render_round_button(
-            self.fire_size, (196, 158, 16), (230, 200, 80), (110, 80, 6), True
-        )
-        self.white_up = render_round_button(
-            self.small_size, (244, 244, 244), (255, 255, 255), (150, 150, 150), False
-        )
-        self.white_down = render_round_button(
-            self.small_size, (206, 206, 206), (230, 230, 230), (120, 120, 120), True
-        )
-        self.credit_up = render_round_button(
-            self.credit_size, (214, 36, 36), (255, 130, 120), (110, 12, 12), False
-        )
-        self.credit_down = render_round_button(
-            self.credit_size, (164, 22, 22), (220, 80, 70), (80, 8, 8), True
-        )
+        self.stick_size = int(self.move_hole[2] * 2) - 4
+        fire_size = int(self.fire_hole[2] * 2) - 6
+        home_size = int(self.home_hole[2] * 2) - 4
+        p1_size = int(self.p1_hole[2] * 2) - 4
+        p2_size = int(self.p2_hole[2] * 2) - 4
+        credit_size = int(self.credit_hole[2] * 2) - 6
+        self.fire_up, self.fire_down = _button_pair(fire_size, skin.fire)
+        self.home_up, self.home_down = _button_pair(home_size, skin.home)
+        self.p1_up, self.p1_down = _button_pair(p1_size, skin.p1)
+        self.p2_up, self.p2_down = _button_pair(p2_size, skin.p2)
+        self.credit_up, self.credit_down = _button_pair(credit_size, skin.credit)
         self._stick_cache: dict[tuple[int, int], Image.Image] = {}
 
     def _build_base(self) -> Image.Image:
@@ -312,7 +454,7 @@ class CabinetArt:
         key = (int(round(dx * 24)), int(round(dy * 24)))
         cached = self._stick_cache.get(key)
         if cached is None:
-            cached = render_joystick(self.stick_size, key[0] / 24.0, key[1] / 24.0)
+            cached = render_joystick(self.stick_size, key[0] / 24.0, key[1] / 24.0, self.skin.stick)
             self._stick_cache[key] = cached
         return cached
 
@@ -327,32 +469,36 @@ class CabinetArt:
     ) -> Image.Image:
         frame = self.base.copy()
         stick_img = self.stick_image(*stick)
-        self._paste_centered(frame, stick_img, MOVE_HOLE[0], self.controls_y + MOVE_HOLE[1])
+        self._paste_centered(frame, stick_img, self.move_hole[0], self.controls_y + self.move_hole[1])
         self._paste_centered(
             frame,
             self.fire_down if fire else self.fire_up,
-            FIRE_HOLE[0],
-            self.controls_y + FIRE_HOLE[1],
+            self.fire_hole[0],
+            self.controls_y + self.fire_hole[1],
         )
-        for pressed, hole in ((home, HOME_HOLE), (p1, P1_HOLE), (p2, P2_HOLE)):
+        for pressed, hole, up, down in (
+            (home, self.home_hole, self.home_up, self.home_down),
+            (p1, self.p1_hole, self.p1_up, self.p1_down),
+            (p2, self.p2_hole, self.p2_up, self.p2_down),
+        ):
             self._paste_centered(
                 frame,
-                self.white_down if pressed else self.white_up,
+                down if pressed else up,
                 hole[0],
                 self.controls_y + hole[1],
             )
         self._paste_centered(
             frame,
             self.credit_down if credit else self.credit_up,
-            CREDIT_HOLE[0],
-            self.credit_y + CREDIT_HOLE[1],
+            self.credit_hole[0],
+            self.credit_y + self.credit_hole[1],
         )
         # Re-apply mattes so circular hole edges clip the widgets.
         frame.alpha_composite(self.controls, (0, self.controls_y))
         frame.alpha_composite(self.credit, (0, self.credit_y))
         # Keep the bezel screen hole clear for the embedded MAME window.
-        hole = Image.new("RGBA", (SCREEN_HOLE[2], SCREEN_HOLE[3]), (0, 0, 0, 255))
-        frame.paste(hole, (SCREEN_HOLE[0], SCREEN_HOLE[1]))
+        hole = Image.new("RGBA", (self.screen_hole[2], self.screen_hole[3]), (0, 0, 0, 255))
+        frame.paste(hole, (self.screen_hole[0], self.screen_hole[1]))
         frame.alpha_composite(self.bezel, (0, 0))
         return frame.convert("RGB")
 
@@ -373,6 +519,9 @@ class CabinetApp:
         title: str = "Galaga Micro Player",
         letterbox: bool = False,
         dismiss_warning: bool = True,
+        skin: CabinetSkin = GALAGA_SKIN,
+        rompath: Path | None = None,
+        cfg_directory: Path | None = None,
     ) -> None:
         self.machine = machine
         self.norotate = norotate
@@ -380,7 +529,9 @@ class CabinetApp:
         self.script = script
         self.letterbox = letterbox
         self.dismiss_warning = dismiss_warning
-        self.art = CabinetArt()
+        self.rompath = rompath if rompath is not None else ROMS_DIR
+        self.cfg_directory = cfg_directory
+        self.art = CabinetArt(skin)
         self.stick = [0.0, 0.0]
         self.mouse_stick = [0.0, 0.0]
         self.mouse_buttons = {
@@ -441,7 +592,7 @@ class CabinetApp:
         args.extend(
             [
                 "-rompath",
-                str(ROMS_DIR),
+                str(self.rompath),
                 "-window",
                 "-skip_gameinfo",
                 "-nomaximize",
@@ -451,6 +602,9 @@ class CabinetApp:
         )
         if self.script is not None:
             args.extend(["-autoboot_script", str(self.script), "-autoboot_delay", "0"])
+        if self.cfg_directory is not None:
+            self.cfg_directory.mkdir(parents=True, exist_ok=True)
+            args.extend(["-cfg_directory", str(self.cfg_directory)])
         if self.norotate:
             args.append("-norotate")
         self.mame = subprocess.Popen(args, cwd=str(MAME_DIR))
@@ -465,24 +619,24 @@ class CabinetApp:
 
     def on_mouse_down(self, event) -> None:
         x, y = self.native_point(event)
-        if self.hit_hole(x, y, MOVE_HOLE, self.art.controls_y):
+        if self.hit_hole(x, y, self.art.move_hole, self.art.controls_y):
             self.update_mouse_stick(x, y)
-        elif self.hit_hole(x, y, FIRE_HOLE, self.art.controls_y):
+        elif self.hit_hole(x, y, self.art.fire_hole, self.art.controls_y):
             self.mouse_buttons["fire"] = True
-        elif self.hit_hole(x, y, HOME_HOLE, self.art.controls_y):
+        elif self.hit_hole(x, y, self.art.home_hole, self.art.controls_y):
             self.mouse_buttons["home"] = True
-        elif self.hit_hole(x, y, P1_HOLE, self.art.controls_y):
+        elif self.hit_hole(x, y, self.art.p1_hole, self.art.controls_y):
             self.mouse_buttons["p1"] = True
-        elif self.hit_hole(x, y, P2_HOLE, self.art.controls_y):
+        elif self.hit_hole(x, y, self.art.p2_hole, self.art.controls_y):
             self.mouse_buttons["p2"] = True
-        elif self.hit_hole(x, y, CREDIT_HOLE, self.art.credit_y):
+        elif self.hit_hole(x, y, self.art.credit_hole, self.art.credit_y):
             self.mouse_buttons["credit"] = True
         self.sync_synth_keys()
         self.focus_mame()
 
     def on_mouse_drag(self, event) -> None:
         x, y = self.native_point(event)
-        if self.hit_hole(x, y, MOVE_HOLE, self.art.controls_y) or any(self.mouse_stick):
+        if self.hit_hole(x, y, self.art.move_hole, self.art.controls_y) or any(self.mouse_stick):
             self.update_mouse_stick(x, y)
             self.sync_synth_keys()
 
@@ -494,8 +648,8 @@ class CabinetApp:
         self.focus_mame()
 
     def update_mouse_stick(self, x: float, y: float) -> None:
-        dx = (x - MOVE_HOLE[0]) / (MOVE_HOLE[2] * 0.55)
-        dy = (y - (self.art.controls_y + MOVE_HOLE[1])) / (MOVE_HOLE[2] * 0.55)
+        dx = (x - self.art.move_hole[0]) / (self.art.move_hole[2] * 0.55)
+        dy = (y - (self.art.controls_y + self.art.move_hole[1])) / (self.art.move_hole[2] * 0.55)
         mag = max(1.0, (dx * dx + dy * dy) ** 0.5)
         self.mouse_stick = [dx / mag, dy / mag]
         if abs(self.mouse_stick[0]) < 0.28:
@@ -611,10 +765,10 @@ class CabinetApp:
     def place_mame(self) -> None:
         if not self.mame_hwnd:
             return
-        hole_x, hole_y, hole_w, hole_h = SCREEN_HOLE
+        hole_x, hole_y, hole_w, hole_h = self.art.screen_hole
         if self.letterbox:
-            # Landscape Genesis frame inside the vertical cabinet screen hole.
-            src_w, src_h = 320.0, 224.0
+            # Landscape Star Trek frame inside the vertical cabinet screen hole.
+            src_w, src_h = 256.0, 224.0
             fit = min(hole_w / src_w, hole_h / src_h)
             view_w = src_w * fit
             view_h = src_h * fit
@@ -667,8 +821,8 @@ class CabinetApp:
         self.root.mainloop()
 
 
-def write_preview(path: Path) -> None:
-    art = CabinetArt()
+def write_preview(path: Path, skin: CabinetSkin = GALAGA_SKIN) -> None:
+    art = CabinetArt(skin)
     idle = art.compose((0.0, 0.0), False, False, False, False, False)
     active = art.compose((-0.85, -0.45), True, True, False, True, True)
     sheet = Image.new("RGB", (art.width * 2 + 24, art.height), (12, 12, 12))
@@ -684,30 +838,38 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--machine",
         default="mygalag",
-        choices=("mygalag", "mygalaga", "mygalagb", "genesis"),
+        choices=("mygalag", "mygalaga", "mygalagb"),
     )
     parser.add_argument("--norotate", action="store_true")
     parser.add_argument("--preview", type=Path, help="Write a still preview and exit")
-    parser.add_argument("--cart", type=Path, help="Genesis cartridge image")
+    parser.add_argument("--cart", type=Path, help="Optional cartridge image")
     parser.add_argument("--script", type=Path, help="MAME Lua autoboot script")
     parser.add_argument("--title", default="Galaga Micro Player")
     parser.add_argument("--letterbox", action="store_true", help="Fit a landscape frame in the screen hole")
     parser.add_argument("--keep-warning", action="store_true", help="Do not auto-dismiss the MAME warning")
+    parser.add_argument("--skin", choices=tuple(SKINS), default="galaga", help="Cabinet panel artwork")
+    parser.add_argument("--rompath", type=Path, help="MAME ROM directory")
+    parser.add_argument("--cfg-directory", type=Path, help="MAME cfg directory")
     return parser.parse_args()
 
 
 def main() -> int:
     enable_dpi_awareness()
     args = parse_args()
+    skin = SKINS[args.skin]
     if args.preview:
-        write_preview(args.preview)
+        write_preview(args.preview, skin)
         return 0
     cart = args.cart.resolve() if args.cart else None
     script = args.script.resolve() if args.script else None
+    rompath = args.rompath.resolve() if args.rompath else None
+    cfg_directory = args.cfg_directory.resolve() if args.cfg_directory else None
     if cart is not None and not cart.exists():
         raise FileNotFoundError(f"Cartridge was not found at {cart}")
     if script is not None and not script.exists():
         raise FileNotFoundError(f"MAME script was not found at {script}")
+    if rompath is not None and not rompath.exists():
+        raise FileNotFoundError(f"ROM path was not found at {rompath}")
     app = CabinetApp(
         args.machine,
         args.norotate,
@@ -716,6 +878,9 @@ def main() -> int:
         title=args.title,
         letterbox=args.letterbox,
         dismiss_warning=not args.keep_warning,
+        skin=skin,
+        rompath=rompath,
+        cfg_directory=cfg_directory,
     )
     app.run()
     return 0

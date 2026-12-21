@@ -39,6 +39,10 @@ PAD_JSR_SITES = [
     0x0932DE,
 ]
 
+# bsr.w callers cannot reach the shim, so the original reader entry jumps there.
+PAD_READER_ENTRY = 0x01001E
+PAD_READER_ENTRY_BYTES = bytes.fromhex("48E7E0BC123C")
+
 # Even-byte SRAM bases used by the save/load routines.
 SRAM_LEA_SITES = [
     0x092D5C,
@@ -167,6 +171,9 @@ def main() -> None:
     for site in PAD_JSR_SITES:
         expect(rom, site, b"\x4E\xB9\x00\x01\x00\x1E")
         rom[site + 2 : site + 6] = struct.pack(">I", pad_read)
+
+    expect(rom, PAD_READER_ENTRY, PAD_READER_ENTRY_BYTES)
+    rom[PAD_READER_ENTRY : PAD_READER_ENTRY + 6] = b"\x4E\xF9" + struct.pack(">I", pad_read)
 
     patch_sram(rom)
 

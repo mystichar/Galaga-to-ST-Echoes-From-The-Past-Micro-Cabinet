@@ -1,0 +1,6 @@
+{
+  "units": "pixels from top left, x right, y down",
+  "bezel.png": {"width":960,"height":912,"screen":{"x":246,"y":144,"width":468,"height":624}},
+  "controls.png": {"width":960,"height":472,"circles_cx_cy_radius":{"home":[316.5,51.5,28.5],"1p":[422,51.5,28.5],"2p":[527.5,51.5,28.5],"move":[187.5,241,89.5],"fire":[745.5,251,78.5]}},
+  "credit.png": {"width":960,"height":428,"circles_cx_cy_radius":{"credit":[802.5,183,60.5]}}
+}

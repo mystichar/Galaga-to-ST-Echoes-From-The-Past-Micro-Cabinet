@@ -70,14 +70,14 @@ diag_show:
 	jsr	read_raw_ports
 	bsr	draw_raw_bytes
 
-	; Continue on Start from either port (TH=0, bit 5 active low).
-	move.b	$FF9C31.l,d0
-	and.b	$FF9C33.l,d0
-	btst	#5,d0
-	beq	.done
+	; Continue on Fire/B or Credit/C. TH=1 bits 4 and 5 are active low.
+	move.b	$FF9C30.l,d0
+	and.b	$FF9C32.l,d0
+	andi.b	#$30,d0
+	cmpi.b	#$30,d0
+	bne	.done
 
-	; Also continue on a pressed A/B so the test cannot stick
-	; if Credit is not wired as Start.
+	; Continue on 2 Players/A or 1 Player/Start. TH=0 bits 4 and 5.
 	move.b	$FF9C31.l,d0
 	and.b	$FF9C33.l,d0
 	andi.b	#$30,d0
@@ -229,7 +229,7 @@ pad_init:
 ; ---------------------------------------------------------------------------
 ; Replacement Star Trek pad reader.
 ; Same entry convention as 0x01001E: d2 = pad index 0 or 1.
-; Player 1 merges the provisional cabinet map and pad-2 buttons.
+; Player 1 uses the cabinet bits measured on mygalag and the Galaga firmware.
 ; ---------------------------------------------------------------------------
 	even
 pad_read:
@@ -248,51 +248,32 @@ pad_read:
 	tst.w	d2
 	bne.s	.have_mask
 
-	; Provisional map, pending the diagnostic:
-	; joystick = pad 1 d-pad
-	; Fire assumed pad-1 B -> A
-	; 2 Players assumed pad-2 B -> B
-	; 1 Player assumed pad-2 C -> C
-	; Credit assumed Start on either port
-	; Native pad-1 A/C/Start and pad-2 A/Start are also kept.
-	move.b	d0,d1			; pad 1 mask
-	move.w	#1,d0
-	bsr	read_mask		; pad 2 mask in d0
-	move.b	d0,d2			; pad 2
-
-	move.b	d1,d0
+	; Cabinet map:
+	; joystick  = pad 1 d-pad
+	; Fire      = pad 1 B     -> A
+	; 1 Player  = pad 1 Start -> B
+	; 2 Players = pad 1 A     -> C
+	; Credit    = pad 1 C     -> Start
+	; HOME is not present on these pad ports.
+	move.b	d0,d1
 	andi.b	#$0F,d0			; d-pad
 
-	btst	#6,d1			; pad1 A
-	beq.s	.no_a1
-	ori.b	#$40,d0
-.no_a1:
-	btst	#4,d1			; Fire / pad1 B -> A
+	btst	#4,d1			; Fire / B -> A
 	beq.s	.no_fire
 	ori.b	#$40,d0
 .no_fire:
-	btst	#6,d2			; pad2 A -> A
-	beq.s	.no_a2
-	ori.b	#$40,d0
-.no_a2:
-	btst	#4,d2			; 2P / pad2 B -> B
-	beq.s	.no_b
+	btst	#7,d1			; 1 Player / Start -> B
+	beq.s	.no_1p
 	ori.b	#$10,d0
-.no_b:
-	btst	#5,d1			; pad1 C
-	beq.s	.no_c1
+.no_1p:
+	btst	#6,d1			; 2 Players / A -> C
+	beq.s	.no_2p
 	ori.b	#$20,d0
-.no_c1:
-	btst	#5,d2			; 1P / pad2 C -> C
-	beq.s	.no_c2
-	ori.b	#$20,d0
-.no_c2:
-	btst	#7,d1
-	bne.s	.start
-	btst	#7,d2
-	beq.s	.have_mask
-.start:
+.no_2p:
+	btst	#5,d1			; Credit / C -> Start
+	beq.s	.no_credit
 	ori.b	#$80,d0
+.no_credit:
 
 .have_mask:
 	move.w	#0,$A11100.l

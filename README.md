@@ -11,7 +11,7 @@ The cabinet dumps run in MAME 0.289 as the RedKid machines `mygalag`, `mygalaga`
 - `Play-Galaga-Pixel-Pocket.bat` — Pixel Pocket Pro dump from `Source Flash/mygalag.zip`
 - `Play-Galaga.bat` — menu for the machines above, plus an unrotated Genesis view
 
-If `emulator\mame\mame.exe` is missing, the launcher downloads the official MAME 0.289 Windows build, checks its SHA-256, and packages the local dumps.
+If `emulator\mame\mame.exe` is missing, the launcher downloads the official MAME 0.289 Windows build, checks its SHA-256, and packages the local dumps. The installed `mame.exe` used for play is a local Firecore build with the extended menu renderer, so the Galaga/Galaxian select screen is readable. Official 0.289 is kept as `emulator\mame\mame0289.exe`.
 
 The default window uses the panel scans in `Pannel-Assets/`: the Galaga bezel around the game screen, the controls matte underneath, and the credit panel below that. The red joystick follows the arrow keys, the yellow FIRE button sinks while Left Ctrl is held, and the small white HOME / 1P / 2P buttons press with Home or H, `1`, and `2`. You can also click or drag those controls. Pass `-Bare` to `tools\run_galaga_emulator.ps1` for a plain MAME window.
 
@@ -34,17 +34,17 @@ MAME marks this hardware as not working, so it shows a red warning at startup. T
 
 ### What works
 
-The original firmware boots, shows the My Arcade splash, banks the embedded Galaga ROM, and reaches gameplay. MAME still flags these machines `MACHINE_NOT_WORKING` because the RedKid LCD path, some extended registers, and audio clocks are incomplete. Expect occasional garbled frames, a 270° presentation rotation, and unverified sound.
+The original firmware boots, shows the My Arcade splash, draws the Galaga/Galaxian menu, banks the selected game, and reaches gameplay. Confirm the highlighted game with FIRE. MAME still flags these machines `MACHINE_NOT_WORKING` because the RedKid LCD path, some extended registers, and audio clocks are incomplete. A short garbled transition can still appear while a game is banking in. Expect a 270° presentation rotation and unverified sound.
 
 Firmware reverse-engineering notes are in [notes/galaga-micro-player-pro-re.md](notes/galaga-micro-player-pro-re.md).
 
 ## Play the Star Trek port
 
-Double-click `Play-Star-Trek-Micro-Player.bat`. It uses the same Galaga panel scans and button UI as `Play-Galaga-Micro-Player.bat`, and it boots `port/star_trek_mpp.68k.bin` in MAME's Genesis driver. The landscape game is letterboxed in the vertical cabinet screen.
+Double-click `Play-Star-Trek-Micro-Player.bat`. It uses the Echoes panel art in `Pannel-Assets/Emulator-Echoes-Panels/`, and it boots the same flash image that goes on the cabinet: `port/star_trek_mpp.bin` on MAME's `mygalag` machine. The landscape game is letterboxed in the vertical cabinet screen.
 
 | Cabinet control | Key | Star Trek |
 |---|---|---|
-| Joystick | Arrow keys | D-pad |
+| Joystick / D-pad | Arrow keys | D-pad |
 | Fire | Left Ctrl | A |
 | 1 Player | 1 | B |
 | 2 Players | 2 | C |
@@ -52,4 +52,4 @@ Double-click `Play-Star-Trek-Micro-Player.bat`. It uses the same Galaga panel sc
 | HOME | Home or H | Unused |
 | Quit | Esc | |
 
-The first screen is the pad diagnostic. Press Credit or Fire to continue into the game. Pass `-Bare` to `tools\run_star_trek_emulator.ps1` for a plain MAME window. Port notes are in [notes/star-trek-port.md](notes/star-trek-port.md).
+The first screen is the pad diagnostic. Press Fire, 1, 2, or Credit to continue into the game. Only the cabinet controls are active. Pass `-Bare` to `tools\run_star_trek_emulator.ps1` for a plain MAME window, or `-Rotate` to use the same 270° presentation as Galaga. Port notes are in [notes/star-trek-port.md](notes/star-trek-port.md).
