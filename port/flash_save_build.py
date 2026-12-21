@@ -683,6 +683,10 @@ def build_flash_image(pause_rom: bytes) -> tuple[bytes, dict]:
                 raise SystemExit("shim game jump not found")
             rom[at : at + 6] = b"\x4E\xF9" + struct.pack(">I", symbols["flash_boot"])
 
+            if rom[0x2C60:0x2C66] != bytes.fromhex("4A7900C00004"):
+                raise SystemExit("boot restore hook site changed")
+            rom[0x2C60:0x2C66] = b"\x4E\xB9" + struct.pack(">I", symbols["flash_early"])
+
             if rom[0x4000:0x8000] != b"\xFF" * 0x4000:
                 raise SystemExit("SA1/SA2 are not blank after relocation")
 

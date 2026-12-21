@@ -25,6 +25,8 @@ RESET_CMD	equ	$000000AA
 ; +8  dirty byte
 ; +10 probe QRY words, 8 bytes
 ; +18 maker, device, protA, protB
+; Result codes: 0 ok, 1 identical, 2 write failed, 3 equal generations,
+; 4 probe failed, 5 storage needs initialize, 6 flash busy, 7 game checksum.
 
 flash_boot:
 	bsr	copy_driver
@@ -33,6 +35,17 @@ flash_boot:
 	bsr	flash_diag
 .skip:
 	jmp	$00002B66.l
+
+; Replaces tst.w $C00004 at the common boot path after RAM init.
+flash_early:
+	movem.l	d0-d7/a0-a6,-(a7)
+	bsr	copy_driver
+	bne.s	.replay
+	jsr	DRIVER_RAM+ram_load-ram_base
+.replay:
+	movem.l	(a7)+,d0-d7/a0-a6
+	tst.w	$00C00004.l
+	rts
 
 flash_load:
 	jsr	$00010966.l
@@ -50,6 +63,12 @@ flash_store:
 	bsr	copy_driver
 	bne.s	.out
 	jsr	DRIVER_RAM+ram_store-ram_base
+	move.w	CTX+6.l,d0
+	cmpi.w	#1,d0
+	beq.s	.out
+	tst.w	d0
+	beq.s	.out
+	bsr	session_notice
 .out:
 	movem.l	(a7)+,d0-d7/a0-a6
 	rts
@@ -191,6 +210,13 @@ ram_store:
 	beq	.restore
 .scan:
 	bsr	pick_latest
+	cmpi.w	#3,CTX+6.l
+	beq	.restore
+	lea	SAVE_BUF.l,a0
+	bsr	game_check
+	tst.w	d0
+	bne	.badsum
+	bsr	pick_latest
 	; Compare against the newest payload when one exists.
 	tst.l	d0
 	beq.s	.fresh
@@ -204,17 +230,23 @@ ram_store:
 	bra	.restore
 .fresh:
 	cmpi.l	#$FFFFFFFF,d0
-	beq	.fail
+	beq	.failed
 	move.l	d0,d5
 	addq.l	#1,d5			; new generation
 	; First save goes to A. Later saves use the opposite bank.
 	moveq	#0,d4
 	tst.l	d0
-	beq.s	.build
+	beq.s	.needinit
 	moveq	#1,d4
 	tst.b	CTX+1.l
 	beq.s	.build
 	moveq	#0,d4
+	bra.s	.build
+.needinit:
+	bsr	banks_dirty
+	beq.s	.build
+	jsr	read_combo.l
+	bcc	.needconfirm
 .build:
 	bsr	build_record
 	movea.l	#BANK_A,a2
@@ -232,7 +264,28 @@ ram_store:
 	move.l	d5,CTX+2.l
 	clr.w	CTX+6.l
 	bra.s	.restore
+.badsum:
+	move.w	#$0007,CTX+6.l
+	bra.s	.restore
+.needconfirm:
+	move.w	#$0005,CTX+6.l
+	bra.s	.restore
 .fail:
+	; The commit may have landed even if the write reported an error.
+	bsr	pick_latest
+	cmp.l	d5,d0
+	bne.s	.failed
+	lea	SAVE_BUF.l,a1
+	move.w	#SAVE_LEN-1,d2
+.fcmp:
+	cmpm.b	(a0)+,(a1)+
+	bne.s	.failed
+	dbra	d2,.fcmp
+	move.b	CTX+1.l,d4
+	move.l	d5,CTX+2.l
+	clr.w	CTX+6.l
+	bra.s	.restore
+.failed:
 	move.w	#$0002,CTX+6.l
 	clr.b	CTX.l
 .restore:
@@ -267,9 +320,13 @@ pick_latest:
 .tie:
 	tst.l	d1
 	beq.s	.none
-	; Equal generations are ambiguous. Keep the RAM save and inhibit writes.
+	; Equal generations: load bank A, and refuse further flash writes.
+	move.l	d2,d0
+	movea.l	a3,a0
+	clr.b	CTX+1.l
 	clr.b	CTX.l
 	move.w	#$0003,CTX+6.l
+	rts
 .none:
 	moveq	#0,d0
 	rts
@@ -292,6 +349,12 @@ parse_bank:
 	lea	16(a1),a2
 	bsr	crc_record
 	cmp.l	12(a1),d3
+	bne.s	.bad0
+	move.l	a2,-(a7)
+	movea.l	a2,a0
+	bsr	game_check
+	movea.l	(a7)+,a2
+	tst.w	d0
 	bne.s	.bad0
 	rts
 .bad0:
@@ -325,6 +388,53 @@ crc_bytes:
 .nox:
 	dbra	d1,.bit
 	dbra	d2,crc_bytes
+	rts
+
+; a0 = 2901-byte payload. Returns d0=0 when the game checksum matches.
+; The game sums the first 2899 bytes and stores the low byte, then the high byte.
+game_check:
+	movem.l	d1-d3/a0,-(a7)
+	move.w	#2898,d2
+	moveq	#0,d1
+.sum:
+	moveq	#0,d3
+	move.b	(a0)+,d3
+	add.w	d3,d1
+	dbra	d2,.sum
+	moveq	#0,d3
+	move.b	1(a0),d3
+	lsl.w	#8,d3
+	move.b	(a0),d3
+	cmp.w	d3,d1
+	bne.s	.bad
+	moveq	#0,d0
+	bra.s	.out
+.bad:
+	moveq	#1,d0
+.out:
+	movem.l	(a7)+,d1-d3/a0
+	rts
+
+; Returns Z if both save banks are erased.
+banks_dirty:
+	lea	BANK_A.l,a0
+	bsr	bank_dirty
+	bne.s	.out
+	lea	BANK_B.l,a0
+	bsr	bank_dirty
+.out:
+	rts
+
+bank_dirty:
+	move.w	#($2000/2)-1,d1
+.loop:
+	cmpi.w	#$FFFF,(a0)+
+	bne.s	.dirty
+	dbra	d1,.loop
+	moveq	#0,d0
+	rts
+.dirty:
+	moveq	#1,d0
 	rts
 
 build_record:
@@ -493,7 +603,9 @@ wait_ready:
 	subq.l	#1,d6
 	bne.s	.loop
 	moveq	#1,d5
-	bra.s	.loop
+	move.w	#$0006,CTX+6.l
+	bsr	fault_notice
+	bra	.loop
 .done:
 	tst.w	d5
 	bne.s	.bad
@@ -519,6 +631,14 @@ quiesce:
 
 resume:
 	move.w	#0,$A11100.l
+	rts
+
+; Flash may be busy, so this path cannot fetch from ROM.
+fault_notice:
+	lea	$C00004.l,a0
+	move.w	#$8700,(a0)
+	move.l	#$40000003,(a0)
+	move.w	#$0001,$C00000.l
 	rts
 
 ram_end:
@@ -610,6 +730,17 @@ draw_nib:
 	addq.w	#1,d1
 	move.w	d1,$C00000.l
 	movem.l	(a7)+,d0-d1
+	rts
+
+; Draw the last result and leave it up briefly. Flash is readable again here.
+session_notice:
+	move.w	CTX+6.l,d1
+	moveq	#2,d0
+	bsr	draw_word
+	move.l	#$00040000,d2
+.wait:
+	subq.l	#1,d2
+	bne.s	.wait
 	rts
 
 flash_end:
