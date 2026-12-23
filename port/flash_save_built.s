@@ -7,9 +7,10 @@ FLASH_BASE	equ	$15000E
 
 SAVE_BUF	equ	$00FF9C40
 SAVE_LEN	equ	2901
-; High-water playthrough left $FFF400 and $FFF600-$FFFDFF untouched.
-HDR		equ	$00FFF400
-CTX		equ	$00FFF600
+; $FF1600-$FF19FF had no game writes and no absolute game references.
+; The nametable interleaver uses $FFF600 as a bit map, so flash state cannot live there.
+CTX		equ	$00FF1600
+HDR		equ	$00FF1630
 DRIVER_RAM	equ	$00FFF640
 BANK_A		equ	$00004000
 BANK_B		equ	$00006000
@@ -25,6 +26,8 @@ RESET_CMD	equ	$000000AA
 ; +8  dirty byte
 ; +10 probe QRY words, 8 bytes
 ; +18 maker, device, protA, protB
+; +24 array sentinel from $000004, saved before a command
+; +26 array sentinel from $008000, saved before a command
 ; Result codes: 0 ok, 1 identical, 2 write failed, 3 equal generations,
 ; 4 probe failed, 5 storage needs initialize, 6 flash busy, 7 game checksum.
 
@@ -533,6 +536,7 @@ program_record:
 program_word:
 	cmpi.w	#$FFFF,(a1)
 	bne.s	.bad
+	bsr	save_sentinels
 	bsr	unlock
 	move.w	#$00A0,U1.l
 	move.w	d1,(a1)
@@ -548,6 +552,7 @@ program_word:
 	rts
 
 erase_bank:
+	bsr	save_sentinels
 	bsr	unlock
 	move.w	#$0080,U1.l
 	bsr	unlock
@@ -573,9 +578,19 @@ unlock:
 	move.w	#$0055,U2.l
 	rts
 
-; a1 = status address. DQ6 toggle, DQ5 fail. Bounded loop.
-; A timeout keeps polling from RAM with writes inhibited until DQ6 stops
-; or DQ5 confirms failure. The caller still sees a failed transaction.
+; Capture two ROM words outside the save sectors while the array is readable.
+save_sentinels:
+	move.w	$00000004.l,CTX+24.l
+	move.w	$00008000.l,CTX+26.l
+	rts
+
+; a1 = status address. DQ6 toggle, DQ5 fail.
+; The primary deadline covers a slow sector erase. A timeout latches result 6,
+; paints the fault mark, and writes reset. Reset clears a stuck command or
+; status mode. It does not stop a sector erase that is still running, so this
+; RAM copy keeps polling until DQ6 is stable and the saved array sentinels
+; read back. Only then does it return. The caller still sees a failed
+; transaction, and it never resumes while those sentinels are wrong.
 wait_ready:
 	movem.l	d4-d5,-(a7)
 	move.l	#$00200000,d6
@@ -586,7 +601,7 @@ wait_ready:
 	move.w	d2,d4
 	eor.w	d3,d4
 	andi.w	#$0040,d4
-	beq.s	.done
+	beq.s	.stable
 	btst	#5,d3
 	beq.s	.more
 	move.w	(a1),d2
@@ -594,21 +609,43 @@ wait_ready:
 	move.w	d2,d4
 	eor.w	d3,d4
 	andi.w	#$0040,d4
-	beq.s	.done
+	beq.s	.stable
+	moveq	#1,d5
 	move.w	#$00F0,RESET_CMD.l
-	bra.s	.bad
+	move.l	#$00020000,d6
+	bra.s	.loop
 .more:
 	tst.w	d5
-	bne.s	.loop
+	bne.s	.grace
 	subq.l	#1,d6
 	bne.s	.loop
 	moveq	#1,d5
 	move.w	#$0006,CTX+6.l
 	bsr	fault_notice
-	bra	.loop
-.done:
+	move.w	#$00F0,RESET_CMD.l
+	move.l	#$00200000,d6
+	bra.s	.loop
+.grace:
+	subq.l	#1,d6
+	bne.s	.loop
+	bsr	fault_notice
+	move.l	#$00200000,d6
+	bra.s	.loop
+.stable:
 	tst.w	d5
-	bne.s	.bad
+	beq.s	.ok
+	move.w	CTX+26.l,d4
+	cmp.w	$00008000.l,d4
+	bne.s	.hold
+	move.w	CTX+24.l,d4
+	cmp.w	$00000004.l,d4
+	bne.s	.hold
+	bra.s	.bad
+.hold:
+	bsr	fault_notice
+	move.l	#$00200000,d6
+	bra	.loop
+.ok:
 	movem.l	(a7)+,d4-d5
 	moveq	#0,d0
 	rts

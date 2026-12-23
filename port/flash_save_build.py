@@ -581,6 +581,14 @@ def relocate_code(rom: bytearray, dest: int, hole_end: int, early_stub: int) -> 
     return tramp
 
 
+def sega_checksum(rom: bytes | bytearray) -> int:
+    """16-bit sum of every word from $200 through the end of the image."""
+    total = 0
+    for offset in range(0x200, len(rom), 2):
+        total = (total + int.from_bytes(rom[offset : offset + 2], "big")) & 0xFFFF
+    return total
+
+
 def build_flash_image(pause_rom: bytes) -> tuple[bytes, dict]:
     rom = bytearray(pause_rom)
     original = SRC_ROM.read_bytes()
@@ -690,6 +698,11 @@ def build_flash_image(pause_rom: bytes) -> tuple[bytes, dict]:
             if rom[0x4000:0x8000] != b"\xFF" * 0x4000:
                 raise SystemExit("SA1/SA2 are not blank after relocation")
 
+    checksum = sega_checksum(rom)
+    rom[0x18E:0x190] = checksum.to_bytes(2, "big")
+    if sega_checksum(rom) != checksum:
+        raise SystemExit("header checksum did not stick")
+
     info = {
         "persistent": persistent,
         "saved": saved,
@@ -700,6 +713,7 @@ def build_flash_image(pause_rom: bytes) -> tuple[bytes, dict]:
         "flash_base": flash_base,
         "symbols": {k: f"{v:06X}" for k, v in symbols.items()},
         "streams": len(streams),
+        "header_checksum": f"{checksum:04X}",
     }
     (ROOT / "notes" / "st-flash-save-build.json").write_text(json.dumps(info, indent=1))
     return bytes(rom), info

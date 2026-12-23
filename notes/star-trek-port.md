@@ -11,8 +11,8 @@ First flashable image for the original S29AL016. The cabinet still needs a hardw
 | `port/star_trek_mpp.bin` | Same pause image, word-swapped like the S29AL016 dump | `153e17059078e14c1c01a481f276f1befab8fbeb` |
 | `port/backups/star_trek_mpp_pause_v1.68k.bin` | Backup of the pause image before flash-save work | `62b9964a61a632805a7bb8dbab8209f53d4ffd71` |
 | `port/backups/star_trek_mpp_pause_v1.bin` | Word-swapped pause backup | `153e17059078e14c1c01a481f276f1befab8fbeb` |
-| `port/star_trek_mpp_flashsave.68k.bin` | Flash-save variant, 68000 byte order | `ca6060bee275569b0040ea7a250aded617a9ce48` |
-| `port/star_trek_mpp_flashsave.bin` | Flash-save variant, word-swapped for the programmer | `cbf2471bc038041fba20bc241b37000e9f1ec988` |
+| `port/star_trek_mpp_flashsave.68k.bin` | Flash-save variant, 68000 byte order | `14f3b9ac55db4b361b61994ca9d069a21f84a7b9` |
+| `port/star_trek_mpp_flashsave.bin` | Flash-save variant, word-swapped for the programmer | `757c6036c07a7f5cddbaecdb22b2beda822c973f` |
 
 Rebuild the pause image with:
 
@@ -132,9 +132,11 @@ The code that used to occupy `0x4000-0x7FFF` now lives at `0x11FB02`. Bank 1 rec
 | C02A | `0x00C02A` | Flagged graphics streams |
 | C3F4 | `0x00C3F4` | Flagged nametable streams |
 
-The RAM driver is copied to `$FFF640` before each probe, load, or store. The record header is built at `$FFF400`, and the probe context is at `$FFF600`. Command cycles use `$000AAA`, `$000554`, and reset `$0000AA`. Address zero is not used for commands. A failed CFI, ID, or protection check leaves saves in RAM only.
+The RAM driver is copied to `$FFF640` before each probe, load, or store. The record header is built at `$FF1630`, and the probe context is at `$FF1600`. The nametable interleaver uses `$FFF600` as a bit map, so the flash state is kept out of that window. Command cycles use `$000AAA`, `$000554`, and reset `$0000AA`. Address zero is not used for commands. A failed CFI, ID, or protection check leaves saves in RAM only.
 
-A flash record is loaded only when its CRC and the game checksum both match. If the newest bank fails, the older valid bank is used. Equal generations load bank A and stop further flash writes. After a reported write error the driver rescans both banks, so a commit that actually landed is kept. A first save will not erase nonblank unknown data unless Fire + 1 Player + 2 Players are held. A failed flash write leaves the RAM save in place and shows the result code. If the flash stays busy, the driver keeps polling from RAM and marks the screen.
+The flash-save image stores the Genesis header checksum at `$18E`. This build's sum of the words from `$200` through `$1FFFFF` is `$3D6F`.
+
+A flash record is loaded only when its CRC and the game checksum both match. If the newest bank fails, the older valid bank is used. Equal generations load bank A and stop further flash writes. After a reported write error the driver rescans both banks, so a commit that actually landed is kept. A first save will not erase nonblank unknown data unless Fire + 1 Player + 2 Players are held. A failed flash write leaves the RAM save in place and shows the result code. If a program or erase misses its deadline, the driver marks result 6, writes the flash reset command, and keeps polling from RAM until DQ6 stops and the saved words at `$000004` and `$008000` read back. Reset cannot stop a sector erase that is still running, so a chip that never returns those words stays in that RAM fault path. The game is not resumed while the array is unverified.
 
 Hold Fire + 1 Player + 2 Players after the pad diagnostic to show QRY, device ID, both protection bytes, active bank, generation, and the last result.
 
