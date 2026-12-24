@@ -1,7 +1,7 @@
 #Requires -Version 5.1
 <#
 .SYNOPSIS
-  Package the local Galaga firmware dumps and keep the Firecore MAME play binary.
+  Package the local Galaga firmware dumps. The Firecore MAME play binary is built by tools\build_firecore_mame.ps1.
 #>
 [CmdletBinding()]
 param(
@@ -30,7 +30,11 @@ $playMameExists = Test-Path $MameExe
 $playMameIsOfficial = $playMameExists -and ((Get-Item $MameExe).Length -eq $OfficialMameSize)
 $keepFirecoreBuild = $playMameExists -and -not $playMameIsOfficial
 
-if ($ForceDownload -or -not $playMameExists) {
+if (-not $playMameExists) {
+    throw "Firecore MAME was not found at $MameExe. Build it with: powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\build_firecore_mame.ps1"
+}
+
+if ($ForceDownload) {
     $needDownload = $ForceDownload -or -not (Test-Path $Installer)
     if (-not $needDownload) {
         $needDownload = (Get-Sha256 $Installer) -ne $ExpectedSha256

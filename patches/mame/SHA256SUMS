@@ -1,0 +1,10 @@
+MAME commit fddb14821437e7db28144f90a59c0e7f3fd6acfa
+These files are the Firecore renderer and the Mega Drive core pieces it needs.
+
+b0fa2189ccd14ef3ee4d513e66c9b9e6a3cd143ea31a4df1c34be75411c70327  src/mame/sega/megadriv_firecore.cpp
+c959fad5f8f11bedf020af127d81131db553e7932bf10b09cd4c268a555e7784  src/mame/sega/megadriv_firecore_vdp.cpp
+303fb477b3fbb2b851f275061c46e8333d6f191aed714cb89e52f61c942ae912  src/mame/sega/megadriv_firecore_vdp.h
+c88a3cba3eebae5a835de14703a1aaba4e9c6d433ef46a43ce8e5618a4cb400b  src/devices/video/315_5313.h
+08eceea0e93d0813e7623723e1ac3e456054cd8ee2945351b3d2f245079f7be7  src/devices/video/315_5313.cpp
+5ce9af94433c099987952bf653f2e18f99535d01aaf3ad6ca47dcc17610836d7  src/mame/sega/megadriv.h
+3dbcf9ed7d7cd888f7cb6e65bdf70dee4e65d766776aa7994107f73d44a1be1d  src/mame/sega/megadriv.cpp

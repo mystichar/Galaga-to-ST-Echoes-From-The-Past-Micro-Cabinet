@@ -11,7 +11,13 @@ The cabinet dumps run in MAME 0.289 as the RedKid machines `mygalag`, `mygalaga`
 - `Play-Galaga-Pixel-Pocket.bat` — Pixel Pocket Pro dump from `Source Flash/mygalag.zip`
 - `Play-Galaga.bat` — menu for the machines above, plus an unrotated Genesis view
 
-If `emulator\mame\mame.exe` is missing, the launcher downloads the official MAME 0.289 Windows build, checks its SHA-256, and packages the local dumps. The installed `mame.exe` used for play is a local Firecore build with the extended menu renderer, so the Galaga/Galaxian select screen is readable. Official 0.289 is kept as `emulator\mame\mame0289.exe`.
+Play uses a local Firecore MAME build with the extended menu renderer, so the Galaga/Galaxian select screen is readable. Official 0.289 cannot draw that menu. The source files and hashes for that build are in [patches/mame](patches/mame/README.md). Build and install it with:
+
+```text
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\build_firecore_mame.ps1
+```
+
+That script needs MSYS2 UCRT64. It writes `emulator\mame\mame.exe`. If an official 0.289 binary is already present, it is kept as `emulator\mame\mame0289.exe`. `tools\setup_emulator.ps1` packages the local dumps and does not replace the Firecore play binary.
 
 The default window uses the panel scans in `Pannel-Assets/`: the Galaga bezel around the game screen, the controls matte underneath, and the credit panel below that. The red joystick follows the arrow keys, the yellow FIRE button sinks while Left Ctrl is held, and the small white HOME / 1P / 2P buttons press with Home or H, `1`, and `2`. You can also click or drag those controls. Pass `-Bare` to `tools\run_galaga_emulator.ps1` for a plain MAME window.
 
