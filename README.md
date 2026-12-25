@@ -59,3 +59,12 @@ Double-click `Play-Star-Trek-Micro-Player.bat`. It uses the Echoes panel art in 
 | Quit | Esc | |
 
 The first screen is the pad diagnostic. Press Fire, 1, 2, or Credit to continue into the game. Only the cabinet controls are active. Pass `-Bare` to `tools\run_star_trek_emulator.ps1` for a plain MAME window, or `-Rotate` to use the same 270° presentation as Galaga. Port notes are in [notes/star-trek-port.md](notes/star-trek-port.md).
+
+## Raspberry Pi cabinet
+
+The retrofitted cabinet uses a Raspberry Pi 4, the 320×480 SPI panel, and the original controls on GPIO. That build is in [pi/README.md](pi/README.md). It runs `port/star_trek_pi.md`, a Genesis ROM with the cabinet pause screen, because the Pi replaces the RedKid board. On the Pi:
+
+```text
+sh pi/install.sh
+sh pi/run.sh
+```

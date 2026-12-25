@@ -6,6 +6,9 @@ firmware/
 *.bin
 *.BIN
 *.md.bak
+port/star_trek_pi.md
+pi/preview.png
+pi/retroarch.runtime.cfg
 *.gen
 *.smd
 *.32x

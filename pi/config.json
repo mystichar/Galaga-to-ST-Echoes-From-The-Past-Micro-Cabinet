@@ -1,0 +1,30 @@
+{
+  "framebuffer": "/dev/fb1",
+  "width": 320,
+  "height": 480,
+  "rotate": 0,
+  "debounce_ms": 15,
+  "home_quit_ms": 1200,
+  "rom": "port/star_trek_pi.md",
+  "gpio": {
+    "up": 5,
+    "down": 6,
+    "left": 12,
+    "right": 13,
+    "a": 19,
+    "b": 16,
+    "c": 26,
+    "start": 20,
+    "home": 21
+  },
+  "keys": {
+    "up": "KEY_UP",
+    "down": "KEY_DOWN",
+    "left": "KEY_LEFT",
+    "right": "KEY_RIGHT",
+    "a": "KEY_Z",
+    "b": "KEY_X",
+    "c": "KEY_C",
+    "start": "KEY_ENTER"
+  }
+}
