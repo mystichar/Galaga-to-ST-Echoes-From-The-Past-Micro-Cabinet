@@ -1,5 +1,5 @@
 {
-  "framebuffer": "/dev/fb1",
+  "framebuffer": "/dev/fb0",
   "width": 320,
   "height": 480,
   "rotate": 0,

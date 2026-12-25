@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Galaga
+Comment=Hold Home for 1.2 seconds to return to the desktop
+Icon=applications-games
+Exec=/opt/galaga/pi/run.sh
+Terminal=false
+Categories=Game;Emulator;
